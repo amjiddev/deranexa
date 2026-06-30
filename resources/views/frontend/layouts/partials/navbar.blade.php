@@ -13,14 +13,11 @@
         top: 108%;
         left: 0;
         width: 100%;
-        background: #3E4959;
-        padding: 40px 0;
+        background: #000000;
+        padding: 20px 30px;
         z-index: 999;
 
-        border-top-left-radius: 82px;
-        border-bottom-right-radius: 82px;
-        border-bottom-left-radius: 8px;
-
+        border-radius: 8px;
         opacity: 0;
         transform: translateY(150px);
         pointer-events: none;
@@ -60,6 +57,101 @@
         }
     }
 
+    /* ======= MODERN DROPDOWN MENU ======= */
+    .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        min-width: 280px;
+        margin-top: 8px;
+        border: 1px solid #162954;
+        border-radius: 8px;
+        background: rgba(10, 21, 32, 0.98);
+        backdrop-filter: blur(18px);
+        padding: 12px 0;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        transition: all 0.18s ease;
+        z-index: 100;
+        pointer-events: none;
+    }
+
+    .dropdown-menu.show {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        pointer-events: auto;
+    }
+
+    .dropdown-menu .dropdown-item {
+        display: block;
+        width: 100%;
+        padding: 10px 16px;
+        color: #f7f9ff;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.6;
+        transition: all 0.18s ease;
+        cursor: pointer;
+        border: none;
+        background: transparent;
+    }
+
+    .dropdown-menu .dropdown-item:hover,
+    .dropdown-menu .dropdown-item:focus {
+        background: rgba(10, 102, 255, 0.15);
+        color: #0a66ff;
+        padding-left: 20px;
+    }
+
+    .dropdown-menu .dropdown-item.active {
+        background: rgba(10, 102, 255, 0.25);
+        color: #0a66ff;
+    }
+
+    .dropdown-menu .dropdown-divider {
+        height: 1px;
+        margin: 6px 0;
+        background: #162954;
+        border: none;
+    }
+
+    .dropdown-menu .dropdown-header {
+        display: block;
+        padding: 10px 16px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: #9aa7c8;
+        letter-spacing: 0.5px;
+    }
+
+    /* Dropdown trigger animation */
+    .dropdown-trigger {
+        position: relative;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: color 0.18s ease;
+    }
+
+    .dropdown-trigger:hover {
+        color: #0a66ff;
+    }
+
+    .dropdown-trigger i {
+        transition: transform 0.18s ease;
+        font-size: 12px;
+    }
+
+    .dropdown-trigger.active i {
+        transform: rotate(180deg);
+    }
+
 
 
 
@@ -79,7 +171,7 @@
         font-weight: 700;
         line-height: 140%;
         font-family: Inter;
-        color: #404959;
+        color: #1A1F2E;
         letter-spacing: 0;
     }
 
@@ -98,7 +190,7 @@
         justify-content: center;
         width: 120px;
         height: 36px;
-        background: #FF6036;
+        background: #0F6FD8;
         color: #FBF5E3;
         text-decoration: none;
         border-radius: 11px;
@@ -110,58 +202,11 @@
 
     /* TITLES */
     .mega-title {
-        color: #FBF5E3;
-        padding-bottom: 10px;
-        margin-bottom: 15px;
-        border-bottom: 2px solid #FBF5E3;
-        display: inline-block;
-        font-size: 25px;
-        font-weight: 700;
-        line-height: 140%;
-        letter-spacing: 0;
-        font-family: Inter;
-
-    }
-
-    .mega-title a {
-        text-decoration: none;
-        color: #FBF5E3;
-
-    }
-
-    .mega-title2 {
-        color: #FBF5E3;
-        padding-bottom: 10px;
-        margin-bottom: 15px;
-        border-bottom: 2px solid #FBF5E3;
-        display: inline-block;
-        font-size: 40px;
-        font-weight: 700;
-        line-height: 140%;
-        letter-spacing: 0;
-        font-family: Inter;
-
-    }
-
-    /* LINKS */
-    /* ===== Mega Links ===== */
-    .mega-links a {
+        color: #0F6FD8;
+        padding-bottom: 0;
+        margin-bottom: 12px;
+        border-bottom: none;
         display: block;
-        /* layout safe */
-        color: #FBF5E3;
-        text-decoration: none;
-        padding: 8px 0;
-        position: relative;
-    }
-
-    /* underline only under text using span */
-    .mega-links a span {
-        display: inline-block;
-        /* text ke width tak */
-        border-bottom: 2px solid #FBF5E3;
-        padding-bottom: 3px;
-        /* thoda gap */
-        transition: transform 0.4s ease;
         font-size: 16px;
         font-weight: 700;
         line-height: 140%;
@@ -169,23 +214,68 @@
         font-family: Inter;
     }
 
+    .mega-title a {
+        text-decoration: none;
+        color: #0F6FD8;
+    }
+
+    .mega-title2 {
+        color: #0F6FD8;
+        padding-bottom: 0;
+        margin-bottom: 12px;
+        border-bottom: none;
+        display: block;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 140%;
+        letter-spacing: 0;
+        font-family: Inter;
+    }
+
+    /* LINKS */
+    /* ===== Mega Links ===== */
+    .mega-links a {
+        display: block;
+        /* layout safe */
+        color: #FFFFFF;
+        text-decoration: none;
+        padding: 6px 0;
+        position: relative;
+    }
+
+    /* underline only under text using span */
+    .mega-links a span {
+        display: inline-block;
+        /* text ke width tak */
+        border-bottom: none;
+        padding-bottom: 0;
+        /* thoda gap */
+        transition: transform 0.4s ease;
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 140%;
+        letter-spacing: 0;
+        font-family: Inter;
+    }
+
     /* hover effect */
     .mega-links a:hover span {
-        transform: translateX(6px);
-        color: #FF6036;
+        transform: translateX(0);
+        color: #0F6FD8;
         /* text ke saath border slide */
     }
 
 
 
     .Ind-title {
-        font-size: 50px;
+        font-size: 14px;
         font-weight: 700;
         line-height: 120%;
         letter-spacing: 0;
         font-family: Inter;
-        color: #FFFFFF;
-        margin-bottom: 20px;
+        color: #0F6FD8;
+        margin-bottom: 12px;
+        text-transform: uppercase;
     }
 
     @media (max-width: 991px) {
@@ -242,7 +332,7 @@
         bottom: -6px;
         width: 0;
         height: 2px;
-        background: linear-gradient(90deg, #fff, #FF6036);
+        background: linear-gradient(90deg, #fff, #0F6FD8);
         transition: width 0.35s ease;
     }
 
@@ -327,14 +417,7 @@
             <div class="mega-dropdown" id="mega-industry">
                 <div class="container">
                     <div class="row g-4">
-                        <div class="col-lg-3 col-md-6 ">
-                            <div class="mega-card ">
-                                <h3>See Impact!</h3>
-                                <p> Start Building A Stronger Brand</p>
-                                <a href="{{ route('contact-us') }}" class="talk-btn">Let’s Talk</a>
-                            </div>
-                        </div>
-                        <div class="col-lg-9 col-md-6">
+                        <div class="col-lg-12 col-md-12">
                             <div class="row">
                                 <h2 class="Ind-title">Industries We Serves</h2>
                                 <div class="col-lg-3 col-md-6">
@@ -394,14 +477,7 @@
             <div class="mega-dropdown" id="mega-services">
                 <div class="container">
                     <div class="row g-4">
-                        <div class="col-lg-3 col-md-6">
-                            <div class="mega-card">
-                                <h3>See Impact!</h3>
-                                <p> Start Building A Stronger Brand</p>
-                                <a href="{{ route('contact-us') }}" class="talk-btn">Let’s Talk</a>
-                            </div>
-                        </div>
-                        <div class="col-lg-9 col-md-6">
+                        <div class="col-lg-12 col-md-12">
                             <div class="row g-4">
                                 <div class="col-lg-4 col-md-6">
                                     <h5 class="mega-title"><a
@@ -491,14 +567,7 @@
             <div class="mega-dropdown" id="mega-about">
                 <div class="container">
                     <div class="row g-4">
-                        <div class="col-lg-3 col-md-6">
-                            <div class="mega-card">
-                                <h3>See Impact!</h3>
-                                <p> Start Building A Stronger Brand</p>
-                                <a href="{{ route('contact-us') }}" class="talk-btn">Let’s Talk</a>
-                            </div>
-                        </div>
-                        <div class="col-lg-9 col-md-6">
+                        <div class="col-lg-12 col-md-12">
                             <div class="row g-4">
                                 <h2 class="Ind-title">Meta It Services Info</h2>
 

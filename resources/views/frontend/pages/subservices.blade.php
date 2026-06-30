@@ -26,7 +26,7 @@
             font-weight: 700;
             line-height: 41px;
             letter-spacing: 0;
-            color: #F96037;
+            color: #0F6FD8;
         }
 
         .dm-title {
@@ -66,7 +66,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background: #F96037;
+            background: #0F6FD8;
             color: #ffffff;
             border-radius: 12px;
             font-weight: 600;
@@ -147,14 +147,14 @@
         }
 
         .service-list li.active {
-            color: #F96037;
+            color: #0F6FD8;
         }
 
         /* QUESTION CARD */
         .question-card {
             max-width: 376px;
             height: 421px;
-            background: #404959;
+            background: #1A1F2E;
             border-radius: 20px;
             padding: 25px;
             color: #fff;
@@ -181,7 +181,7 @@
             align-items: center;
             /* justify-content: center; */
             gap: 10px;
-            background: #F96037;
+            background: #0F6FD8;
             color: #fff;
             border-radius: 12px;
             text-decoration: none;
@@ -206,7 +206,7 @@
         }
 
         .phone-text i {
-            color: #F96037;
+            color: #0F6FD8;
         }
 
         /* RIGHT SIDE */
@@ -263,7 +263,7 @@
         }
 
         .campaign-item i {
-            color: #F96037;
+            color: #0F6FD8;
         }
 
         /* IMAGE */
@@ -374,7 +374,7 @@
             max-width: 290px;
             width: 100%;
             height: 290px;
-            border: 5px solid #F38B5C;
+            border: 5px solid #0F6FD8;
             background: #ffffff;
             border-radius: 30px;
             display: flex;
@@ -393,7 +393,7 @@
         .inner-commit {
             max-width: 269px;
             height: 271px;
-            background: #404959;
+            background: #1A1F2E;
             border-radius: 13px;
             padding: 10px;
             color: #ffffff;
@@ -422,7 +422,7 @@
             font-weight: 700;
             line-height: 25px;
             letter-spacing: 0;
-            color: #F38B5C;
+            color: #0F6FD8;
             margin-bottom: 10px;
         }
 

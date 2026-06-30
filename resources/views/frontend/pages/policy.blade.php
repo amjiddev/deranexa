@@ -8,7 +8,7 @@
 @push('frontend-styles')
     <style>
         .privacy-hero {
-            background: linear-gradient(135deg, #F38B5C 40%, #404959 100%);
+            background: linear-gradient(135deg, #0F6FD8 40%, #1A1F2E 100%);
             padding: 50px 0;
         }
 

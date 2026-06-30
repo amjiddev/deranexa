@@ -1,6 +1,6 @@
 <style>
     .show-more-btn {
-        background: #F38B5C;
+        background: #0F6FD8;
         border: none;
         color: #ffffff;
         font-family: 'Lexend Deca', sans-serif;

@@ -26,7 +26,7 @@
             font-weight: 700;
             line-height: 41px;
             letter-spacing: 0;
-            color: #F96037;
+            color: #0F6FD8;
         }
 
         .dm-title {
@@ -66,7 +66,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background: #F96037;
+            background: #0F6FD8;
             color: #ffffff;
             border-radius: 12px;
             font-weight: 600;
@@ -113,7 +113,7 @@
         /* ==================================== industry ====================================== */
 
         .industries-section {
-            background: rgba(244, 139, 92, 0.25);
+            background: rgba(15, 111, 216, 0.25);
             padding: 40px 0;
             font-family: Inter;
 
@@ -129,7 +129,7 @@
             font-size: 28px;
             font-weight: 500;
             line-height: 160%;
-            color: #FF5B2E;
+            color: #0F6FD8;
             display: block;
             margin-bottom: 20px;
         }
@@ -143,7 +143,7 @@
         }
 
         .industry-heading span {
-            border-bottom: 6px solid #F96037;
+            border-bottom: 6px solid #0F6FD8;
         }
 
         .industry-desc {
@@ -155,7 +155,7 @@
 
         /* Dark Box */
         .industry-box {
-            background: #404959;
+            background: #1A1F2E;
             /* padding: 70px 60px; */
             margin-top: 20px;
             padding: 30px;
@@ -194,7 +194,7 @@
             font-weight: 700;
             /* line-height: 25; */
             letter-spacing: 0;
-            color: #F96037;
+            color: #0F6FD8;
             /* margin-top: 12px; */
         }
 
@@ -214,7 +214,7 @@
             justify-content: center;
             width: 200px;
             height: 45px;
-            background: #FF5B2E;
+            background: #0F6FD8;
             border-radius: 12px;
 
             font-size: 22px;
@@ -229,7 +229,7 @@
 
         /* 🔥 HOVER EFFECT */
         .industry-btn:hover {
-            background: linear-gradient(90deg, #404959, #FF5B2E);
+            background: linear-gradient(90deg, #1A1F2E, #0F6FD8);
             transform: translateY(-2px);
 
         }
@@ -282,7 +282,7 @@
         .explore-btn {
             width: 435px;
             height: 67px;
-            background: #404959;
+            background: #1A1F2E;
             color: #ffffff;
 
             font-size: 28px;
@@ -306,7 +306,7 @@
         }
 
         .explore-btn:hover {
-            background: linear-gradient(90deg, #FF5B2E 40%, #404959 60%);
+            background: linear-gradient(90deg, #0F6FD8 40%, #1A1F2E 60%);
             transform: scale(1.01);
         }
     </style>

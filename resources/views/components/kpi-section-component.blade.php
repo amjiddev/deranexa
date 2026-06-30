@@ -16,15 +16,16 @@
     </div>
 
     <!-- KPI Container -->
+    @if($activeKpi && $activeKpi->content)
     <div class="kpi container position-relative">
 
         <div class="row align-items-center">
 
             <!-- Left Column -->
             <div class="col-lg-6 text-white">
-                <h3 class="kpi-left-title" id="kpi-title">{{ $activeKpi->content['title'] }}</h3>
+                <h3 class="kpi-left-title" id="kpi-title">{{ $activeKpi->content['title'] ?? 'Title' }}</h3>
                 <p class="kpi-left-desc" id="kpi-subtitle">
-                    {{ $activeKpi->content['subtitle'] }}
+                    {{ $activeKpi->content['subtitle'] ?? 'Subtitle' }}
                 </p>
                 <a href="{{ route('service', 'digital-marketing') }}" class="kpi-left-btn">Explore SEO Services <img
                         src="{{ asset('frontend/images/kips-icon.png') }}" alt=""> </a>
@@ -36,17 +37,20 @@
 
                 <!-- Cards -->
                 <div id="kpi-cards-container">
-                    @foreach($activeKpi->content['points'] as $index => $point)
-                    <div class="kpi-card card{{ $index + 1 }}">
-                        <h4>{{ $point }}</h4>
-                    </div>
-                    @endforeach
+                    @if($activeKpi->content['points'] ?? false)
+                        @foreach($activeKpi->content['points'] as $index => $point)
+                        <div class="kpi-card card{{ $index + 1 }}">
+                            <h4>{{ $point }}</h4>
+                        </div>
+                        @endforeach
+                    @endif
                 </div>
             </div>
 
         </div>
 
     </div>
+    @endif
 
     <script>
         document.querySelectorAll('.kpi-btn').forEach(button => {

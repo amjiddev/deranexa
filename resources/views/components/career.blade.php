@@ -111,7 +111,7 @@
     .join-btn {
         width: 226px;
         height: 56px;
-        background: #F38B5C;
+        background: #0F6FD8;
         border-radius: 14px;
         color: #000000;
         text-decoration: none;
@@ -131,7 +131,7 @@
     .join-black {
         width: 226px;
         height: 56px;
-        background: #404959;
+        background: #1A1F2E;
         border-radius: 14px;
         color: #ffffff;
         text-decoration: none;

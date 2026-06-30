@@ -26,7 +26,7 @@
             font-weight: 700;
             line-height: 41px;
             letter-spacing: 0;
-            color: #F96037;
+            color: #0F6FD8;
         }
 
         .dm-title {
@@ -66,7 +66,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background: #F96037;
+            background: #0F6FD8;
             color: #ffffff;
             border-radius: 12px;
             font-weight: 600;
@@ -114,7 +114,7 @@
         /* ====================== buzz-section ========================= */
 
         .buzz-section {
-            background: rgba(244, 139, 92, 0.25);
+            background: rgba(15, 111, 216, 0.25);
             padding: 20px 0;
             font-family: Inter;
         }
@@ -138,7 +138,7 @@
             justify-content: center;
             font-size: 40px;
             font-weight: 700;
-            color: #F96037;
+            color: #0F6FD8;
             margin-bottom: 20px;
 
         }
@@ -172,7 +172,7 @@
             display: block;
             font-size: 20px;
             font-weight: 700;
-            color: #F48B5C;
+            color: #0F6FD8;
             margin-bottom: 10px;
         }
 
@@ -211,8 +211,8 @@
             width: 100%;
             height: 127px;
             background: linear-gradient(to right,
-                    #F38B5C 0%,
-                    #404959 100%);
+                    #0F6FD8 0%,
+                    #1A1F2E 100%);
 
             padding: 10px 15px;
             color: #fff;
@@ -234,7 +234,7 @@
 
         /* ======================= newsletter-section ==================== */
         .newsletter-section {
-            background-color: #404959;
+            background-color: #1A1F2E;
             padding: 50px 0;
             margin-top: 50px;
             font-family: Inter;
@@ -282,7 +282,7 @@
             width: 482px;
             height: 67px;
             border-radius: 12px;
-            background: #FF6036;
+            background: #0F6FD8;
             border: none;
             font-size: 28px;
             font-weight: 700;
@@ -295,7 +295,7 @@
         /* HOVER EFFECT */
         .subscribe-btn:hover {
             background: #ffffff;
-            color: #404959;
+            color: #1A1F2E;
             transform: translateY(-3px);
             box-shadow: 0 8px 20px rgba(243, 139, 92, 0.5);
         }
@@ -311,14 +311,14 @@
 
         /* ===================== contact-section ========================= */
         .contact-section {
-            background: #404959;
+            background: #1A1F2E;
             padding: 50px 0;
             font-family: Inter;
         }
 
         /* LEFT */
         .get-touch {
-            color: #F96037;
+            color: #0F6FD8;
             font-size: 20px;
             font-weight: 700;
             line-height: 41px;
@@ -365,7 +365,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #F96037;
+            color: #0F6FD8;
             font-size: 20px;
         }
 
@@ -377,20 +377,20 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #F96037;
+            color: #0F6FD8;
             font-size: 20px;
             transition: 0.3s;
             text-decoration: none;
         }
 
         .social-icons a:hover {
-            background: #F96037;
+            background: #0F6FD8;
             color: #fff;
         }
 
         /* FORM */
         .contact-form-wrapper {
-            background: #FCE2D6;
+            background: #E3F2FF;
             padding: 40px;
             border-radius: 20px;
             width: 100%;
@@ -410,14 +410,14 @@
             max-width: 549px;
             height: 40px;
             border-radius: 12px;
-            border: 1px solid #F96037;
+            border: 1px solid #0F6FD8;
             background: transparent;
             color: #666666;
         }
 
         .custom-textarea {
             border-radius: 12px;
-            border: 1px solid #F96037;
+            border: 1px solid #0F6FD8;
             background: transparent;
             color: #666666;
         }
@@ -430,7 +430,7 @@
         .submit-btn {
             width: 353px;
             height: 67px;
-            background: #404959;
+            background: #1A1F2E;
             color: #ffffff;
             font-size: 28px;
             font-weight: 700;
@@ -444,11 +444,11 @@
         }
 
         .submit-btn:hover {
-            background: #F96037;
+            background: #0F6FD8;
         }
 
         .contact-info i {
-            color: #F96037;
+            color: #0F6FD8;
         }
 
         .contact-info-wrapper {
@@ -475,7 +475,7 @@
             font-weight: 700;
             line-height: 41px;
             letter-spacing: 0;
-            color: #F96037;
+            color: #0F6FD8;
 
         }
 

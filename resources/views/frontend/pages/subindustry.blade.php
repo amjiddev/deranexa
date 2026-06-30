@@ -26,7 +26,7 @@
             font-weight: 700;
             line-height: 41px;
             letter-spacing: 0;
-            color: #F96037;
+            color: #0F6FD8;
         }
 
         .dm-title {
@@ -66,7 +66,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background: #F96037;
+            background: #0F6FD8;
             color: #ffffff;
             border-radius: 12px;
             font-weight: 600;
@@ -113,14 +113,14 @@
         /* =============================== healthcare-section ================================ */
 
         .healthcare-section {
-            background: rgba(244, 139, 92, 0.25);
+            background: rgba(15, 111, 216, 0.25);
             padding: 90px 0;
             font-family: Inter;
         }
 
         /* TOP */
         .top-tag {
-            color: #FF5B2E;
+            color: #0F6FD8;
             font-size: 20px;
             font-weight: 600;
             /* margin: 0 auto; */
@@ -143,7 +143,7 @@
         }
 
         .health-heading span {
-            border-bottom: 6px solid #F96037;
+            border-bottom: 6px solid #0F6FD8;
         }
 
         /* LEFT */
@@ -171,7 +171,7 @@
         .view-btn {
             width: 220px;
             height: 67px;
-            background: #404959;
+            background: #1A1F2E;
             color: #fff;
             border: none;
             border-radius: 12px;
@@ -209,7 +209,7 @@
             height: 48px;
             border-radius: 50%;
             background: #fff;
-            color: #404959;
+            color: #1A1F2E;
             border: none;
             font-size: 20px;
             cursor: pointer;
@@ -234,7 +234,7 @@
 
         .nav-btn:hover,
         .nav-btn:active {
-            background: #404959;
+            background: #1A1F2E;
             color: #fff;
         }
 
@@ -419,7 +419,7 @@
         }
 
         .brands-heading span {
-            border-bottom: 6px solid #F96037;
+            border-bottom: 6px solid #0F6FD8;
             padding-bottom: 2px;
             display: inline-block;
         }
@@ -458,7 +458,7 @@
         .marketing-desc {
             font-size: 16px;
             line-height: 160%;
-            color: #404959;
+            color: #1A1F2E;
             margin-top: 20px;
             font-family: Inter;
 
@@ -485,7 +485,7 @@
 
 
         .atomic-section {
-            background: rgba(244, 139, 92, 0.25);
+            background: rgba(15, 111, 216, 0.25);
             padding: 90px 0;
             font-family: Inter, sans-serif;
         }
@@ -521,7 +521,7 @@
         }
 
         .btn-orange {
-            background: #F38B5C;
+            background: #0F6FD8;
             color: #ffffff;
         }
 
@@ -536,7 +536,7 @@
         .atomic-desc {
             font-size: 22px;
             line-height: 160%;
-            color: #404959;
+            color: #1A1F2E;
             max-width: 900px;
             margin: 0 auto;
         }
@@ -571,7 +571,7 @@
             border: none;
             cursor: pointer;
             transition: all 0.3s ease;
-            background: #F38B5C;
+            background: #0F6FD8;
             color: #ffffff;
         }
 
@@ -592,7 +592,7 @@
         .atomic-desc {
             font-size: 22px;
             line-height: 160%;
-            color: #404959;
+            color: #1A1F2E;
             max-width: 900px;
             margin: 0 auto;
             text-align: center;
@@ -610,7 +610,7 @@
         /*============================= experience-section ===================================== */
 
         .experience-section {
-            background: rgba(244, 139, 92, 0.25);
+            background: rgba(15, 111, 216, 0.25);
             padding: 20px 0;
             font-family: Inter, sans-serif;
             margin-top: 20px;
@@ -629,7 +629,7 @@
         .talk-btn {
             width: 220px;
             height: 67px;
-            background: #404959;
+            background: #1A1F2E;
             color: #fff;
             border-radius: 12px;
             border: none;
@@ -658,7 +658,7 @@
             left: 26px;
             width: 597px;
             height: 51px;
-            background: #F96037;
+            background: #0F6FD8;
             transform: translateY(-50%);
         }
 
@@ -668,7 +668,7 @@
             top: -10px;
             width: 51px;
             height: 656px;
-            background: #F96037;
+            background: #0F6FD8;
             transform: translateX(-50%);
         }
 
@@ -875,7 +875,7 @@
             font-weight: 600;
             line-height: 160%;
             letter-spacing: 0;
-            color: #FF5B2E;
+            color: #0F6FD8;
             font-size: 20px;
         }
 
@@ -975,7 +975,7 @@
             align-items: center;
             width: 220px;
             height: 45px;
-            background-color: #404959;
+            background-color: #1A1F2E;
             color: #ffffff;
             font-size: 22px;
             font-weight: 600;

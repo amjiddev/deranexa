@@ -16,7 +16,7 @@ class KpiSectionComponent extends Component
     public function __construct()
     {
         $this->kpis = \App\Models\KpiSection::orderBy('tag', 'asc')->get();
-        $this->activeKpi = $this->kpis->first();
+        $this->activeKpi = $this->kpis->isNotEmpty() ? $this->kpis->first() : null;
     }
 
     /**

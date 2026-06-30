@@ -1,3 +1,19 @@
+/* ======= CSS VARIABLES ======= */
+:root {
+    --ink: #f7f9ff;
+    --muted: #9aa7c8;
+    --paper: #0a1020;
+    --soft: #0f1733;
+    --line: #162954;
+    --accent: #0F6FD8;
+    --accent-strong: #084BB8;
+    --blue: #0F6FD8;
+    --blue-dark: #1A1F2E;
+    --yellow: #f5b94c;
+    --shadow: 0 22px 60px rgba(0, 0, 0, 0.45);
+    --shadow-soft: 0 16px 36px rgba(0, 0, 0, 0.28);
+}
+
 html,
 body {
     overflow-x: hidden;
@@ -108,7 +124,7 @@ li {
 
 /* ====================== navbar css =========================== */
 .custom-navbar {
-    background-color: #404959;
+    background-color: #1A1F2E;
     height: 100px;
     /* border-top-right-radius: 82px;
     border-bottom-left-radius: 82px; */
@@ -124,7 +140,7 @@ li {
 }
 
 .navbar-nav .nav-link:hover {
-    color: #F48B5C !important;
+    color: #0F6FD8 !important;
 }
 
 .contact-wrapper {
@@ -167,7 +183,7 @@ body.modal-open {
     align-items: center;
     width: 256px;
     height: 50px;
-    background-color: #FF6036;
+    background-color: #0F6FD8;
     color: #fff;
     font-size: 25px;
     font-weight: 700;
@@ -200,7 +216,7 @@ body.modal-open {
 }
 
 .get-quote-btn:hover {
-    background-color: #e5552e;
+    background-color: #084BB8;
 }
 
 /* Toggle icon white */
@@ -415,7 +431,7 @@ body.modal-open {
     font-family: Inter;
     color: #000000;
 
-    font-size: 50px;
+    font-size: 42px;
     font-weight: 700;
     line-height: 60px;
     color: #ffffff;
@@ -441,7 +457,7 @@ body.modal-open {
     justify-content: center;
     width: 274px;
     height: 67px;
-    background: #F96037;
+    background: #0F6FD8;
     color: #fff;
     font-size: 18px;
     font-weight: 600;
@@ -686,7 +702,7 @@ body.modal-open {
 .performance-number {
     font-size: 28px;
     font-weight: 700;
-    color: #F38B5C;
+    color: #0F6FD8;
 }
 
 /* Subtitle */
@@ -752,7 +768,7 @@ body.modal-open {
 
 /* Title */
 .kpi-title {
-    font-size: 41px;
+    font-size: 32px;
     font-family: Inter;
     font-weight: 700;
     line-height: 100%;
@@ -787,13 +803,13 @@ body.modal-open {
 }
 
 .kpi-btn.active {
-    background: rgba(244, 139, 92, 0.25);
-    color: #F48B5C;
+    background: rgba(15, 111, 216, 0.25);
+    color: #0F6FD8;
 }
 
 /* KPI Container */
 .kpi {
-    background: rgba(244, 139, 92, 0.25);
+    background: rgba(15, 111, 216, 0.25);
     padding: 15px 30px;
     height: auto;
     border-radius: 12px;
@@ -805,7 +821,7 @@ body.modal-open {
 
 /* Left Column */
 .kpi-left-title {
-    font-size: 41px;
+    font-size: 32px;
     font-family: Inter;
     font-weight: 700;
     line-height: 135%;
@@ -831,7 +847,7 @@ body.modal-open {
     width: 100%;
     max-width: 350px;
     height: 55px;
-    background: #404959;
+    background: #1A1F2E;
     color: #fff;
     text-decoration: none;
     border-radius: 12px;
@@ -863,7 +879,7 @@ body.modal-open {
     right: 0;
     width: 415px;
     height: 132px;
-    background: #F38B5C;
+    background: #0F6FD8;
     border-radius: 8px;
     padding: 20px;
     color: #fff;
@@ -985,7 +1001,7 @@ body.modal-open {
     font-size: 20px;
     font-weight: 500;
     line-height: 160%;
-    color: #FF5B2E;
+    color: #0F6FD8;
     font-family: 'Inter', sans-serif;
     display: inline-block;
     margin-bottom: 15px;
@@ -993,7 +1009,7 @@ body.modal-open {
 
 /* Title */
 .about-title {
-    font-size: 41px;
+    font-size: 32px;
     font-weight: 700;
     line-height: 52px;
     font-family: Inter;
@@ -1043,7 +1059,7 @@ body.modal-open {
 }
 
 .btn-learn {
-    background: #404959;
+    background: #1A1F2E;
     color: #ffffff;
     border-radius: 12px;
     text-decoration: none;
@@ -1146,13 +1162,13 @@ body.modal-open {
     font-family: Inter;
     line-height: 25px;
     letter-spacing: 0;
-    font-size: 41px;
+    font-size: 32px;
     font-weight: 700;
     text-align: center;
 }
 
 .section-offer span {
-    color: #F38B5C;
+    color: #0F6FD8;
 }
 
 .section-desc {
@@ -1195,7 +1211,7 @@ body.modal-open {
 .card-box h4 {
     font-size: 22px;
     font-weight: 700;
-    background: linear-gradient(90deg, #F38B5C, #666666);
+    background: linear-gradient(90deg, #0F6FD8, #666666);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     margin-top: 20px;
@@ -1214,7 +1230,7 @@ body.modal-open {
 }
 
 .card-box:hover {
-    box-shadow: 0 0 20px #F38B5C, 0 0 15px #FCE2D6;
+    box-shadow: 0 0 20px #0F6FD8, 0 0 15px #E3F2FF;
     transform: scale(1.02);
 }
 
@@ -1231,7 +1247,7 @@ body.modal-open {
 
 /* Active dot */
 .swiper-pagination-bullet-active {
-    background: #F38B5C;
+    background: #0F6FD8;
     transform: scale(1.4);
 }
 
@@ -1289,7 +1305,7 @@ body.modal-open {
 /* =================== brand next level css ====================== */
 
 .brand-next-level {
-    background: rgba(244, 139, 92, 0.25);
+    background: rgba(15, 111, 216, 0.25);
     padding: 50px 0;
     font-family: Inter;
 }
@@ -1305,12 +1321,12 @@ body.modal-open {
     font-weight: 500;
     line-height: 160%;
     letter-spacing: 0;
-    color: #FF5B2E;
+    color: #0F6FD8;
     margin-bottom: 15px;
 }
 
 .next-level-heading {
-    font-size: 41px;
+    font-size: 32px;
     font-weight: 700;
     line-height: 59px;
     letter-spacing: 0;
@@ -1360,7 +1376,7 @@ body.modal-open {
     align-items: center;
     font-weight: bold;
     font-size: 20px;
-    color: #F96037;
+    color: #0F6FD8;
 }
 
 .feature-iconn {
@@ -1373,7 +1389,7 @@ body.modal-open {
     align-items: center;
     font-weight: bold;
     font-size: 20px;
-    color: #F96037;
+    color: #0F6FD8;
 }
 
 .learn-btn {
@@ -1383,7 +1399,7 @@ body.modal-open {
     width: 240px;
     height: 50px;
     line-height: 67px;
-    background: linear-gradient(90deg, #FF6036, #404959);
+    background: linear-gradient(90deg, #0F6FD8, #1A1F2E);
     color: #ffffff;
     font-size: 20px;
     font-weight: 700;
@@ -1438,11 +1454,11 @@ body.modal-open {
 
 /* Heading */
 .portfolio-title {
-    font-size: 41px;
+    font-size: 32px;
     font-weight: 600;
     line-height: 25px;
     letter-spacing: 0;
-    color: #F96037;
+    color: #0F6FD8;
     text-align: center;
     margin-bottom: 60px;
 }
@@ -1454,7 +1470,7 @@ body.modal-open {
     width: 100%;
     max-width: 520px;
     height: 550px;
-    border: 2px solid #F38B5C;
+    border: 2px solid #0F6FD8;
     padding: 20px;
     border-radius: 16px;
     position: relative;
@@ -1463,7 +1479,7 @@ body.modal-open {
 
 .portfolio-card:hover {
     transform: translateY(-10px);
-    box-shadow: 0px 0px 7px #F96037;
+    box-shadow: 0px 0px 7px #0F6FD8;
 }
 
 .portfolio-card img {
@@ -1480,7 +1496,7 @@ body.modal-open {
     line-height: 136%;
     font-weight: 700;
     letter-spacing: 0;
-    color: #F96037;
+    color: #0F6FD8;
     margin-bottom: 15px;
 }
 
@@ -1494,7 +1510,7 @@ body.modal-open {
 
 /* Read more */
 .read-more {
-    color: #F96037;
+    color: #0F6FD8;
     text-decoration: none;
     font-weight: 600;
     background: transparent;
@@ -1513,7 +1529,7 @@ body.modal-open {
 
 .read-more:hover {
     color: #ffffff;
-    background: #F96037;
+    background: #0F6FD8;
     border-radius: 2px;
     transform: scale(1.04);
 
@@ -1529,7 +1545,7 @@ body.modal-open {
 .down-btn {
     width: 105px;
     height: 67px;
-    background: #404959;
+    background: #1A1F2E;
     border-radius: 12px;
     border: none;
     color: #ffffff;
@@ -1609,7 +1625,7 @@ body.modal-open {
 
 /* Heading */
 .impact-title {
-    font-size: 41px;
+    font-size: 32px;
     font-weight: 700;
     line-height: 25px;
     letter-spacing: 0;
@@ -1658,7 +1674,7 @@ body.modal-open {
     gap: 40px;
     width: 100%;
     max-width: 1000px;
-    border-bottom: 2px solid #F38B5C;
+    border-bottom: 2px solid #0F6FD8;
     margin: 0 auto;
     position: relative;
     height: auto;
@@ -1671,7 +1687,7 @@ body.modal-open {
     border-radius: 50%;
     background: transparent;
     border: none;
-    color: #404959;
+    color: #1A1F2E;
     font-size: 30px;
     font-weight: 800;
     cursor: pointer;
@@ -1683,7 +1699,7 @@ body.modal-open {
 }
 
 .nav-btn:hover {
-    background: #404959;
+    background: #1A1F2E;
     color: #ffffff;
     font-size: 20px;
 
@@ -1794,9 +1810,9 @@ body.modal-open {
 
 /* Border only bottom */
 .border-wraper {
-    border-left: 3px solid #F38B5C;
+    border-left: 3px solid #0F6FD8;
     padding-bottom: 25px;
-    border-right: 3px solid #F38B5C;
+    border-right: 3px solid #0F6FD8;
     padding: 10px;
     width: 100%;
     height: 230px;
@@ -1804,7 +1820,7 @@ body.modal-open {
 
 /* Stars */
 .starss {
-    color: #F38B5C;
+    color: #0F6FD8;
     margin-bottom: 15px;
     font-size: 25px;
 }
@@ -1826,7 +1842,7 @@ body.modal-open {
     font-size: 32px;
     font-weight: 700;
     line-height: 136%;
-    color: #F96037;
+    color: #0F6FD8;
     letter-spacing: 0;
     margin-bottom: 10px;
 }
@@ -1914,7 +1930,7 @@ body.modal-open {
     width: 35px;
     height: 33px;
     border-radius: 10px;
-    background: #F38B5C;
+    background: #0F6FD8;
     color: #fff;
     font-size: 22px;
     display: flex;
@@ -1947,7 +1963,7 @@ body.modal-open {
 }
 
 .faq-item.active .faq-toggle {
-    background: #404959;
+    background: #1A1F2E;
 }
 
 /* MOBILE */
@@ -1997,7 +2013,7 @@ body.modal-open {
 
 /* LEFT */
 .seo-title {
-    font-size: 40px;
+    font-size: 32px;
     font-weight: 600;
     line-height: 62px;
     letter-spacing: 0;
@@ -2076,7 +2092,7 @@ body.modal-open {
     position: absolute;
     left: 0;
     top: 12px;
-    color: #F38B5C;
+    color: #0F6FD8;
     font-size: 24px;
     font-weight: bold;
     line-height: 1;
@@ -2095,7 +2111,7 @@ body.modal-open {
 }
 
 .toc-list li a:hover {
-    color: #F38B5C;
+    color: #0F6FD8;
 }
 
 /* MOBILE */
@@ -2187,16 +2203,16 @@ body.modal-open {
 }
 
 .page-btn:hover {
-    background: #404959;
+    background: #1A1F2E;
     border: none;
     color: #ffffff;
 
 }
 
 .page-btn.active {
-    background: #F96037;
+    background: #0F6FD8;
     color: #fff;
-    border-color: #F96037;
+    border-color: #0F6FD8;
 }
 
 .founder-img {
@@ -2238,7 +2254,7 @@ body.modal-open {
 }
 
 .calendar-header button:hover {
-    background: #F38B5C;
+    background: #0F6FD8;
     color: #fff;
 
 }
@@ -2270,7 +2286,7 @@ body.modal-open {
 }
 
 .calendar-day.active {
-    background: #F38B5C;
+    background: #0F6FD8;
     border-radius: 50%;
     width: 40px;
     height: 40px;
@@ -2312,7 +2328,7 @@ body.modal-open {
 }
 
 .submitt-btnn {
-    background: #F38B5C;
+    background: #0F6FD8;
     border: none;
     padding: 12px;
     color: #fff;
@@ -2374,7 +2390,7 @@ body.modal-open {
 
 .bullet-text {
     font-family: 'Lexend Deca', sans-serif;
-    color: #F38B5C;
+    color: #0F6FD8;
     font-weight: 500;
     font-size: 13px;
     margin-top: 12px;
@@ -2399,7 +2415,7 @@ body.modal-open {
 }
 
 .modal-header button:hover {
-    color: #F38B5C !important;
+    color: #0F6FD8 !important;
 
 }
 
@@ -2419,7 +2435,7 @@ body.modal-open {
     width: 100%;
     max-width: 734px;
     height: 213px;
-    background: #FCE2D6;
+    background: #E3F2FF;
     border-radius: 21px;
     padding: 30px;
 
@@ -2453,7 +2469,7 @@ body.modal-open {
 }
 
 .edit-link {
-    color: #F38B5C;
+    color: #0F6FD8;
     margin-left: 10px;
     text-decoration: none;
 }
@@ -2463,7 +2479,7 @@ body.modal-open {
     width: 100%;
     height: 40px;
     border-radius: 12px;
-    border: 1px solid #F96037;
+    border: 1px solid #0F6FD8;
     background: #EFEFEF;
     padding: 0 15px;
     font-family: Inter;
@@ -2473,7 +2489,7 @@ body.modal-open {
     height: 70px;
     width: 100%;
     border-radius: 12px;
-    border: 1px solid #F96037;
+    border: 1px solid #0F6FD8;
     background: #EFEFEF;
     font-family: Inter;
     padding-left: 12px;
@@ -2484,14 +2500,14 @@ body.modal-open {
     width: 119px;
     height: 40px;
     background: #EFEFEF;
-    border: 1px solid #F96037;
+    border: 1px solid #0F6FD8;
     border-radius: 12px;
 }
 
 .confirm-btn {
     width: 119px;
     height: 40px;
-    background: #F38B5C;
+    background: #0F6FD8;
     border: none;
     color: #fff;
     border-radius: 12px;
@@ -2500,4 +2516,186 @@ body.modal-open {
 .nav-logoo {
     width: 140px;
     height: 100px;
+}
+
+
+/* ======= MODERN DROPDOWN MENU ======= */
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 280px;
+    margin-top: 8px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: rgba(10, 21, 32, 0.98);
+    backdrop-filter: blur(18px);
+    padding: 12px 0;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: all 0.18s ease;
+    z-index: 100;
+    pointer-events: none;
+}
+
+.dropdown-menu.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.dropdown-menu .dropdown-item {
+    display: block;
+    width: 100%;
+    padding: 10px 16px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.6;
+    transition: all 0.18s ease;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    font-family: 'Inter', sans-serif;
+}
+
+.dropdown-menu .dropdown-item:hover,
+.dropdown-menu .dropdown-item:focus {
+    background: rgba(15, 111, 216, 0.15);
+    color: var(--accent);
+    padding-left: 20px;
+}
+
+.dropdown-menu .dropdown-item.active {
+    background: rgba(15, 111, 216, 0.25);
+    color: var(--accent);
+}
+
+.dropdown-menu .dropdown-divider {
+    height: 1px;
+    margin: 6px 0;
+    background: var(--line);
+    border: none;
+}
+
+.dropdown-menu .dropdown-header {
+    display: block;
+    padding: 10px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Dropdown trigger animation */
+.dropdown-trigger {
+    position: relative;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.18s ease;
+}
+
+.dropdown-trigger:hover {
+    color: var(--accent);
+}
+
+.dropdown-trigger i {
+    transition: transform 0.18s ease;
+    font-size: 12px;
+}
+
+.dropdown-trigger.active i {
+    transform: rotate(180deg);
+}
+
+/* Dropdown responsive design */
+@media (max-width: 768px) {
+    .dropdown-menu {
+        min-width: 240px;
+        margin-top: 6px;
+    }
+
+    .dropdown-menu .dropdown-item {
+        padding: 8px 14px;
+        font-size: 13px;
+    }
+
+    .dropdown-menu .dropdown-item:hover {
+        padding-left: 16px;
+    }
+
+    .dropdown-menu .dropdown-header {
+        padding: 8px 14px;
+        font-size: 11px;
+    }
+}
+
+/* Dropdown with submenu support */
+.dropdown-menu .dropdown-submenu {
+    position: relative;
+}
+
+.dropdown-menu .dropdown-submenu > .dropdown-item::after {
+    content: '';
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 4px;
+    border-right: 2px solid currentColor;
+    border-top: 2px solid currentColor;
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.dropdown-menu .dropdown-submenu .dropdown-menu {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    margin-top: 0;
+    margin-left: 4px;
+}
+
+/* Dropdown dark theme support */
+@media (prefers-color-scheme: dark) {
+    .dropdown-menu {
+        background: rgba(10, 21, 32, 0.98);
+        border-color: var(--line);
+    }
+
+    .dropdown-menu .dropdown-item {
+        color: var(--ink);
+    }
+
+    .dropdown-menu .dropdown-item:hover,
+    .dropdown-menu .dropdown-item:focus {
+        background: rgba(15, 111, 216, 0.15);
+        color: var(--accent);
+    }
+}
+
+/* Dropdown animation enhancements */
+@keyframes dropdownFadeIn {
+    from {
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+}
+
+.dropdown-menu.show {
+    animation: dropdownFadeIn 0.18s ease forwards;
 }

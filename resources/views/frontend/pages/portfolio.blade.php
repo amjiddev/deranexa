@@ -24,7 +24,7 @@
             font-weight: 700;
             line-height: 41px;
             letter-spacing: 0;
-            color: #F96037;
+            color: #0F6FD8;
         }
 
         .dm-title {
@@ -64,7 +64,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background: #F96037;
+            background: #0F6FD8;
             color: #ffffff;
             border-radius: 12px;
             font-weight: 600;
@@ -144,7 +144,7 @@
             height: 40px;
             border-radius: 50%;
             background: transparent;
-            color: #F96037;
+            color: #0F6FD8;
             border: none;
             font-size: 20px;
             cursor: pointer;
@@ -190,8 +190,8 @@
         }
 
         .cat-btn.active {
-            background: rgba(244, 139, 92, 0.25);
-            color: #F48B5C;
+            background: rgba(15, 111, 216, 0.25);
+            color: #0F6FD8;
         }
 
         /* card */
@@ -376,7 +376,7 @@
             align-items: center;
             width: 353px;
             height: 67px;
-            background-color: #404959;
+            background-color: #1A1F2E;
             color: #ffffff;
             font-size: 28px;
             font-weight: 600;

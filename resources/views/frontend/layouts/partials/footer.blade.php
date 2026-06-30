@@ -1,6 +1,6 @@
 <style>
     .site-footer {
-        background: #404959;
+        background: #1A1F2E;
         padding: 60px 0;
         color: #fff;
         font-family: Inter;
@@ -56,7 +56,7 @@
     }
 
     .footer-contact li i {
-        color: #F96037;
+        color: #0F6FD8;
         font-size: 20px;
     }
 
@@ -74,8 +74,8 @@
         width: 40px;
         height: 40px;
         background: #FAFAFA;
-        /* color: #404959; */
-        color: #F38B5C;
+        /* color: #1A1F2E; */
+        color: #0F6FD8;
         border-radius: 50%;
         display: flex;
         align-items: center;
@@ -85,7 +85,7 @@
     }
 
     .footer-social a:hover {
-        background: #404959;
+        background: #1A1F2E;
         color: #fff;
     }
 
@@ -124,7 +124,7 @@
 
     .footer-links li a:hover {
         /* color: #dcdcdc; */
-        color: #F96037;
+        color: #0F6FD8;
 
 
     }
@@ -193,7 +193,7 @@
     .footer-cta {
         max-width: 1286px;
         margin: 0 auto;
-        background: #F96037;
+        background: #0F6FD8;
         padding: 35px 20px;
         border-top-left-radius: 12px;
         border-top-right-radius: 12px;
@@ -224,7 +224,7 @@
         width: 80px;
         height: 80px;
         background: #ffffff;
-        color: #F38B5C;
+        color: #0F6FD8;
         border-radius: 50%;
         display: flex;
         align-items: center;
@@ -364,7 +364,7 @@
 
     /* HEADER */
     .question-header {
-        background: #404959;
+        background: #1A1F2E;
         border: none;
     }
 
@@ -381,7 +381,7 @@
 
     /* BODY */
     .question-body {
-        background: #FCE2D6;
+        background: #E3F2FF;
         padding: 20px 30px;
 
     }
@@ -401,8 +401,8 @@
         width: 100%;
         max-width: 381px;
         height: 30px;
-        background: #FCE2D6;
-        border: 1px solid #F96037;
+        background: #E3F2FF;
+        border: 1px solid #0F6FD8;
         border-radius: 12px;
         padding: 0 15px;
         margin-bottom: 8px;
@@ -426,7 +426,7 @@
     .send-btn {
         width: 100px;
         height: 30px;
-        background: #404959;
+        background: #1A1F2E;
         color: #fff;
         border: none;
         border-radius: 12px;

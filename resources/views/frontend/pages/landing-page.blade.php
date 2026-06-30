@@ -46,7 +46,7 @@
         }
 
         .calendar-header button:hover {
-            background: #F38B5C;
+            background: #0F6FD8;
             color: #fff;
 
         }
@@ -78,7 +78,7 @@
         }
 
         .calendar-day.active {
-            background: #F38B5C;
+            background: #0F6FD8;
             border-radius: 50%;
             width: 40px;
             height: 40px;
@@ -120,7 +120,7 @@
         }
 
         .submitt-btnn {
-            background: #F38B5C;
+            background: #0F6FD8;
             border: none;
             padding: 12px;
             color: #fff;
@@ -191,7 +191,7 @@
         }
 
         .modal-header button:hover {
-            color: #F38B5C !important;
+            color: #0F6FD8 !important;
 
         }
 
@@ -211,7 +211,7 @@
             width: 100%;
             max-width: 734px;
             height: 213px;
-            background: #FCE2D6;
+            background: #E3F2FF;
             border-radius: 21px;
             padding: 30px;
             color: #044343;
@@ -241,7 +241,7 @@
         }
 
         .edit-link {
-            color: #F38B5C;
+            color: #0F6FD8;
             margin-left: 10px;
             text-decoration: none;
         }
@@ -251,7 +251,7 @@
             width: 100%;
             height: 40px;
             border-radius: 12px;
-            border: 1px solid #F96037;
+            border: 1px solid #0F6FD8;
             background: #EFEFEF;
             padding: 0 15px;
             font-family: Inter;
@@ -261,7 +261,7 @@
             height: 70px;
             width: 100%;
             border-radius: 12px;
-            border: 1px solid #F96037;
+            border: 1px solid #0F6FD8;
             background: #EFEFEF;
             font-family: Inter;
             padding-left: 12px;
@@ -272,14 +272,14 @@
             width: 119px;
             height: 40px;
             background: #EFEFEF;
-            border: 1px solid #F96037;
+            border: 1px solid #0F6FD8;
             border-radius: 12px;
         }
 
         .confirm-btn {
             width: 119px;
             height: 40px;
-            background: #F38B5C;
+            background: #0F6FD8;
             border: none;
             color: #fff;
             border-radius: 12px;
@@ -326,7 +326,7 @@
         }
 
         .brand-title span {
-            color: #F96037;
+            color: #0F6FD8;
         }
 
         .hero-title {
@@ -773,7 +773,7 @@
             },
             {
                 text: "Impact",
-                gradient: "linear-gradient(90deg, #FCE2D6, #f8b4a0)"
+                gradient: "linear-gradient(90deg, #E3F2FF, #f8b4a0)"
             }
         ];
 

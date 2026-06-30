@@ -37,7 +37,7 @@
 
         /* BUTTON */
         .category-btn {
-            background: #F38B5C;
+            background: #0F6FD8;
             width: 286px;
             height: 45px;
             border-radius: 21px;
@@ -55,7 +55,7 @@
             background-color: #e77b4d;
             /* slightly darker shade */
             transform: translateY(-2px);
-            box-shadow: 0px -4px 0 #404959;
+            box-shadow: 0px -4px 0 #1A1F2E;
         }
 
 

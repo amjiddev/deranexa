@@ -2,7 +2,7 @@
     /* =====================project-section========================= */
 
     .project-section {
-        background: rgba(244, 139, 92, 0.25);
+        background: rgba(15, 111, 216, 0.25);
         padding: 40px 0;
         font-family: Inter, sans-serif;
         margin-top: 20px;
@@ -25,7 +25,7 @@
         line-height: 160%;
         max-width: 811px;
         margin: 0 auto 40px;
-        color: #404959;
+        color: #1A1F2E;
     }
 
     /* BUTTON */
@@ -36,7 +36,7 @@
         align-items: center;
         justify-content: center;
 
-        background: linear-gradient(90deg, #FF6036, #404959);
+        background: linear-gradient(90deg, #0F6FD8, #1A1F2E);
         border-radius: 12px;
 
         font-size: 22px;

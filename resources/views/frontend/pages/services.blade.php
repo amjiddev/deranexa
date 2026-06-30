@@ -58,7 +58,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background: #F96037;
+            background: #0F6FD8;
             color: #ffffff;
             border-radius: 12px;
             font-weight: 600;
@@ -172,8 +172,8 @@
             justify-content: center;
             align-items: center;
             background: #F7F7F7;
-            color: #F96037;
-            border: 4px solid #F96037;
+            color: #0F6FD8;
+            border: 4px solid #0F6FD8;
             text-decoration: none;
             border-radius: 12px;
             font-weight: 600;
@@ -238,7 +238,7 @@
         }
 
         .tech-heading span {
-            color: #F38B5C;
+            color: #0F6FD8;
         }
 
         /* Description */
@@ -267,7 +267,7 @@
         .stat-item h3 {
             font-size: 36px;
             font-weight: 700;
-            color: #F38B5C;
+            color: #0F6FD8;
             margin-bottom: 5px;
         }
 
@@ -347,14 +347,14 @@
 
         .who-we-serve-section {
             padding: 50px 0;
-            background: rgba(244, 139, 92, 0.25);
-            box-shadow: 0 0px 40px #FF5B2E;
+            background: rgba(15, 111, 216, 0.25);
+            box-shadow: 0 0px 40px #0F6FD8;
             font-family: Inter;
         }
 
         /* Top text */
         .serve-tag {
-            color: #FF5B2E;
+            color: #0F6FD8;
             font-weight: 300;
             font-size: 28px;
             line-height: 160%;
@@ -377,7 +377,7 @@
             width: 100%;
             max-width: 400px;
             height: 425px;
-            background: #FCE2D6;
+            background: #E3F2FF;
             border: 5px solid #ffffff;
             border-radius: 30px;
             display: flex;
@@ -396,7 +396,7 @@
             width: 100%;
             max-width: 370px;
             height: 400px;
-            background: #404959;
+            background: #1A1F2E;
             border-radius: 13px;
             padding: 35px 30px;
             color: #ffffff;
@@ -419,7 +419,7 @@
             letter-spacing: 0;
             max-width: 350px;
             margin-bottom: 15px;
-            background: linear-gradient(90deg, #F38B5C, #666666);
+            background: linear-gradient(90deg, #0F6FD8, #666666);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -438,7 +438,7 @@
         .learn-bttn {
             width: 200px;
             height: 50px;
-            background: linear-gradient(90deg, #FF6036, #404959);
+            background: linear-gradient(90deg, #0F6FD8, #1A1F2E);
             color: #ffffff;
             display: flex;
             align-items: center;
@@ -535,7 +535,7 @@
         .contact-btn {
             width: 241px;
             height: 59px;
-            background: #FF6036;
+            background: #0F6FD8;
             border-radius: 12px;
             font-size: 25px;
             line-height: 25px;

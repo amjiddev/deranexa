@@ -26,7 +26,7 @@
             font-weight: 700;
             line-height: 41px;
             letter-spacing: 0;
-            color: #F96037;
+            color: #0F6FD8;
         }
 
         .dm-title {
@@ -66,7 +66,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background: #F96037;
+            background: #0F6FD8;
             color: #ffffff;
             border-radius: 12px;
             font-weight: 600;
@@ -162,7 +162,7 @@
             max-width: 508px;
             height: 490px;
             background: #FFFFFF;
-            border: 5px solid #F38B5C;
+            border: 5px solid #0F6FD8;
             border-radius: 30px;
             display: flex;
             align-items: center;
@@ -183,7 +183,7 @@
             width: 100%;
             max-width: 395px;
             height: 460px;
-            background: #404959;
+            background: #1A1F2E;
             border-radius: 13px;
             padding: 35px 30px;
             color: #ffffff;
@@ -209,7 +209,7 @@
             letter-spacing: 0;
             max-width: 350px;
             margin-bottom: 15px;
-            background: linear-gradient(90deg, #F38B5C, #666666);
+            background: linear-gradient(90deg, #0F6FD8, #666666);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -234,7 +234,7 @@
             width: 241px;
             height: 59px;
 
-            background: linear-gradient(90deg, #FF6036, #404959);
+            background: linear-gradient(90deg, #0F6FD8, #1A1F2E);
             color: #ffffff;
 
             display: inline-flex;
@@ -272,7 +272,7 @@
             width: 499px;
             height: 67px;
 
-            background: #404959;
+            background: #1A1F2E;
             color: #ffffff;
 
             display: inline-flex;
@@ -392,7 +392,7 @@
             max-width: 457px;
             height: 197px;
             border-radius: 30px;
-            border: 5px solid #F38B5C;
+            border: 5px solid #0F6FD8;
             padding: 25px 25px;
             display: flex;
             flex-direction: column;
@@ -405,7 +405,7 @@
         }
 
         .gray-card {
-            background: #404959;
+            background: #1A1F2E;
         }
 
         /* Icon */
@@ -522,7 +522,7 @@
         .performance-numberr {
             font-size: 24px;
             font-weight: 700;
-            color: #F38B5C;
+            color: #0F6FD8;
             min-width: 40px;
         }
 
@@ -603,12 +603,12 @@
             max-width: 387px;
             height: 58px;
             border-radius: 14px;
-            /* border: 2px solid #F96037; */
+            /* border: 2px solid #0F6FD8; */
 
         }
 
         .custom-input:focus {
-            border: 2px solid #F96037;
+            border: 2px solid #0F6FD8;
             outline: none;
 
         }
@@ -650,7 +650,7 @@
         .country-code:focus,
         .phone-number:focus {
             box-shadow: none;
-            border-color: #F96037;
+            border-color: #0F6FD8;
         }
 
 
@@ -662,7 +662,7 @@
         .message-field {
             background: transparent;
             border: none;
-            border-bottom: 2px solid #F96037;
+            border-bottom: 2px solid #0F6FD8;
             border-radius: 0;
             color: #fff;
             max-width: 752px;
@@ -672,12 +672,12 @@
         .message-field:focus {
             box-shadow: none;
             background: transparent;
-            border-bottom: 3px solid #F96037;
+            border-bottom: 3px solid #0F6FD8;
             color: #ffffff;
         }
 
         .submit-btn {
-            background: #F96037;
+            background: #0F6FD8;
             color: #ffffff;
             border-radius: 12px;
             border: none;
@@ -720,12 +720,12 @@
         }
 
         .form-check-input:checked {
-            background-color: #F96037;
-            border-color: #F96037;
+            background-color: #0F6FD8;
+            border-color: #0F6FD8;
         }
 
         .form-box {
-            background-color: #404959;
+            background-color: #1A1F2E;
             padding: 30px;
             height: auto;
 

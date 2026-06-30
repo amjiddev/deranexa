@@ -25,7 +25,7 @@
             font-weight: 700;
             line-height: 41px;
             letter-spacing: 0;
-            color: #F96037;
+            color: #0F6FD8;
         }
 
         .dm-title {
@@ -65,7 +65,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background: #F96037;
+            background: #0F6FD8;
             color: #ffffff;
             border-radius: 12px;
             font-weight: 600;
@@ -137,7 +137,7 @@
             width: 40px;
             height: 40px;
             border-radius: 50%;
-            background: #404959;
+            background: #1A1F2E;
             color: #fff;
             border: none;
             font-size: 20px;
@@ -169,7 +169,7 @@
             min-width: 193px;
             height: 58px;
             border-radius: 21px;
-            background: #F38B5C;
+            background: #0F6FD8;
             color: #fff;
             border: none;
             font-size: 28px;
@@ -179,7 +179,7 @@
         }
 
         .cat-btn.active {
-            background: #404959;
+            background: #1A1F2E;
         }
 
         /* BLOG CARD */
@@ -218,7 +218,7 @@
             width: 232px;
             height: 45px;
             border-radius: 21px;
-            background: #F38B5C;
+            background: #0F6FD8;
             color: #ffffff;
             border: none;
             font-size: 18px;
@@ -271,7 +271,7 @@
         }
 
         .blog-footer a:hover {
-            color: #F96037;
+            color: #0F6FD8;
 
         }
 
@@ -293,16 +293,16 @@
         }
 
         .page-btn:hover {
-            background: #404959;
+            background: #1A1F2E;
             border: none;
             color: #ffffff;
 
         }
 
         .page-btn.active {
-            background: #F96037;
+            background: #0F6FD8;
             color: #fff;
-            border-color: #F96037;
+            border-color: #0F6FD8;
         }
 
         @media(max-width:768px) {
@@ -346,7 +346,7 @@
         }
 
         .digital-card:hover {
-            box-shadow: 0 0 8px #404959;
+            box-shadow: 0 0 8px #1A1F2E;
 
         }
 
@@ -363,7 +363,7 @@
             width: 137px;
             height: 45px;
             border-radius: 21px;
-            background: #F38B5C;
+            background: #0F6FD8;
             color: #ffffff;
             border: none;
             font-size: 18px;
@@ -376,7 +376,7 @@
         }
 
         .digital-tag:hover {
-            background: #404959;
+            background: #1A1F2E;
 
         }
 

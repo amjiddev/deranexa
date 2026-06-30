@@ -24,7 +24,7 @@
             font-weight: 700;
             line-height: 41px;
             letter-spacing: 0;
-            color: #F96037;
+            color: #0F6FD8;
         }
 
         .dm-title {
@@ -64,7 +64,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background: #F96037;
+            background: #0F6FD8;
             color: #ffffff;
             border-radius: 12px;
             font-size: 15px;
@@ -137,7 +137,7 @@
 
         /* RIGHT COLUMN */
         .about-right {
-            border-left: 1px solid #F96037;
+            border-left: 1px solid #0F6FD8;
             padding-left: 30px;
             display: flex;
             flex-wrap: wrap;
@@ -148,7 +148,7 @@
         .about-card {
             width: 172px;
             height: 120px;
-            background: #404959;
+            background: #1A1F2E;
             border-radius: 12px;
             color: #ffffff;
             display: flex;
@@ -492,7 +492,7 @@
         .about-proposal-btn {
             width: 250px;
             height: 50px;
-            background: #404959;
+            background: #1A1F2E;
             color: #ffffff;
 
             font-size: 16px;
@@ -522,7 +522,7 @@
 
         /* SECTION BG */
         .team-section {
-            background: #F38B5C;
+            background: #0F6FD8;
             font-family: Inter;
         }
 
@@ -629,7 +629,7 @@
             justify-content: center;
             width: 350px;
             height: 50px;
-            background: #404959;
+            background: #1A1F2E;
             border-radius: 12px;
             color: #ffffff;
             font-size: 20px;
@@ -652,13 +652,13 @@
             width: 50px;
             height: 50px;
             border-radius: 50%;
-            background: #FCE2D6;
+            background: #E3F2FF;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 32px;
             font-weight: 700;
-            color: #404959;
+            color: #1A1F2E;
             margin-top: 40px;
         }
 
@@ -788,8 +788,8 @@
         }
 
         .tab-btn.active {
-            color: #F38B5C;
-            border-bottom: 2px solid #F38B5C;
+            color: #0F6FD8;
+            border-bottom: 2px solid #0F6FD8;
         }
 
         /* Content */
@@ -803,7 +803,7 @@
 
         /* Text */
         .tab-label {
-            color: #F38B5C;
+            color: #0F6FD8;
             font-weight: 700;
             font-size: 18px;
             line-height: 59px;
@@ -847,13 +847,13 @@
         }
 
         .info-btn i {
-            color: #FF6036;
+            color: #0F6FD8;
             font-size: 20px;
         }
 
         /* Buttons */
         .btn-primary-custom {
-            background: #FF6036;
+            background: #0F6FD8;
             color: #ffffff;
             width: 240px;
             height: 50px;
