@@ -37,10 +37,17 @@ class CaseStudyController extends Controller
     {
         // Legacy 301: the Delhi Hair Salon case study used to live under
         // the misspelt slug "dehli-hair-saloon-…". The slug was renamed in
-        // the database (see migration 2026_12_09_000003); redirect any old
-        // "dehli-…" URL to its corrected "delhi-…" form instead of 404ing.
+        // the database (see migration 2026_12_09_000003) to
+        // "delhi-hair-salon-…", so BOTH misspellings must be corrected:
+        // "dehli-" -> "delhi-" AND "-saloon-" -> "-salon-".
+        // (Correcting only "dehli-" leaves "delhi-hair-saloon-…", which
+        // does not exist, so the old URL 404s instead of redirecting.)
         if (str_starts_with($slug, 'dehli-')) {
-            $correctedSlug = 'delhi-' . substr($slug, strlen('dehli-'));
+            $correctedSlug = str_replace(
+                ['dehli-', '-saloon-'],
+                ['delhi-', '-salon-'],
+                $slug
+            );
 
             if (CaseStudy::active()->where('slug', $correctedSlug)->exists()) {
                 return redirect()->route('case-studies.show', $correctedSlug, 301);
