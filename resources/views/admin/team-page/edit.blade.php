@@ -66,7 +66,20 @@
                 @endif
             </div>
 
-            <div class="col-md-6"></div>
+            <div class="col-md-6">
+                <label class="form-label">Mobile Hero Image</label>
+                <input type="file" class="form-control" name="hero_mobile_image" accept="image/*" onchange="previewImage(this, 'hero-mobile-image-preview')">
+                <small class="text-muted">Shown on phones/tablets (up to 768px). Portrait 900x1350 recommended. Max size: 5MB. If empty, the desktop image is used.</small>
+                @if($settings->hero_mobile_image)
+                <div class="preview-box mt-2">
+                    <img id="hero-mobile-image-preview" loading="lazy" src="{{ asset('storage/' . $settings->hero_mobile_image) }}" alt="Mobile Hero Image">
+                </div>
+                @else
+                <div class="preview-box mt-2" id="hero-mobile-image-preview">
+                    No image selected
+                </div>
+                @endif
+            </div>
         </div>
     </div>
 
