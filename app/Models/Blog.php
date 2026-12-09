@@ -114,6 +114,32 @@ class Blog extends Model
     }
 
     /**
+     * Get the bio shown in the "About the Author" box on a blog post.
+     *
+     * Priority: the author's own bio (editable in Admin > Users > Edit) >
+     * the approved bio for Muhammad Sohail Khan, Managing Director, who
+     * authors the DeraNexa blog > the previous generic sentence.
+     *
+     * The Sohail Khan text below uses only verified facts (name, role,
+     * what he writes about). No degree, experience or previous roles are
+     * claimed — those were never confirmed.
+     */
+    public function getAuthorBio(): string
+    {
+        if (!empty($this->author?->bio)) {
+            return $this->author->bio;
+        }
+
+        $authorName = $this->getAuthorName();
+
+        if (stripos($authorName, 'Sohail Khan') !== false) {
+            return 'Muhammad Sohail Khan is Managing Director of DeraNexa Technologies. He writes for DeraNexa about web development, SEO and digital marketing.';
+        }
+
+        return "This article was written by {$authorName}. Our team of experts shares insights and best practices to help you stay ahead.";
+    }
+
+    /**
      * Get formatted published date.
      */
     public function getPublishedDateFormatted(): ?string

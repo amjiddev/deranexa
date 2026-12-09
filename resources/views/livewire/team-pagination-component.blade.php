@@ -6,7 +6,7 @@
                     <div class="card-luxury text-center">
                         {{-- Team Member Photo --}}
                         @if($member['photo'] ?? false)
-                            <img loading="lazy" src="{{ asset('storage/' . $member['photo']) }}" alt="{{ $member['name'] ?? 'Team Member' }}"
+                            <img loading="lazy" src="{{ asset('storage/' . $member['photo']) }}" alt="{{ $member['full_name'] ?? $member['name'] ?? 'Team Member' }}"
                                  style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; margin-bottom: 1.5rem; border: 3px solid var(--dn-gold);">
                         @else
                             <div style="width: 150px; height: 150px; border-radius: 50%; background: rgba(201, 169, 110, 0.2); margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; border: 3px solid var(--dn-gold);">
@@ -16,7 +16,7 @@
 
                         {{-- Team Member Info --}}
                         <h5 style="color: var(--dn-gold); font-family: 'Playfair Display'; margin-bottom: 0.5rem;">
-                            {{ $member['name'] ?? 'Team Member' }}
+                            {{ $member['full_name'] ?? $member['name'] ?? 'Team Member' }}
                         </h5>
                         <p style="color: var(--dn-text-muted); margin-bottom: 1rem;">
                             {{ $member['position'] ?? 'Position' }}

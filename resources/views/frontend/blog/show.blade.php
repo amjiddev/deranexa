@@ -62,7 +62,7 @@
                         <div>
                             <h5 style="color: var(--dn-gold); margin-bottom: 0.5rem;">About the Author</h5>
                             <p style="color: var(--dn-text); margin-bottom: 0; line-height: 1.6;">
-                                This article was written by {{ $blog->getAuthorName() }}. Our team of experts shares insights and best practices to help you stay ahead.
+                                {{ $blog->getAuthorBio() }}
                             </p>
                         </div>
                     </div>
