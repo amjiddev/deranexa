@@ -21,6 +21,7 @@ class SubService extends Model
         'description',
         'hero_image',
         'hero_description',
+        'hero_mobile_image',
         'card_image',
         'icon',
         'show_on_landing',
@@ -98,6 +99,16 @@ class SubService extends Model
     public function getHeroImageUrl(): ?string
     {
         return $this->hero_image ? asset('storage/' . $this->hero_image) : null;
+    }
+
+    /**
+     * Get mobile (portrait) hero image URL, for screens <= 768px.
+     * Returns null when no mobile image is set — callers fall back
+     * to the desktop hero image.
+     */
+    public function getHeroMobileImageUrl(): ?string
+    {
+        return $this->hero_mobile_image ? asset('storage/' . $this->hero_mobile_image) : null;
     }
 
     /**

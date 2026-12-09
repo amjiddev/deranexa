@@ -22,6 +22,7 @@ class DisclaimerController extends Controller
             'title'       => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
             'hero_image'  => ['nullable', 'image', 'max:5120'], // 5MB
+            'hero_mobile_image' => ['nullable', 'image', 'max:5120'], // 5MB
             'content'     => ['required', 'string'],
             'version'     => ['nullable', 'string', 'max:50'],
         ]);
@@ -36,6 +37,14 @@ class DisclaimerController extends Controller
             }
             // Store new image
             $v['hero_image'] = $request->file('hero_image')->store('legal-pages', 'public');
+        }
+
+        // Handle mobile hero image upload (shown on screens <= 768px)
+        if ($request->hasFile('hero_mobile_image')) {
+            if ($disclaimer->hero_mobile_image) {
+                \Storage::disk('public')->delete($disclaimer->hero_mobile_image);
+            }
+            $v['hero_mobile_image'] = $request->file('hero_mobile_image')->store('legal-pages', 'public');
         }
 
         if (!isset($v['version'])) {

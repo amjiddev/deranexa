@@ -3,7 +3,10 @@
     // Determine background style based on image presence
     // Support both 'image' and 'backgroundImage' parameters for flexibility
     $heroImage = $backgroundImage ?? ($image ?? null);
-    
+    // Mobile (portrait) image: 'mobileImage' (or 'mobileBackgroundImage' alias).
+    // Shown on screens <= 768px when set; otherwise the desktop image is used.
+    $heroMobileImage = $mobileImage ?? ($mobileBackgroundImage ?? null);
+
     // Determine if hero should be full screen
     $isFullscreen = $fullscreen ?? false;
     $minHeight = $isFullscreen ? '100vh' : '600px';
@@ -13,20 +16,27 @@
     $isHomePage = request()->routeIs('home');
     $showWelcome = isset($hideWelcome) ? ! $hideWelcome : $isHomePage;
     $showStats = isset($hideStats) ? ! $hideStats : $isHomePage;
-    
-    if($heroImage) {
-        // Optimize hero image: convert to WebP if possible, add width/height attributes
-        // When image is present, use overlay that adapts to theme
-        // Dark theme: darker overlay, Light theme: lighter overlay
-        $backgroundStyle = "background-image: linear-gradient(135deg, rgba(10, 10, 10, 0.6) 0%, rgba(201, 169, 110, 0.05) 50%, rgba(10, 10, 10, 0.6) 100%), url('{$heroImage}'); background-size: cover; background-position: center;";
+
+    // Background images are passed to CSS via custom properties so a media
+    // query can swap in the portrait mobile image on small screens — an
+    // inline background-image cannot do media queries. The <style> block
+    // below paints the image + overlay from these variables. When no
+    // image is set at all, fall back to the plain gradient (inline).
+    $heroBgVars = '';
+    $backgroundStyle = '';
+    if ($heroImage) {
+        $heroBgVars = "--dn-hero-bg: url('{$heroImage}');";
+        if ($heroMobileImage) {
+            $heroBgVars .= " --dn-hero-bg-mobile: url('{$heroMobileImage}');";
+        }
     } else {
         // When no image, use gradient that adapts to theme
         $backgroundStyle = 'background: linear-gradient(135deg, var(--dn-dark) 0%, rgba(201, 169, 110, 0.1) 50%, var(--dn-dark) 100%);';
     }
 @endphp
 
-<section style="{{ $backgroundStyle }} padding: {{ $padding }}; position: relative; overflow: hidden; min-height: {{ $minHeight }}; display: flex; align-items: center; justify-content: flex-start; margin-top: {{ $marginTop }};" data-theme-section="hero" loading="eager">
-    
+<section class="dn-hero{{ $isFullscreen ? ' dn-hero-fullscreen' : '' }}" style="{{ $backgroundStyle }}{{ $heroBgVars ? ' ' . $heroBgVars : '' }} padding: {{ $padding }}; position: relative; overflow: hidden; min-height: {{ $minHeight }}; display: flex; align-items: center; justify-content: flex-start; margin-top: {{ $marginTop }};" data-theme-section="hero" loading="eager">
+
     {{-- Decorative Elements (optimized for performance) --}}
     <div style="position: absolute; top: -200px; right: -200px; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(201, 169, 110, 0.15) 0%, transparent 70%); pointer-events: none; will-change: auto;"></div>
     <div style="position: absolute; bottom: -300px; left: -300px; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(201, 169, 110, 0.1) 0%, transparent 70%); pointer-events: none; will-change: auto;"></div>
@@ -91,7 +101,15 @@
         }
     }
 
-    
+    /* Hero background image (desktop) + dark overlay, painted from the
+       --dn-hero-bg custom property set on the section. No image set:
+       the inline gradient background applies instead. */
+    [data-theme-section="hero"] {
+        background-image: linear-gradient(135deg, rgba(10, 10, 10, 0.6) 0%, rgba(201, 169, 110, 0.05) 50%, rgba(10, 10, 10, 0.6) 100%), var(--dn-hero-bg, none);
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
 
     /* Dark mode text (white/light) */
     [data-theme-section="hero"] h1 {
@@ -105,14 +123,40 @@
         text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6) !important;
     }
 
-    /* Ensure hero section has correct overlay in light mode */
+    /* Mobile (<= 768px): swap to the portrait mobile image when one was
+       uploaded (falls back to the desktop image otherwise), strengthen
+       the dark overlay so text stays readable, and tighten the layout
+       so nothing overflows a phone screen. */
     @media (max-width: 768px) {
-        h1 {
-            font-size: 2rem !important;
+        [data-theme-section="hero"] {
+            background-image: linear-gradient(135deg, rgba(10, 10, 10, 0.8) 0%, rgba(10, 10, 10, 0.55) 55%, rgba(10, 10, 10, 0.8) 100%), var(--dn-hero-bg-mobile, var(--dn-hero-bg, none)) !important;
+            background-size: cover;
+            background-position: center;
         }
 
-        p {
+        /* Shorter hero on phones (fullscreen heroes keep their height). */
+        [data-theme-section="hero"]:not(.dn-hero-fullscreen) {
+            min-height: 480px !important;
+            padding: 3.5rem 0 !important;
+        }
+
+        [data-theme-section="hero"] h1 {
+            font-size: 2rem !important;
+            line-height: 1.2 !important;
+            margin-bottom: 1rem !important;
+        }
+
+        [data-theme-section="hero"] p {
             font-size: 1rem !important;
+            line-height: 1.6 !important;
+            margin-bottom: 1.5rem !important;
+        }
+
+        [data-theme-section="hero"] .btn-lg {
+            padding: 0.65rem 1.25rem !important;
+            font-size: 0.95rem !important;
+            white-space: normal !important;
+            text-align: center;
         }
     }
 </style>

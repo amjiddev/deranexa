@@ -10,6 +10,7 @@
     'title' => $terms->title,
     'subtitle' => $terms->description ?? 'Please read our terms carefully',
     'image' => \Illuminate\Support\Facades\Storage::url($terms->hero_image),
+    'mobileImage' => $terms->getHeroMobileImageUrl(),
     'hideButtons' => true,
     'hideStats' => true,
     'fullscreen' => true,

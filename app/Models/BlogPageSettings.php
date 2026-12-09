@@ -11,6 +11,7 @@ class BlogPageSettings extends Model
         'hero_title',
         'hero_description',
         'hero_image',
+        'hero_mobile_image',
         'faq_enabled',
     ];
 
@@ -56,6 +57,7 @@ class BlogPageSettings extends Model
                 $table->string('hero_title')->nullable();
                 $table->text('hero_description')->nullable();
                 $table->string('hero_image')->nullable();
+                $table->string('hero_mobile_image')->nullable();
                 $table->timestamps();
             });
         }
@@ -67,5 +69,15 @@ class BlogPageSettings extends Model
             return null;
         }
         return asset('storage/' . $this->hero_image);
+    }
+
+    /**
+     * Get mobile (portrait) hero image URL, for screens <= 768px.
+     * Returns null when no mobile image is set — callers fall back
+     * to the desktop hero image.
+     */
+    public function getHeroMobileImageUrl(): ?string
+    {
+        return $this->hero_mobile_image ? asset('storage/' . $this->hero_mobile_image) : null;
     }
 }

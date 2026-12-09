@@ -12,6 +12,7 @@
 @php
     $servicesSettings = \App\Models\ServicesPageSettings::getInstance();
     $heroImage = $servicesSettings->getHeroImageUrl();
+    $heroMobileImage = $servicesSettings->getHeroMobileImageUrl();
 @endphp
 
 {{-- Hero Section --}}
@@ -19,6 +20,7 @@
     'title' => $servicesSettings->page_title ?: ($servicesSettings->hero_title ?? 'Our Services'),
     'subtitle' => $servicesSettings->page_description ?: ($servicesSettings->hero_description ?? 'End-to-end solutions tailored to accelerate your growth'),
     'image' => $heroImage,
+    'mobileImage' => $heroMobileImage,
 ])
 
 @if(empty($servicesSettings->page_title) && empty($servicesSettings->page_description))

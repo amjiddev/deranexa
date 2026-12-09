@@ -477,6 +477,7 @@
         'title' => $subService->title,
         'subtitle' => $subService->hero_description ?? $subService->description,
         'image' => $subService->hero_image ? asset('storage/' . $subService->hero_image) : null,
+        'mobileImage' => $subService->hero_mobile_image ? asset('storage/' . $subService->hero_mobile_image) : null,
         'hideWelcome' => true,
         'hideStats' => true,
     ])

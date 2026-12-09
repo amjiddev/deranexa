@@ -104,6 +104,17 @@
                 />
             </div>
 
+            <div class="col-md-6">
+                <x-image-uploader
+                    name="background_mobile_image"
+                    label="Mobile Hero Background Image"
+                    folder="portfolio/backgrounds"
+                    sizes="['hero', 'large']"
+                    :preview="isset($portfolio) && $portfolio->background_mobile_image ? asset('storage/' . $portfolio->background_mobile_image) : null"
+                    hint="Shown on phones/tablets (up to 768px). Portrait 900x1350 recommended. If empty, the desktop image is used."
+                />
+            </div>
+
             <div class="col-12">
                 <x-gallery-uploader
                     name="gallery_files"

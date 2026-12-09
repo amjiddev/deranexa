@@ -58,6 +58,7 @@ class LandingPageController extends Controller
             'hero_title'                 => ['nullable', 'string', 'max:255'],
             'hero_description'           => ['nullable', 'string'],
             'hero_image'                 => ['nullable', 'image', 'max:5120'], // 5MB
+            'hero_mobile_image'          => ['nullable', 'image', 'max:5120'], // 5MB
             'hero_primary_cta_text'      => ['nullable', 'string', 'max:100'],
             'hero_secondary_cta_text'    => ['nullable', 'string', 'max:100'],
             'show_hero'                  => ['nullable', 'in:on,1,true'],
@@ -125,6 +126,12 @@ class LandingPageController extends Controller
         if ($request->hasFile('hero_image')) {
             $path = $request->file('hero_image')->store('landing-page', 'public');
             $validated['hero_image'] = $path;
+        }
+
+        // Handle mobile hero image upload (shown on screens <= 768px)
+        if ($request->hasFile('hero_mobile_image')) {
+            $path = $request->file('hero_mobile_image')->store('landing-page', 'public');
+            $validated['hero_mobile_image'] = $path;
         }
 
         // Parse FAQ items if present

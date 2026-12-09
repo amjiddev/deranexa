@@ -10,6 +10,7 @@
     'title' => $disclaimer->title,
     'subtitle' => $disclaimer->description ?? 'Important information about our services',
     'image' => $disclaimer->hero_image ? Storage::url($disclaimer->hero_image) : null,
+    'mobileImage' => $disclaimer->getHeroMobileImageUrl(),
     'hideButtons' => true,
     'hideStats' => true,
     'fullscreen' => true,

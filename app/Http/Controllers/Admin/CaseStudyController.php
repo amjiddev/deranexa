@@ -33,6 +33,7 @@ class CaseStudyController extends Controller
             'content'          => ['nullable', 'string'],
             'thumbnail'        => ['nullable', 'image', 'mimes:jpeg,png,webp,gif', 'max:5120'],
             'background_image' => ['nullable', 'image', 'mimes:jpeg,png,webp,gif', 'max:5120'],
+            'background_mobile_image' => ['nullable', 'image', 'mimes:jpeg,png,webp,gif', 'max:5120'],
             'file_download'    => ['nullable', 'file', 'mimes:pdf', 'max:10240'],
             'website_url'      => ['nullable', 'url'],
             'meta_title'       => ['nullable', 'string', 'max:255'],
@@ -50,6 +51,11 @@ class CaseStudyController extends Controller
         // Handle background image upload
         if ($request->hasFile('background_image')) {
             $v['background_image'] = $request->file('background_image')->store('case-studies/backgrounds', 'public');
+        }
+
+        // Handle mobile background image upload (shown on screens <= 768px)
+        if ($request->hasFile('background_mobile_image')) {
+            $v['background_mobile_image'] = $request->file('background_mobile_image')->store('case-studies/backgrounds', 'public');
         }
 
         // Handle PDF upload
@@ -82,6 +88,7 @@ class CaseStudyController extends Controller
             'content'          => ['nullable', 'string'],
             'thumbnail'        => ['nullable', 'image', 'mimes:jpeg,png,webp,gif', 'max:5120'],
             'background_image' => ['nullable', 'image', 'mimes:jpeg,png,webp,gif', 'max:5120'],
+            'background_mobile_image' => ['nullable', 'image', 'mimes:jpeg,png,webp,gif', 'max:5120'],
             'file_download'    => ['nullable', 'file', 'mimes:pdf', 'max:10240'],
             'website_url'      => ['nullable', 'url'],
             'meta_title'       => ['nullable', 'string', 'max:255'],
@@ -103,6 +110,14 @@ class CaseStudyController extends Controller
                 Storage::disk('public')->delete($caseStudy->background_image);
             }
             $v['background_image'] = $request->file('background_image')->store('case-studies/backgrounds', 'public');
+        }
+
+        // Handle mobile background image upload (shown on screens <= 768px)
+        if ($request->hasFile('background_mobile_image')) {
+            if ($caseStudy->background_mobile_image) {
+                Storage::disk('public')->delete($caseStudy->background_mobile_image);
+            }
+            $v['background_mobile_image'] = $request->file('background_mobile_image')->store('case-studies/backgrounds', 'public');
         }
 
         // Handle PDF upload
@@ -129,6 +144,11 @@ class CaseStudyController extends Controller
             // Delete background image if exists
             if ($caseStudy->background_image) {
                 Storage::disk('public')->delete($caseStudy->background_image);
+            }
+
+            // Delete mobile background image if exists
+            if ($caseStudy->background_mobile_image) {
+                Storage::disk('public')->delete($caseStudy->background_mobile_image);
             }
 
             // Delete PDF if exists

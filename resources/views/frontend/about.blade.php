@@ -21,6 +21,7 @@
     'title' => $aboutSettings->hero_title ?? 'About Us',
     'subtitle' => $aboutSettings->hero_description ?? 'Dedicated to excellence and innovation',
     'image' => $aboutSettings->hero_image ? asset('storage/' . $aboutSettings->hero_image) : null,
+    'mobileImage' => $aboutSettings->getHeroMobileImageUrl(),
 ])
 
 {{-- Welcome Section --}}

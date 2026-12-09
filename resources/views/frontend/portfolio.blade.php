@@ -12,6 +12,7 @@
 @php
     $portfolioSettings = \App\Models\PortfolioPageSettings::getInstance();
     $heroImage = $portfolioSettings->getHeroImageUrl();
+    $heroMobileImage = $portfolioSettings->getHeroMobileImageUrl();
     $heroTitle = $portfolioSettings->page_title ?: $portfolioSettings->hero_title ?: 'Our Portfolio';
     $heroDescription = $portfolioSettings->page_description ?: $portfolioSettings->hero_description ?: 'A curated selection of our most impactful work';
 @endphp
@@ -21,6 +22,7 @@
     'title' => $heroTitle,
     'subtitle' => $heroDescription,
     'image' => $heroImage,
+    'mobileImage' => $heroMobileImage,
 ])
 
 {{-- Portfolio Section --}}

@@ -19,6 +19,7 @@
     'subtitle' => $caseStudy->industry ?? 'Case Study',
     'description' => $caseStudy->description,
     'backgroundImage' => $caseStudy->background_image ? asset('storage/' . $caseStudy->background_image) : null,
+    'mobileImage' => $caseStudy->background_mobile_image ? asset('storage/' . $caseStudy->background_mobile_image) : null,
     'hideStats' => true,
     'hideButtons' => true,
 ])

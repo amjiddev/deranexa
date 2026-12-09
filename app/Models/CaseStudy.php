@@ -23,6 +23,7 @@ class CaseStudy extends Model
         'content',
         'thumbnail',
         'background_image',
+        'background_mobile_image',
         'meta_title',
         'meta_description',
         'file_download',
@@ -100,6 +101,16 @@ class CaseStudy extends Model
     public function getThumbnailUrl(): ?string
     {
         return $this->thumbnail ? asset('storage/' . $this->thumbnail) : null;
+    }
+
+    /**
+     * Get mobile (portrait) background image URL, for screens <= 768px.
+     * Returns null when no mobile image is set — callers fall back
+     * to the desktop background image.
+     */
+    public function getBackgroundMobileImageUrl(): ?string
+    {
+        return $this->background_mobile_image ? asset('storage/' . $this->background_mobile_image) : null;
     }
 
     /**

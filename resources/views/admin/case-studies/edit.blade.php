@@ -131,6 +131,24 @@
                 </div>
                 @endif
             </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Mobile Hero Background Image</label>
+                <input type="file" class="form-control @error('background_mobile_image') is-invalid @enderror" name="background_mobile_image"
+                    accept="image/*" onchange="previewImage(this, 'background-mobile-preview')">
+                <small class="text-muted">Shown on phones/tablets (up to 768px). Portrait 900x1350 recommended. If empty, the desktop image is used.</small>
+                @error('background_mobile_image') <div class="invalid-feedback">{{ $message }}</div> @enderror
+
+                @if($caseStudy->background_mobile_image ?? false)
+                <div class="preview-box mt-2">
+                    <img id="background-mobile-preview" loading="lazy" src="{{ asset('storage/' . $caseStudy->background_mobile_image) }}" alt="Mobile Background">
+                </div>
+                @else
+                <div class="preview-box mt-2" id="background-mobile-preview">
+                    No image selected
+                </div>
+                @endif
+            </div>
         </div>
     </div>
 

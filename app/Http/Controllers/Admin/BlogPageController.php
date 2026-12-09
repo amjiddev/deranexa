@@ -29,6 +29,7 @@ class BlogPageController extends Controller
             'hero_title'       => ['nullable', 'string', 'max:255'],
             'hero_description' => ['nullable', 'string'],
             'hero_image'       => ['nullable', 'image', 'max:5120'],
+            'hero_mobile_image' => ['nullable', 'image', 'max:5120'],
             'faq_enabled'      => ['nullable', 'in:0,1'],
         ]);
 
@@ -36,6 +37,12 @@ class BlogPageController extends Controller
         if ($request->hasFile('hero_image')) {
             $path = $request->file('hero_image')->store('pages/blog', 'public');
             $validated['hero_image'] = $path;
+        }
+
+        // Handle mobile hero image upload (shown on screens <= 768px)
+        if ($request->hasFile('hero_mobile_image')) {
+            $path = $request->file('hero_mobile_image')->store('pages/blog', 'public');
+            $validated['hero_mobile_image'] = $path;
         }
 
         // Convert faq_enabled to boolean

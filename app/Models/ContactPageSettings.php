@@ -11,6 +11,7 @@ class ContactPageSettings extends Model
         'hero_title',
         'hero_description',
         'hero_image',
+        'hero_mobile_image',
         'form_title',
         'form_description',
         'working_hours',
@@ -72,6 +73,16 @@ class ContactPageSettings extends Model
     public function getHeroImageUrl(): ?string
     {
         return $this->hero_image ? asset('storage/' . $this->hero_image) : null;
+    }
+
+    /**
+     * Get mobile (portrait) hero image URL, for screens <= 768px.
+     * Returns null when no mobile image is set — callers fall back
+     * to the desktop hero image.
+     */
+    public function getHeroMobileImageUrl(): ?string
+    {
+        return $this->hero_mobile_image ? asset('storage/' . $this->hero_mobile_image) : null;
     }
 
     /**

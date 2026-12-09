@@ -34,6 +34,7 @@ class PortfolioController extends Controller
             'description'         => ['required', 'string'],
             'thumbnail'           => ['required', 'image', 'mimes:jpeg,png,webp', 'max:5120'],
             'background_image'    => ['nullable', 'image', 'mimes:jpeg,png,webp', 'max:5120'],
+            'background_mobile_image' => ['nullable', 'image', 'mimes:jpeg,png,webp', 'max:5120'],
             'client_name'         => ['nullable', 'string', 'max:255'],
             'project_url'         => ['nullable', 'url'],
             'completion_date'     => ['nullable', 'date'],
@@ -69,6 +70,19 @@ class PortfolioController extends Controller
             );
             if ($result['success']) {
                 $v['background_image'] = $result['path'];
+            }
+        }
+
+        // Upload mobile background image (shown on screens <= 768px)
+        if ($request->hasFile('background_mobile_image')) {
+            $result = $imageService->upload(
+                $request->file('background_mobile_image'),
+                'portfolio/backgrounds',
+                ['hero', 'large'],
+                false
+            );
+            if ($result['success']) {
+                $v['background_mobile_image'] = $result['path'];
             }
         }
 
@@ -116,6 +130,7 @@ class PortfolioController extends Controller
             'description'         => ['required', 'string'],
             'thumbnail'           => ['nullable', 'image', 'mimes:jpeg,png,webp', 'max:5120'],
             'background_image'    => ['nullable', 'image', 'mimes:jpeg,png,webp', 'max:5120'],
+            'background_mobile_image' => ['nullable', 'image', 'mimes:jpeg,png,webp', 'max:5120'],
             'client_name'         => ['nullable', 'string', 'max:255'],
             'project_url'         => ['nullable', 'url'],
             'completion_date'     => ['nullable', 'date'],
@@ -151,6 +166,9 @@ class PortfolioController extends Controller
             if ($portfolio->background_image) {
                 $imageService->delete($portfolio->background_image, true);
             }
+            if ($portfolio->background_mobile_image) {
+                $imageService->delete($portfolio->background_mobile_image, true);
+            }
             $result = $imageService->upload(
                 $request->file('background_image'),
                 'portfolio/backgrounds',
@@ -159,6 +177,22 @@ class PortfolioController extends Controller
             );
             if ($result['success']) {
                 $v['background_image'] = $result['path'];
+            }
+        }
+
+        // Handle mobile background image update (shown on screens <= 768px)
+        if ($request->hasFile('background_mobile_image')) {
+            if ($portfolio->background_mobile_image) {
+                $imageService->delete($portfolio->background_mobile_image, true);
+            }
+            $result = $imageService->upload(
+                $request->file('background_mobile_image'),
+                'portfolio/backgrounds',
+                ['hero', 'large'],
+                false
+            );
+            if ($result['success']) {
+                $v['background_mobile_image'] = $result['path'];
             }
         }
 
@@ -234,6 +268,9 @@ class PortfolioController extends Controller
             // Delete background image and variants
             if ($portfolio->background_image) {
                 $imageService->delete($portfolio->background_image, true);
+            }
+            if ($portfolio->background_mobile_image) {
+                $imageService->delete($portfolio->background_mobile_image, true);
             }
 
             // Delete gallery images and variants
@@ -336,6 +373,9 @@ class PortfolioController extends Controller
             // Delete background image and variants
             if ($portfolio->background_image) {
                 $imageService->delete($portfolio->background_image, true);
+            }
+            if ($portfolio->background_mobile_image) {
+                $imageService->delete($portfolio->background_mobile_image, true);
             }
 
             // Delete gallery images and variants

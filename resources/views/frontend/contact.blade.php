@@ -20,6 +20,7 @@
     'title' => $contactSettings->hero_title ?? 'Get In Touch',
     'subtitle' => $contactSettings->hero_description ?? 'We\'d love to hear from you. Contact us today.',
     'image' => $contactSettings->getHeroImageUrl(),
+    'mobileImage' => $contactSettings->getHeroMobileImageUrl(),
 ])
 
 {{-- Contact Content --}}

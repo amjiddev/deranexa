@@ -8,6 +8,7 @@
 @php
     $caseStudySettings = \App\Models\CaseStudyPageSettings::getInstance();
     $heroImage = $caseStudySettings->getHeroImageUrl();
+    $heroMobileImage = $caseStudySettings->getHeroMobileImageUrl();
 @endphp
 
 {{-- Hero Section --}}
@@ -15,6 +16,7 @@
     'title' => $caseStudySettings->hero_title ?? 'Case Studies',
     'subtitle' => $caseStudySettings->hero_description ?? 'In-depth analysis of our successful projects',
     'image' => $heroImage,
+    'mobileImage' => $heroMobileImage,
 ])
 
 {{-- Case Studies Section --}}

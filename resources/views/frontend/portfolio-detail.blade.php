@@ -19,6 +19,7 @@
     'subtitle' => $portfolio->client_name ?? 'Case Study',
     'description' => $portfolio->description,
     'backgroundImage' => $portfolio->background_image ? asset('storage/' . $portfolio->background_image) : null,
+    'mobileImage' => $portfolio->background_mobile_image ? asset('storage/' . $portfolio->background_mobile_image) : null,
     'hideStats' => true,
     'hideButtons' => true,
 ])
