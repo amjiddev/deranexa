@@ -25,14 +25,14 @@
     }
 @endphp
 
-<section style="{{ $backgroundStyle }} padding: {{ $padding }}; position: relative; overflow: hidden; min-height: {{ $minHeight }}; display: flex; align-items: center; justify-content: center; margin-top: {{ $marginTop }};" data-theme-section="hero" loading="eager">
+<section style="{{ $backgroundStyle }} padding: {{ $padding }}; position: relative; overflow: hidden; min-height: {{ $minHeight }}; display: flex; align-items: center; justify-content: flex-start; margin-top: {{ $marginTop }};" data-theme-section="hero" loading="eager">
     
     {{-- Decorative Elements (optimized for performance) --}}
     <div style="position: absolute; top: -200px; right: -200px; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(201, 169, 110, 0.15) 0%, transparent 70%); pointer-events: none; will-change: auto;"></div>
     <div style="position: absolute; bottom: -300px; left: -300px; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(201, 169, 110, 0.1) 0%, transparent 70%); pointer-events: none; will-change: auto;"></div>
 
-    <div class="container" style="position: relative; z-index: 1; text-align: center;">
-        <div style="animation: fadeInUp 0.8s ease-out; max-width: 900px; margin: 0 auto;">
+    <div class="container" style="position: relative; z-index: 1; text-align: left;">
+        <div style="animation: fadeInUp 0.8s ease-out; max-width: 620px; margin: 0;">
             @if($showWelcome)
             <span style="display: inline-block; color: var(--dn-gold); text-transform: uppercase; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.1em; margin-bottom: 1rem;">
                 Innovation Meets Excellence</span>
@@ -48,7 +48,7 @@
 
             {{-- Description (if provided) --}}
             @if(isset($description) && $description)
-                <div style="font-size: 1rem; color: var(--dn-text); line-height: 1.8; margin-bottom: 2.5rem; text-shadow: 0 1px 5px rgba(0,0,0,0.3); max-width: 800px; margin-left: auto; margin-right: auto;">
+                <div style="font-size: 1rem; color: var(--dn-text); line-height: 1.8; margin-bottom: 2.5rem; text-shadow: 0 1px 5px rgba(0,0,0,0.3); max-width: 600px; margin-left: 0; margin-right: 0;">
                     {!! $description !!}
                 </div>
             @endif
@@ -65,7 +65,7 @@
                     $secondaryCtaText = $secondaryCtaText ?? 'Explore Our Services';
                 }
             @endphp
-            <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-bottom: 3rem; position: relative; z-index: 10;">
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: flex-start; margin-bottom: 3rem; position: relative; z-index: 10;">
                 <a href="{{ route('contact.index') }}#project-pane" class="btn btn-gold btn-lg" style="position: relative; z-index: 10; pointer-events: auto; cursor: pointer; text-decoration: none; display: inline-block; white-space: nowrap;">
                     {{ $primaryCtaText }}
                 </a>
