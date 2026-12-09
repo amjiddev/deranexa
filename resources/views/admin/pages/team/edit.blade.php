@@ -148,6 +148,31 @@
                 </div>
             @endif
         </div>
+
+        {{-- Mobile Hero Image --}}
+        <div class="mb-3">
+            <label for="hero_mobile_image" class="form-label">Mobile Hero Image</label>
+            <div class="mb-2">
+                <input
+                    type="file"
+                    class="form-control @error('hero_mobile_image') is-invalid @enderror"
+                    id="hero_mobile_image"
+                    name="hero_mobile_image"
+                    accept="image/*"
+                >
+                <small class="text-muted d-block mt-1">Shown on phones/tablets (up to 768px). Portrait 900x1350 recommended. If empty, the desktop image is used.</small>
+                @error('hero_mobile_image')
+                    <div class="invalid-feedback d-block">{{ $message }}</div>
+                @enderror
+            </div>
+
+            @if($settings->hero_mobile_image)
+                <div class="preview-box">
+                    <img loading="lazy" src="{{ $settings->getHeroMobileImageUrl() }}" alt="Mobile Hero Image" class="img-fluid">
+                    <small class="d-block mt-2 text-muted">Current Mobile Image</small>
+                </div>
+            @endif
+        </div>
     </div>
 
     {{-- Submit Button --}}

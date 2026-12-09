@@ -11,6 +11,7 @@ use App\Models\Service;
 use App\Models\Testimonial;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
 
 class LandingPageController extends Controller
@@ -57,6 +58,7 @@ class LandingPageController extends Controller
             'hero_title'                 => ['nullable', 'string', 'max:255'],
             'hero_description'           => ['nullable', 'string'],
             'hero_image'                 => ['nullable', 'image', 'max:5120'], // 5MB
+            'hero_mobile_image'          => ['nullable', 'image', 'max:5120'], // 5MB
             'hero_primary_cta_text'      => ['nullable', 'string', 'max:100'],
             'hero_secondary_cta_text'    => ['nullable', 'string', 'max:100'],
             'show_hero'                  => ['nullable', 'in:on,1,true'],
@@ -126,6 +128,12 @@ class LandingPageController extends Controller
             $validated['hero_image'] = $path;
         }
 
+        // Handle mobile hero image upload (shown on screens <= 768px)
+        if ($request->hasFile('hero_mobile_image')) {
+            $path = $request->file('hero_mobile_image')->store('landing-page', 'public');
+            $validated['hero_mobile_image'] = $path;
+        }
+
         // Parse FAQ items if present
         if ($request->has('faq_questions') && $request->has('faq_answers')) {
             $faqItems = [];
@@ -150,6 +158,17 @@ class LandingPageController extends Controller
 
         // Get or create settings and update
         $settings = LandingPageSettings::getInstance();
+
+        // Defence in depth for the 2026-12-09 HTTP 500: the live
+        // landing_page_settings table was missing columns the form saves
+        // (e.g. hero_primary_cta_text), which made $settings->update()
+        // throw a QueryException and lose the hero image upload. The
+        // migration 2026_12_09_000001 adds the missing columns, but if the
+        // table ever drifts again, only save columns that actually exist
+        // instead of failing the whole request.
+        $existingColumns = Schema::getColumnListing('landing_page_settings');
+        $validated = array_intersect_key($validated, array_flip($existingColumns));
+
         $settings->update($validated);
 
         // Cache will be cleared automatically via the model's booted() method

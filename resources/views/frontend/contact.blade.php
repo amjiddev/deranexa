@@ -20,6 +20,7 @@
     'title' => $contactSettings->hero_title ?? 'Get In Touch',
     'subtitle' => $contactSettings->hero_description ?? 'We\'d love to hear from you. Contact us today.',
     'image' => $contactSettings->getHeroImageUrl(),
+    'mobileImage' => $contactSettings->getHeroMobileImageUrl(),
 ])
 
 {{-- Contact Content --}}
@@ -52,14 +53,14 @@
                             </div>
                         </div>
 
-                        {{-- Phone/WhatsApp --}}
+                        {{-- WhatsApp only (phone number is shown only as WhatsApp, never as a phone/call number) --}}
                         <div class="info-item" style="display: flex; align-items: flex-start; gap: 1.5rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(201, 169, 110, 0.2);">
                             <div class="info-icon" style="width: 50px; height: 50px; background: rgba(201, 169, 110, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                                <i class="fas fa-phone" style="color: var(--dn-gold); font-size: 1.5rem;"></i>
+                                <i class="fab fa-whatsapp" style="color: var(--dn-gold); font-size: 1.5rem;"></i>
                             </div>
                             <div style="flex: 1; text-align: left;">
-                                <h5 class="gold-accent" style="font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem;">Phone/WhatsApp</h5>
-                                <a href="tel:{{ setting('phone', '+1234567890') }}" style="color: var(--dn-text-muted); text-decoration: none; font-size: 0.95rem;">{{ setting('phone', '+1234567890') }}</a>
+                                <h5 class="gold-accent" style="font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem;">WhatsApp</h5>
+                                <a href="https://wa.me/923239123800" target="_blank" rel="noopener" style="color: var(--dn-text-muted); text-decoration: none; font-size: 0.95rem;">{{ setting('phone', '+1234567890') }}</a>
                             </div>
                         </div>
 

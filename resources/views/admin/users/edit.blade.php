@@ -76,6 +76,14 @@
                         </select>
                     </div>
                     <div class="col-12">
+                        <label class="form-label">Author Bio</label>
+                        <textarea name="bio" rows="3" maxlength="2000"
+                                  class="form-control @error('bio') is-invalid @enderror"
+                                  placeholder="Shown in the 'About the Author' box on this user's blog posts.">{{ old('bio', $user->bio) }}</textarea>
+                        @error('bio')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        <small class="d-block mt-1" style="color: var(--dn-text-muted);">Leave empty to use the default author text on blog posts.</small>
+                    </div>
+                    <div class="col-12">
                         <label class="form-label">Avatar</label>
                         <div class="d-flex align-items-center gap-3 mb-2">
                             @if ($user->avatar)

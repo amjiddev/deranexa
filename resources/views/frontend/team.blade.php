@@ -239,6 +239,7 @@
     'title' => $teamSettings->hero_title ?? 'Meet Our Team',
     'subtitle' => $teamSettings->hero_description ?? 'Talented professionals dedicated to your success',
     'image' => $teamSettings->hero_image ? asset('storage/' . $teamSettings->hero_image) : null,
+    'mobileImage' => $teamSettings->getHeroMobileImageUrl(),
     'fullscreen' => true,
     'hideWelcome' => true,
     'hideStats' => true,

@@ -56,6 +56,7 @@ class UserController extends Controller
             'role'     => ['required', 'exists:roles,name'],
             'status'   => ['required', Rule::in(['active', 'inactive'])],
             'avatar'   => ['nullable', 'image', 'max:2048'],
+            'bio'      => ['nullable', 'string', 'max:2000'],
         ]);
 
         // Role restriction: only super_admin can assign super_admin role
@@ -73,6 +74,7 @@ class UserController extends Controller
             'email'             => $validated['email'],
             'password'          => Hash::make($validated['password']),
             'status'            => $validated['status'],
+            'bio'               => $validated['bio'] ?? null,
             'email_verified_at' => now(), // Admin-created accounts are pre-verified
         ]);
 
@@ -108,6 +110,7 @@ class UserController extends Controller
             'role'   => ['required', 'exists:roles,name'],
             'status' => ['required', Rule::in(['active', 'inactive'])],
             'avatar' => ['nullable', 'image', 'max:2048'],
+            'bio'    => ['nullable', 'string', 'max:2000'],
         ]);
 
         $authUser = auth()->user();
@@ -136,6 +139,7 @@ class UserController extends Controller
             'name'   => $validated['name'],
             'email'  => $validated['email'],
             'status' => $validated['status'],
+            'bio'    => $validated['bio'] ?? null,
         ]);
 
         if ($request->hasFile('avatar')) {

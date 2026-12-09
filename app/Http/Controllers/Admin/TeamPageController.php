@@ -34,6 +34,7 @@ class TeamPageController extends Controller
             'hero_title'       => ['required', 'string', 'max:255'],
             'hero_description' => ['required', 'string'],
             'hero_image'       => ['nullable', 'image', 'max:5120'],
+            'hero_mobile_image' => ['nullable', 'image', 'max:5120'],
             'show_hero'        => ['nullable', 'in:on,1,true'],
             'items_per_page'   => ['nullable', 'integer', 'min:1', 'max:50'],
             'display_layout'   => ['nullable', 'string', 'in:grid,list'],
@@ -69,6 +70,15 @@ class TeamPageController extends Controller
             \Log::info('Updated validated array', ['hero_image' => $validated['hero_image']]);
         } else {
             \Log::info('No hero image in request');
+        }
+
+        // Handle mobile hero image upload (shown on screens <= 768px)
+        // Standalone check: must run whether or not a desktop hero image
+        // was uploaded in the same request.
+        if ($request->hasFile('hero_mobile_image')) {
+            $path = $request->file('hero_mobile_image')->store('team-page', 'public');
+            $validated['hero_mobile_image'] = $path;
+            \Log::info('Mobile hero image stored at', ['path' => $path]);
         }
 
         \Log::info('Final validated before DB', $validated);

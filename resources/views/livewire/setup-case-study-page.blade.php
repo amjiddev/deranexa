@@ -108,6 +108,54 @@
                     @enderror
                 </div>
 
+                {{-- Mobile Hero Image --}}
+                <div class="mb-4">
+                    <label style="display: block; color: var(--dn-gold); font-weight: 600; margin-bottom: 0.5rem;">
+                        <i class="fas fa-mobile-alt me-2"></i>Mobile Hero Image (phones/tablets)
+                    </label>
+
+                    {{-- Current Image Preview --}}
+                    @if($hero_mobile_image)
+                        <div style="margin-bottom: 1rem;">
+                            <p style="color: var(--dn-text-muted); font-size: 0.85rem; margin-bottom: 0.5rem;">Current Mobile Image:</p>
+                            <div style="position: relative; width: 100%; max-width: 300px; border-radius: 0.35rem; overflow: hidden; border: 1px solid rgba(201, 169, 110, 0.2);">
+                                <img loading="lazy" src="{{ asset('storage/' . $hero_mobile_image) }}" alt="Current mobile hero image" style="width: 100%; height: auto; display: block;">
+                                <button
+                                    type="button"
+                                    wire:click="removeMobileImage"
+                                    style="position: absolute; top: 0.5rem; right: 0.5rem; background-color: rgba(244, 67, 54, 0.9); color: white; border: none; padding: 0.5rem 1rem; border-radius: 0.25rem; cursor: pointer; font-size: 0.85rem;">
+                                    <i class="fas fa-trash me-1"></i>Remove
+                                </button>
+                            </div>
+                        </div>
+                    @endif
+
+                    {{-- File Input --}}
+                    <div style="margin-bottom: 1rem;">
+                        <input
+                            type="file"
+                            wire:model="hero_mobile_image_new"
+                            accept="image/*"
+                            style="display: block; width: 100%; padding: 0.75rem; background-color: rgba(201, 169, 110, 0.05); border: 1px solid rgba(201, 169, 110, 0.2); border-radius: 0.35rem; color: var(--dn-text); cursor: pointer;"
+                        >
+                        <p style="color: var(--dn-text-muted); margin-top: 0.5rem; font-size: 0.85rem;">
+                            <i class="fas fa-info-circle me-1"></i>Portrait 900x1350 recommended. Shown on screens up to 768px; if empty, the desktop image is used. Supported formats: PNG, JPG, GIF (Max 5MB)
+                        </p>
+                    </div>
+
+                    {{-- Image Preview --}}
+                    @if($hero_mobile_image_new)
+                        <div style="margin-top: 1rem;">
+                            <p style="color: var(--dn-text-muted); font-size: 0.85rem; margin-bottom: 0.5rem;">New Mobile Image Preview:</p>
+                            <img loading="lazy" src="{{ $hero_mobile_image_new->temporaryUrl() }}" alt="New mobile hero image" style="max-width: 300px; border-radius: 0.35rem; border: 1px solid rgba(201, 169, 110, 0.2);">
+                        </div>
+                    @endif
+
+                    @error('hero_mobile_image_new')
+                        <span style="color: #f44336; font-size: 0.85rem; margin-top: 0.25rem; display: block;">{{ $message }}</span>
+                    @enderror
+                </div>
+
                 {{-- Save Button --}}
                 <div style="display: flex; gap: 1rem; margin-top: 2rem;">
                     <button 

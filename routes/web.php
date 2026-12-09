@@ -68,8 +68,6 @@ use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\TestEmailController;
-use App\Models\Attendance;
-use App\Models\AttendanceBreak;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -110,51 +108,11 @@ Route::get('/api/case-study/{caseStudy}/stats', [DownloadController::class, 'get
 
 // ── Debug/Test Routes (Development Only) ───────────────────
 if (config('app.debug')) {
-    // Delete Attendance Route
-    Route::get('/delete-attendance', function () {
-        $attendanceCount = Attendance::count();
-        $breaksCount = AttendanceBreak::count();
-
-        echo "<h1 style='color: #c9a96e;'>🗑️ DELETE ALL ATTENDANCE DATA</h1>";
-        echo '<hr>';
-
-        echo '<p><strong>Records Found:</strong></p>';
-        echo '<ul>';
-        echo "<li>$attendanceCount attendance records</li>";
-        echo "<li>$breaksCount break records</li>";
-        echo '</ul>';
-
-        if ($attendanceCount === 0 && $breaksCount === 0) {
-            echo "<p style='color: green; font-size: 16px;'><strong>✅ No records to delete!</strong></p>";
-
-            return;
-        }
-
-        // Delete
-        echo '<p><strong>Deleting...</strong></p>';
-
-        AttendanceBreak::query()->delete();
-        echo "<p style='color: green;'>✅ Deleted $breaksCount break records</p>";
-
-        Attendance::query()->delete();
-        echo "<p style='color: green;'>✅ Deleted $attendanceCount attendance records</p>";
-
-        // Verify
-        $remaining = Attendance::count() + AttendanceBreak::count();
-
-        if ($remaining === 0) {
-            echo '<hr>';
-            echo "<p style='color: green; font-size: 18px;'><strong>✅ SUCCESS! ALL ATTENDANCE DATA DELETED!</strong></p>";
-            echo "<ul style='color: green;'>";
-            echo '<li>✅ My Attendance: CLEARED</li>';
-            echo '<li>✅ Team Attendance: CLEARED</li>';
-            echo '<li>✅ Attendance Reports: CLEARED</li>';
-            echo '<li>✅ Attendance Breaks: CLEARED</li>';
-            echo '</ul>';
-        } else {
-            echo "<p style='color: red;'><strong>⚠️ Warning: $remaining records still exist!</strong></p>";
-        }
-    });
+    // NOTE: the unauthenticated /delete-attendance route that used to live
+    // here was removed 2026-12-09. It deleted ALL attendance + break records
+    // on a plain GET request with no auth, so it must never exist on a
+    // production server, even behind APP_DEBUG. Attendance data is managed
+    // from the admin panel instead.
 
     Route::prefix('test')->name('test.')->group(function () {
         Route::get('/email', [TestEmailController::class, 'testEmail'])->name('email');

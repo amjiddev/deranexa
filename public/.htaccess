@@ -1,3 +1,14 @@
+# ── Block leftover one-off helper scripts ─────────────────────────────
+# These files (setup-db.php, run-migration(s).php, exec-migration.php,
+# add-columns.php, create-team-table.php, setup-team-page.php,
+# full-diagnostic.php, view-logs.php) were one-off maintenance scripts left
+# in public/ and are directly web-reachable. They must be DELETED from the
+# server (a GitHub text-only push cannot delete files); until they are,
+# deny all web access to them here. index.php is unaffected.
+<FilesMatch "^(setup-db|run-migration|run-migrations|exec-migration|add-columns|create-team-table|setup-team-page|full-diagnostic|view-logs)\.php$">
+    Require all denied
+</FilesMatch>
+
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
         Options -MultiViews -Indexes

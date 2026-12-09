@@ -71,6 +71,21 @@
                 @endif
             </div>
 
+            <div class="col-12">
+                <label class="form-label">Mobile Hero Image</label>
+                <input type="file" class="form-control @error('hero_mobile_image') is-invalid @enderror" name="hero_mobile_image"
+                    accept="image/*">
+                <small class="form-text text-muted">Shown on phones/tablets (up to 768px). Portrait 900x1350 recommended. If empty, the desktop image is used.</small>
+                @error('hero_mobile_image') <div class="invalid-feedback">{{ $message }}</div> @enderror
+
+                @if($disclaimer->hero_mobile_image)
+                    <div class="mt-3">
+                        <p class="mb-2 small"><strong>Current Mobile Image:</strong></p>
+                        <img loading="lazy" src="{{ Storage::url($disclaimer->hero_mobile_image) }}" alt="Mobile Hero" class="hero-preview">
+                    </div>
+                @endif
+            </div>
+
             @if($disclaimer->exists)
             <div class="col-12">
                 <div class="version-info">

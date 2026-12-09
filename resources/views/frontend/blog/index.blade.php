@@ -12,6 +12,7 @@
 @php
     $blogSettings = \App\Models\BlogPageSettings::getInstance();
     $heroImage = $blogSettings->getHeroImageUrl();
+    $heroMobileImage = $blogSettings->getHeroMobileImageUrl();
 @endphp
 
 {{-- Hero Section --}}
@@ -19,6 +20,7 @@
     'title' => $blogSettings->hero_title ?? 'Our Blog',
     'subtitle' => $blogSettings->hero_description ?? 'Insights and expertise from our team',
     'image' => $heroImage,
+    'mobileImage' => $heroMobileImage,
 ])
 
 {{-- Blog Description Section --}}

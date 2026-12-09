@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Models\CaseStudy;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
 class CaseStudyController extends Controller
@@ -32,8 +33,27 @@ class CaseStudyController extends Controller
     /**
      * Display single case study.
      */
-    public function show(string $slug): View
+    public function show(string $slug): View|RedirectResponse
     {
+        // Legacy 301: the Delhi Hair Salon case study used to live under
+        // the misspelt slug "dehli-hair-saloon-…". The slug was renamed in
+        // the database (see migration 2026_12_09_000003) to
+        // "delhi-hair-salon-…", so BOTH misspellings must be corrected:
+        // "dehli-" -> "delhi-" AND "-saloon-" -> "-salon-".
+        // (Correcting only "dehli-" leaves "delhi-hair-saloon-…", which
+        // does not exist, so the old URL 404s instead of redirecting.)
+        if (str_starts_with($slug, 'dehli-')) {
+            $correctedSlug = str_replace(
+                ['dehli-', '-saloon-'],
+                ['delhi-', '-salon-'],
+                $slug
+            );
+
+            if (CaseStudy::active()->where('slug', $correctedSlug)->exists()) {
+                return redirect()->route('case-studies.show', $correctedSlug, 301);
+            }
+        }
+
         $caseStudy = CaseStudy::active()
             ->where('slug', $slug)
             ->with('downloads')

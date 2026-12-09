@@ -12,6 +12,7 @@ class Disclaimer extends Model
     protected $fillable = [
         'title',
         'hero_image',
+        'hero_mobile_image',
         'description',
         'content',
         'published_date',
@@ -32,6 +33,25 @@ class Disclaimer extends Model
     /**
      * Get the single document, creating it if it doesn't exist.
      */
+
+    /**
+     * Get hero image URL.
+     */
+    public function getHeroImageUrl(): ?string
+    {
+        return $this->hero_image ? \Illuminate\Support\Facades\Storage::url($this->hero_image) : null;
+    }
+
+    /**
+     * Get mobile (portrait) hero image URL, for screens <= 768px.
+     * Returns null when no mobile image is set — callers fall back
+     * to the desktop hero image.
+     */
+    public function getHeroMobileImageUrl(): ?string
+    {
+        return $this->hero_mobile_image ? \Illuminate\Support\Facades\Storage::url($this->hero_mobile_image) : null;
+    }
+
     public static function getInstance(): static
     {
         return static::firstOrCreate([], [

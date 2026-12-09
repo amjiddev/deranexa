@@ -52,6 +52,15 @@
                     @error('hero_image')<div class="invalid-feedback">{{ $message }}</div>@enderror
                 </div>
                 <div class="col-12">
+                    <label class="form-label">Mobile Hero Image</label>
+                    <input type="file" name="hero_mobile_image" accept="image/*" class="form-control @error('hero_mobile_image') is-invalid @enderror">
+                    <div class="form-text">Shown on phones/tablets (up to 768px). Portrait 900x1350 recommended. If empty, the desktop image is used. Max 2MB.</div>
+                    @if($subService->hero_mobile_image)
+                        <div class="mt-2"><small>Current: <img loading="lazy" src="{{ asset('storage/' . $subService->hero_mobile_image) }}" alt="Mobile Hero" style="max-height: 80px; border-radius: 4px;"></small></div>
+                    @endif
+                    @error('hero_mobile_image')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                </div>
+                <div class="col-12">
                     <label class="form-label">Hero Description</label>
                     <textarea name="hero_description" rows="2" class="form-control" placeholder="Text to display on hero background">{{ old('hero_description',$subService->hero_description) }}</textarea>
                 </div>

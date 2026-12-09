@@ -29,6 +29,7 @@ class SetupTeamPage extends Component
                     hero_title VARCHAR(255) DEFAULT 'Meet Our Team',
                     hero_description LONGTEXT DEFAULT 'Talented professionals dedicated to your success',
                     hero_image VARCHAR(255) NULL,
+                    hero_mobile_image VARCHAR(255) NULL,
                     show_hero TINYINT(1) DEFAULT 1,
                     items_per_page INT DEFAULT 12,
                     display_layout VARCHAR(255) DEFAULT 'grid',

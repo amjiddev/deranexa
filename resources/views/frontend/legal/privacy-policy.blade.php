@@ -10,6 +10,7 @@
     'title' => $policy->title,
     'subtitle' => $policy->description ?? 'Your privacy is important to us',
     'image' => $policy->hero_image ? Storage::url($policy->hero_image) : null,
+    'mobileImage' => $policy->getHeroMobileImageUrl(),
     'hideButtons' => true,
     'hideStats' => true,
     'fullscreen' => true,

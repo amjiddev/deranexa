@@ -5,27 +5,23 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use App\Models\Service;
 use App\Models\SubService;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
 class ServiceController extends Controller
 {
     /**
      * Display all services.
+     *
+     * Previously this redirected to the first "show on landing" service
+     * (Web Development), so /services never rendered the services index.
+     * It now returns the index with every active service, ordered as
+     * configured in admin.
      */
-    public function index(): View|RedirectResponse
+    public function index(): View
     {
-        $service = Service::active()
-            ->where('show_on_landing', true)
-            ->ordered()
-            ->first()
-            ?? Service::active()->ordered()->first();
+        $services = Service::active()->ordered()->get();
 
-        if ($service) {
-            return redirect()->route('service.detail', $service->slug);
-        }
-
-        return view('frontend.services', ['services' => collect()]);
+        return view('frontend.services', ['services' => $services]);
     }
 
     /**

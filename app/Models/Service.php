@@ -21,6 +21,7 @@ class Service extends Model
         'description',
         'hero_image',
         'hero_description',
+        'hero_mobile_image',
         'card_image',
         'thumbnail',
         'icon',

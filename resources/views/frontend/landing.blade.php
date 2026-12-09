@@ -21,6 +21,7 @@
     'title' => $landingSettings->hero_title ?? 'Elevate Your Business',
     'subtitle' => $landingSettings->hero_description ?? 'Premium solutions for forward-thinking enterprises',
     'image' => $landingSettings->hero_image ? asset('storage/' . $landingSettings->hero_image) : null,
+    'mobileImage' => $landingSettings->getHeroMobileImageUrl(),
     'primaryCtaText' => $landingSettings->hero_primary_cta_text ?? 'Start Your Project',
     'secondaryCtaText' => $landingSettings->hero_secondary_cta_text ?? 'Explore Our Services',
 ])

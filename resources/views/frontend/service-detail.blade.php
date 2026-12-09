@@ -514,6 +514,7 @@
         'title' => $service->title,
         'subtitle' => $service->hero_description ?? $service->description,
         'image' => $service->hero_image ? asset('storage/' . $service->hero_image) : null,
+        'mobileImage' => $service->hero_mobile_image ? asset('storage/' . $service->hero_mobile_image) : null,
         'hideWelcome' => true,
         'hideStats' => true,
     ])

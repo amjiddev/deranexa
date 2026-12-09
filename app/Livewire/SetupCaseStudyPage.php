@@ -15,6 +15,8 @@ class SetupCaseStudyPage extends Component
     public $hero_description;
     public $hero_image;
     public $hero_image_new;
+    public $hero_mobile_image;
+    public $hero_mobile_image_new;
     public $message = '';
 
     public function mount()
@@ -23,6 +25,7 @@ class SetupCaseStudyPage extends Component
         $this->hero_title = $this->settings->hero_title;
         $this->hero_description = $this->settings->hero_description;
         $this->hero_image = $this->settings->hero_image;
+        $this->hero_mobile_image = $this->settings->hero_mobile_image;
     }
 
     public function saveSettings()
@@ -31,6 +34,7 @@ class SetupCaseStudyPage extends Component
             'hero_title' => 'required|string|max:255',
             'hero_description' => 'nullable|string',
             'hero_image_new' => 'nullable|image|max:5120',
+            'hero_mobile_image_new' => 'nullable|image|max:5120',
         ]);
 
         $data = [
@@ -43,6 +47,13 @@ class SetupCaseStudyPage extends Component
             $data['hero_image'] = $path;
             $this->hero_image = $path;
             $this->hero_image_new = null;
+        }
+
+        if ($this->hero_mobile_image_new) {
+            $path = $this->hero_mobile_image_new->store('page-settings', 'public');
+            $data['hero_mobile_image'] = $path;
+            $this->hero_mobile_image = $path;
+            $this->hero_mobile_image_new = null;
         }
 
         CaseStudyPageSettings::getInstance()->update($data);
@@ -58,6 +69,14 @@ class SetupCaseStudyPage extends Component
         $this->hero_image_new = null;
         CaseStudyPageSettings::getInstance()->update(['hero_image' => null]);
         $this->message = 'Hero image removed successfully!';
+    }
+
+    public function removeMobileImage()
+    {
+        $this->hero_mobile_image = null;
+        $this->hero_mobile_image_new = null;
+        CaseStudyPageSettings::getInstance()->update(['hero_mobile_image' => null]);
+        $this->message = 'Mobile hero image removed successfully!';
     }
 
     public function render()

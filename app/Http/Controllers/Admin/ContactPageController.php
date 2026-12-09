@@ -23,6 +23,7 @@ class ContactPageController extends Controller
             'hero_title'        => ['nullable', 'string', 'max:255'],
             'hero_description'  => ['nullable', 'string'],
             'hero_image'        => ['nullable', 'image', 'mimes:jpeg,png,webp,gif', 'max:5120'],
+            'hero_mobile_image' => ['nullable', 'image', 'mimes:jpeg,png,webp,gif', 'max:5120'],
             'form_title'        => ['nullable', 'string', 'max:255'],
             'form_description'  => ['nullable', 'string'],
             'working_hours'     => ['nullable', 'array'],
@@ -37,6 +38,14 @@ class ContactPageController extends Controller
                 Storage::disk('public')->delete($settings->hero_image);
             }
             $v['hero_image'] = $request->file('hero_image')->store('contact-page', 'public');
+        }
+
+        // Handle mobile hero image upload (shown on screens <= 768px)
+        if ($request->hasFile('hero_mobile_image')) {
+            if ($settings->hero_mobile_image) {
+                \Storage::disk('public')->delete($settings->hero_mobile_image);
+            }
+            $v['hero_mobile_image'] = $request->file('hero_mobile_image')->store('contact-page', 'public');
         }
 
         $settings->update($v);

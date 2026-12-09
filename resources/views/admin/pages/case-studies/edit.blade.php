@@ -128,6 +128,26 @@
                     <span class="invalid-feedback d-block">{{ $message }}</span>
                 @enderror
             </div>
+            <div class="col-md-6">
+                <label class="form-label">Mobile Hero Image</label>
+                <input
+                    type="file"
+                    name="hero_mobile_image"
+                    accept="image/*"
+                    class="form-control @error('hero_mobile_image') is-invalid @enderror"
+                >
+                <small class="text-muted">Shown on phones/tablets (up to 768px). Portrait 900x1350 recommended. If empty, the desktop image is used.</small>
+
+                @if($settings->hero_mobile_image)
+                <div class="preview-box mt-2">
+                    <img loading="lazy" src="{{ asset('storage/' . $settings->hero_mobile_image) }}" alt="Current mobile hero image">
+                </div>
+                @endif
+
+                @error('hero_mobile_image')
+                    <span class="invalid-feedback d-block">{{ $message }}</span>
+                @enderror
+            </div>
         </div>
 
         {{-- Save Button --}}

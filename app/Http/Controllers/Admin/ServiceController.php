@@ -31,6 +31,7 @@ class ServiceController extends Controller
             'title'            => ['required', 'string', 'max:255'],
             'description'      => ['nullable', 'string'],
             'hero_image'       => ['nullable', 'image', 'mimes:jpeg,jpg,png,webp,svg', 'max:2048'],
+            'hero_mobile_image' => ['nullable', 'image', 'mimes:jpeg,jpg,png,webp,svg', 'max:2048'],
             'hero_description' => ['nullable', 'string', 'max:1000'],
             'card_image'       => ['nullable', 'image', 'mimes:jpeg,jpg,png,webp,svg', 'max:2048'],
             'icon'             => ['nullable', 'string', 'max:100'],
@@ -47,6 +48,15 @@ class ServiceController extends Controller
                 $v['hero_image'] = $request->file('hero_image')->store('services/hero', 'public');
             } catch (\Exception $e) {
                 return redirect()->back()->withInput()->with('error', 'Failed to upload hero image: ' . $e->getMessage());
+            }
+        }
+
+        // Handle mobile hero image upload (shown on screens <= 768px)
+        if ($request->hasFile('hero_mobile_image')) {
+            try {
+                $v['hero_mobile_image'] = $request->file('hero_mobile_image')->store('services/hero', 'public');
+            } catch (\Exception $e) {
+                return redirect()->back()->withInput()->with('error', 'Failed to upload mobile hero image: ' . $e->getMessage());
             }
         }
 
@@ -74,6 +84,9 @@ class ServiceController extends Controller
             if (isset($v['hero_image'])) {
                 \Storage::disk('public')->delete($v['hero_image']);
             }
+            if (isset($v['hero_mobile_image'])) {
+                \Storage::disk('public')->delete($v['hero_mobile_image']);
+            }
             if (isset($v['card_image'])) {
                 \Storage::disk('public')->delete($v['card_image']);
             }
@@ -98,6 +111,7 @@ class ServiceController extends Controller
             'title'            => ['required','string','max:255'],
             'description'      => ['nullable','string'],
             'hero_image'       => ['nullable','image','mimes:jpeg,jpg,png,webp,svg','max:2048'],
+            'hero_mobile_image' => ['nullable','image','mimes:jpeg,jpg,png,webp,svg','max:2048'],
             'hero_description' => ['nullable','string'],
             'card_image'       => ['nullable','image','mimes:jpeg,jpg,png,webp,svg','max:2048'],
             'icon'             => ['nullable','string','max:100'],
@@ -116,6 +130,15 @@ class ServiceController extends Controller
                     \Storage::disk('public')->delete($service->hero_image);
                 }
                 $v['hero_image'] = $request->file('hero_image')->store('services/hero', 'public');
+            }
+
+            // Handle mobile hero image upload (shown on screens <= 768px)
+            if ($request->hasFile('hero_mobile_image')) {
+                // Delete old image if exists
+                if ($service->hero_mobile_image) {
+                    \Storage::disk('public')->delete($service->hero_mobile_image);
+                }
+                $v['hero_mobile_image'] = $request->file('hero_mobile_image')->store('services/hero', 'public');
             }
 
             // Handle card image upload
@@ -145,6 +168,11 @@ class ServiceController extends Controller
             // Delete hero image if exists
             if ($service->hero_image) {
                 \Storage::disk('public')->delete($service->hero_image);
+            }
+
+            // Delete mobile hero image if exists
+            if ($service->hero_mobile_image) {
+                \Storage::disk('public')->delete($service->hero_mobile_image);
             }
 
             // Delete card image if exists

@@ -12,6 +12,7 @@ class LandingPageSettings extends Model
         'hero_title',
         'hero_description',
         'hero_image',
+        'hero_mobile_image',
         'hero_primary_cta_text',
         'hero_primary_cta_link',
         'hero_secondary_cta_text',
@@ -179,6 +180,24 @@ class LandingPageSettings extends Model
     {
         static::saved(fn() => static::clearCache());
         static::updated(fn() => static::clearCache());
+    }
+
+    /**
+     * Get hero image URL.
+     */
+    public function getHeroImageUrl(): ?string
+    {
+        return $this->hero_image ? asset('storage/' . $this->hero_image) : null;
+    }
+
+    /**
+     * Get mobile (portrait) hero image URL, for screens <= 768px.
+     * Returns null when no mobile image is set — callers fall back
+     * to the desktop hero image.
+     */
+    public function getHeroMobileImageUrl(): ?string
+    {
+        return $this->hero_mobile_image ? asset('storage/' . $this->hero_mobile_image) : null;
     }
 
     /**

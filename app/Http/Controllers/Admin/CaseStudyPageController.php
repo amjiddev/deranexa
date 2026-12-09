@@ -28,12 +28,19 @@ class CaseStudyPageController extends Controller
             'hero_title' => ['required', 'string', 'max:255'],
             'hero_description' => ['nullable', 'string'],
             'hero_image' => ['nullable', 'image', 'max:5120'],
+            'hero_mobile_image' => ['nullable', 'image', 'max:5120'],
         ]);
 
         // Handle hero image upload
         if ($request->hasFile('hero_image')) {
             $path = $request->file('hero_image')->store('pages/case-studies', 'public');
             $validated['hero_image'] = $path;
+        }
+
+        // Handle mobile hero image upload (shown on screens <= 768px)
+        if ($request->hasFile('hero_mobile_image')) {
+            $path = $request->file('hero_mobile_image')->store('pages/case-studies', 'public');
+            $validated['hero_mobile_image'] = $path;
         }
 
         // Get or create settings and update
