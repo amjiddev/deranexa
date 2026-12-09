@@ -1,0 +1,711 @@
+// ============================================================
+// DeraNexa — Luxury Dark Theme Custom Styles
+// Gold: #C9A96E  |  Black: #1A1A1A
+// ============================================================
+
+// ── CSS Custom Properties ─────────────────────────────────────
+:root {
+    --dn-gold:          #C9A96E;
+    --dn-gold-light:    #e8c98c;
+    --dn-gold-dark:     #a07840;
+    --dn-gold-muted:    rgba(201, 169, 110, 0.6);
+    --dn-black:         #1A1A1A;
+    --dn-black-soft:    #222222;
+    --dn-black-card:    #252525;
+    --dn-black-input:   #2a2a2a;
+    --dn-text:          #e8dcc8;
+    --dn-text-muted:    rgba(232, 220, 200, 0.6);
+    --dn-border:        rgba(201, 169, 110, 0.2);
+    --dn-shadow-gold:   0 4px 20px rgba(201, 169, 110, 0.15);
+    --dn-shadow-dark:   0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+// ── Base ──────────────────────────────────────────────────────
+html,
+body {
+    background-color: var(--dn-black);
+    color: var(--dn-text);
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: var(--dn-gold);
+    letter-spacing: 0.02em;
+}
+
+a {
+    color: var(--dn-gold);
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover {
+        color: var(--dn-gold-light);
+    }
+}
+
+// ── Gold accent text utility ──────────────────────────────────
+.text-gold      { color: var(--dn-gold) !important; }
+.text-gold-light{ color: var(--dn-gold-light) !important; }
+.text-gold-muted{ color: var(--dn-gold-muted) !important; }
+.bg-gold        { background-color: var(--dn-gold) !important; }
+.bg-dn-dark     { background-color: var(--dn-black) !important; }
+.bg-dn-card     { background-color: var(--dn-black-card) !important; }
+.border-gold    { border-color: var(--dn-gold) !important; }
+
+// ── Gold divider ──────────────────────────────────────────────
+.dn-divider {
+    border: none;
+    height: 1px;
+    background: linear-gradient(
+        to right,
+        transparent,
+        var(--dn-gold) 30%,
+        var(--dn-gold) 70%,
+        transparent
+    );
+    margin: 2rem 0;
+    opacity: 0.4;
+}
+
+// ── Navbar ────────────────────────────────────────────────────
+.navbar-dn {
+    background-color: rgba(26, 26, 26, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--dn-border);
+    box-shadow: var(--dn-shadow-dark);
+
+    .navbar-brand {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: var(--dn-gold);
+        letter-spacing: 0.05em;
+        transition: color 0.2s ease;
+
+        &:hover { color: var(--dn-gold-light); }
+
+        .brand-accent {
+            color: #ffffff;
+        }
+    }
+
+    .nav-link {
+        color: rgba(201, 169, 110, 0.8);
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        padding: 0.5rem 1rem;
+        transition: color 0.2s ease;
+        position: relative;
+
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 1px;
+            background: var(--dn-gold);
+            transition: width 0.3s ease, left 0.3s ease;
+        }
+
+        &:hover,
+        &.active {
+            color: var(--dn-gold);
+
+            &::after {
+                width: 100%;
+                left: 0;
+            }
+        }
+    }
+
+    .dropdown-menu {
+        background-color: var(--dn-black-soft);
+        border: 1px solid var(--dn-border);
+        border-radius: 0.5rem;
+        box-shadow: var(--dn-shadow-dark);
+        min-width: 14rem;
+    }
+
+    .dropdown-item {
+        color: var(--dn-text);
+        font-size: 0.9rem;
+        padding: 0.6rem 1.2rem;
+        transition: background-color 0.2s ease, color 0.2s ease;
+
+        &:hover {
+            background-color: rgba(201, 169, 110, 0.08);
+            color: var(--dn-gold);
+        }
+    }
+}
+
+// ── Buttons ───────────────────────────────────────────────────
+.btn-gold {
+    background-color: var(--dn-gold);
+    color: var(--dn-black);
+    border: 1px solid var(--dn-gold);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    padding: 0.65rem 1.75rem;
+    transition: all 0.25s ease;
+
+    &:hover {
+        background-color: var(--dn-gold-light);
+        border-color: var(--dn-gold-light);
+        color: var(--dn-black);
+        box-shadow: 0 4px 15px rgba(201, 169, 110, 0.35);
+        transform: translateY(-1px);
+    }
+
+    &:active {
+        transform: translateY(0);
+        background-color: var(--dn-gold-dark);
+    }
+}
+
+.btn-outline-gold {
+    background-color: transparent;
+    color: var(--dn-gold);
+    border: 1px solid var(--dn-gold);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    padding: 0.65rem 1.75rem;
+    transition: all 0.25s ease;
+
+    &:hover {
+        background-color: var(--dn-gold);
+        color: var(--dn-black);
+        box-shadow: 0 4px 15px rgba(201, 169, 110, 0.3);
+        transform: translateY(-1px);
+    }
+}
+
+.btn-dn-dark {
+    background-color: var(--dn-black-soft);
+    color: var(--dn-gold);
+    border: 1px solid var(--dn-border);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    transition: all 0.25s ease;
+
+    &:hover {
+        background-color: var(--dn-black-card);
+        border-color: var(--dn-gold);
+        color: var(--dn-gold);
+    }
+}
+
+// ── Cards ─────────────────────────────────────────────────────
+.card-dn {
+    background-color: var(--dn-black-card);
+    border: 1px solid var(--dn-border);
+    border-radius: 0.75rem;
+    box-shadow: var(--dn-shadow-dark);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--dn-shadow-gold);
+        border-color: rgba(201, 169, 110, 0.5);
+    }
+
+    .card-header {
+        background-color: rgba(201, 169, 110, 0.05);
+        border-bottom: 1px solid var(--dn-border);
+        font-family: 'Playfair Display', Georgia, serif;
+        color: var(--dn-gold);
+    }
+
+    .card-title {
+        font-family: 'Playfair Display', Georgia, serif;
+        color: var(--dn-gold);
+    }
+
+    .card-text {
+        color: var(--dn-text-muted);
+    }
+
+    .card-footer {
+        background-color: rgba(201, 169, 110, 0.03);
+        border-top: 1px solid var(--dn-border);
+    }
+}
+
+// ── Service / Feature Icon Cards ──────────────────────────────
+.service-card {
+    @extend .card-dn;
+    text-align: center;
+    padding: 2rem 1.5rem;
+
+    .service-icon {
+        font-size: 2.5rem;
+        color: var(--dn-gold);
+        margin-bottom: 1rem;
+        display: block;
+        transition: transform 0.3s ease;
+    }
+
+    &:hover .service-icon {
+        transform: scale(1.15);
+    }
+}
+
+// ── Hero Section ──────────────────────────────────────────────
+.hero-section {
+    min-height: 85vh;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(26, 26, 26, 0.97) 0%,
+            rgba(30, 22, 10, 0.95) 50%,
+            rgba(26, 26, 26, 0.97) 100%
+        ),
+        radial-gradient(ellipse at 20% 50%, rgba(201, 169, 110, 0.08) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(201, 169, 110, 0.05) 0%, transparent 50%);
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image:
+            linear-gradient(rgba(201, 169, 110, 0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(201, 169, 110, 0.03) 1px, transparent 1px);
+        background-size: 60px 60px;
+        pointer-events: none;
+    }
+
+    .hero-title {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: clamp(2.5rem, 5vw, 4.5rem);
+        font-weight: 700;
+        color: #ffffff;
+        line-height: 1.15;
+        letter-spacing: 0.02em;
+
+        .highlight {
+            color: var(--dn-gold);
+            position: relative;
+        }
+    }
+
+    .hero-subtitle {
+        font-size: 1.15rem;
+        color: var(--dn-text-muted);
+        max-width: 600px;
+        line-height: 1.8;
+    }
+}
+
+// ── Section headings ──────────────────────────────────────────
+.section-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    color: var(--dn-gold);
+    margin-bottom: 1rem;
+    position: relative;
+
+    &::after {
+        content: '';
+        display: block;
+        width: 60px;
+        height: 2px;
+        background: linear-gradient(to right, var(--dn-gold), transparent);
+        margin-top: 0.75rem;
+    }
+}
+
+.section-title-center {
+    @extend .section-title;
+
+    &::after {
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+.section-subtitle {
+    color: var(--dn-text-muted);
+    font-size: 1rem;
+    line-height: 1.75;
+    margin-bottom: 3rem;
+}
+
+// ── Form Controls ─────────────────────────────────────────────
+.form-control,
+.form-select {
+    background-color: var(--dn-black-input);
+    border-color: rgba(201, 169, 110, 0.25);
+    color: var(--dn-text);
+    border-radius: 0.5rem;
+    padding: 0.7rem 1rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &::placeholder { color: var(--dn-gold-muted); }
+
+    &:focus {
+        background-color: var(--dn-black-input);
+        border-color: var(--dn-gold);
+        color: var(--dn-text);
+        box-shadow: 0 0 0 0.2rem rgba(201, 169, 110, 0.15);
+    }
+}
+
+// ── Textarea ───────────────────────────────────────────────────
+textarea.form-control {
+    background-color: #3a3a3a;
+    color: var(--dn-text);
+    border-color: rgba(201, 169, 110, 0.25);
+    min-height: 120px;
+    resize: vertical;
+
+    &::placeholder {
+        color: var(--dn-gold-muted);
+    }
+
+    &:focus {
+        background-color: #3a3a3a;
+        border-color: var(--dn-gold);
+        color: var(--dn-text);
+        box-shadow: 0 0 0 0.2rem rgba(201, 169, 110, 0.15);
+    }
+}
+
+// ── CKEditor Styles ───────────────────────────────────────────
+.ck-editor__editable {
+    background-color: #3a3a3a !important;
+    color: var(--dn-text) !important;
+    min-height: 400px !important;
+
+    // Headings in editor
+    h1, h2, h3, h4, h5, h6 {
+        color: var(--dn-gold) !important;
+    }
+
+    // Links in editor
+    a {
+        color: var(--dn-gold) !important;
+    }
+
+    // List items
+    li {
+        color: var(--dn-text) !important;
+    }
+
+    // Bold, italic text
+    strong, b {
+        color: var(--dn-text) !important;
+    }
+}
+
+// CKEditor toolbar styling
+.ck.ck-editor__main > .ck-editor__editable {
+    background-color: #3a3a3a !important;
+}
+
+.ck.ck-editor__top > .ck-toolbar {
+    background-color: #ffffff !important;
+    border-color: rgba(201, 169, 110, 0.25) !important;
+}
+
+.ck-label {
+    color: var(--dn-gold) !important;
+}
+
+.form-label {
+    color: var(--dn-gold);
+    font-weight: 600;
+    font-size: 0.875rem;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.4rem;
+}
+
+.form-check-input:checked {
+    background-color: var(--dn-gold);
+    border-color: var(--dn-gold);
+}
+
+// ── Auth Cards ────────────────────────────────────────────────
+.auth-card {
+    background-color: var(--dn-black-soft);
+    border: 1px solid var(--dn-border);
+    border-radius: 1rem;
+    padding: 2.5rem;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+    max-width: 480px;
+    width: 100%;
+
+    .auth-logo {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--dn-gold);
+        text-align: center;
+        margin-bottom: 0.25rem;
+        display: block;
+    }
+
+    .auth-tagline {
+        text-align: center;
+        color: var(--dn-text-muted);
+        font-size: 0.85rem;
+        margin-bottom: 2rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+    }
+}
+
+// ── Gold Badge / Chip ─────────────────────────────────────────
+.badge-gold {
+    background-color: rgba(201, 169, 110, 0.15);
+    color: var(--dn-gold);
+    border: 1px solid rgba(201, 169, 110, 0.3);
+    padding: 0.35em 0.85em;
+    border-radius: 50rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+// ── Stats Counter ─────────────────────────────────────────────
+.stat-item {
+    text-align: center;
+    padding: 1.5rem 1rem;
+
+    .stat-number {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 2.75rem;
+        font-weight: 700;
+        color: var(--dn-gold);
+        line-height: 1;
+    }
+
+    .stat-label {
+        color: var(--dn-text-muted);
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-top: 0.5rem;
+    }
+}
+
+// ── Testimonial Card ──────────────────────────────────────────
+.testimonial-card {
+    @extend .card-dn;
+    padding: 2rem;
+    position: relative;
+
+    &::before {
+        content: '\201C';
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 5rem;
+        color: var(--dn-gold);
+        opacity: 0.2;
+        position: absolute;
+        top: -0.5rem;
+        left: 1.5rem;
+        line-height: 1;
+    }
+
+    .testimonial-text {
+        color: var(--dn-text);
+        font-style: italic;
+        line-height: 1.8;
+    }
+
+    .testimonial-author {
+        color: var(--dn-gold);
+        font-weight: 600;
+        margin-top: 1rem;
+    }
+
+    .testimonial-role {
+        color: var(--dn-text-muted);
+        font-size: 0.85rem;
+    }
+}
+
+// ── Footer ────────────────────────────────────────────────────
+.footer-dn {
+    background-color: #111111;
+    border-top: 1px solid var(--dn-border);
+    color: var(--dn-text-muted);
+    padding: 4rem 0 2rem;
+
+    .footer-brand {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--dn-gold);
+    }
+
+    .footer-heading {
+        color: var(--dn-gold);
+        font-weight: 600;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-bottom: 1.25rem;
+    }
+
+    ul.footer-links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+
+        li {
+            margin-bottom: 0.6rem;
+        }
+
+        a {
+            color: var(--dn-text-muted);
+            font-size: 0.9rem;
+            transition: color 0.2s ease;
+
+            &:hover { color: var(--dn-gold); }
+        }
+    }
+
+    .footer-bottom {
+        border-top: 1px solid rgba(201, 169, 110, 0.1);
+        padding-top: 1.5rem;
+        margin-top: 3rem;
+        font-size: 0.85rem;
+        color: rgba(201, 169, 110, 0.4);
+    }
+
+    .social-links {
+        a {
+            color: var(--dn-text-muted);
+            font-size: 1.1rem;
+            margin-right: 0.75rem;
+            transition: color 0.2s ease, transform 0.2s ease;
+            display: inline-block;
+
+            &:hover {
+                color: var(--dn-gold);
+                transform: translateY(-2px);
+            }
+        }
+    }
+}
+
+// ── Alert overrides ───────────────────────────────────────────
+.alert {
+    border-radius: 0.5rem;
+    border-left-width: 3px;
+}
+
+.alert-success {
+    background-color: rgba(34, 197, 94, 0.1);
+    border-color: #22c55e;
+    color: #86efac;
+}
+
+.alert-danger {
+    background-color: rgba(239, 68, 68, 0.1);
+    border-color: #ef4444;
+    color: #fca5a5;
+}
+
+.alert-warning {
+    background-color: rgba(201, 169, 110, 0.1);
+    border-color: var(--dn-gold);
+    color: var(--dn-gold-light);
+}
+
+.alert-info {
+    background-color: rgba(59, 130, 246, 0.1);
+    border-color: #3b82f6;
+    color: #93c5fd;
+}
+
+// ── Tables ────────────────────────────────────────────────────
+.table-dn {
+    color: var(--dn-text);
+
+    thead th {
+        color: var(--dn-gold);
+        border-bottom: 1px solid var(--dn-border);
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-weight: 600;
+        background-color: rgba(201, 169, 110, 0.05);
+    }
+
+    td {
+        border-color: rgba(201, 169, 110, 0.08);
+        vertical-align: middle;
+    }
+
+    tbody tr {
+        transition: background-color 0.15s ease;
+
+        &:hover {
+            background-color: rgba(201, 169, 110, 0.04);
+        }
+    }
+}
+
+// ── Scrollbar ─────────────────────────────────────────────────
+::-webkit-scrollbar            { width: 6px; height: 6px; }
+::-webkit-scrollbar-track      { background: var(--dn-black); }
+::-webkit-scrollbar-thumb      { background: rgba(201, 169, 110, 0.3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover{ background: rgba(201, 169, 110, 0.6); }
+
+// ── Gold shimmer animation ────────────────────────────────────
+@keyframes goldShimmer {
+    0%   { background-position: -200% center; }
+    100% { background-position:  200% center; }
+}
+
+.text-shimmer {
+    background: linear-gradient(
+        90deg,
+        var(--dn-gold-dark) 0%,
+        var(--dn-gold)      40%,
+        var(--dn-gold-light) 60%,
+        var(--dn-gold)      80%,
+        var(--dn-gold-dark) 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: goldShimmer 4s linear infinite;
+}
+
+// ── Fade-in utility ───────────────────────────────────────────
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.6s ease both;
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+.delay-5 { animation-delay: 0.5s; }

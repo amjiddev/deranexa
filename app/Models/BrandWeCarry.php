@@ -2,26 +2,89 @@
 
 namespace App\Models;
 
+use Database\Factories\BrandWeCarryFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class BrandWeCarry extends Model
 {
+    /** @use HasFactory<BrandWeCarryFactory> */
+    use HasFactory, SoftDeletes;
+
     protected $fillable = [
-        'company_name',
+        'brand_name',
         'logo',
-        'logo_alt',
-        'website',
-        'created_by',
-        'updated_by',
+        'website_url',
+        'order',
+        'status',
     ];
 
-    public function createdBy()
+    protected function casts(): array
     {
-        return $this->belongsTo(User::class, 'created_by');
+        return [
+            'order' => 'integer',
+        ];
     }
 
-    public function updatedBy()
+    // ── Scopes ─────────────────────────────────────────────────
+
+    public function scopeActive($query)
     {
-        return $this->belongsTo(User::class, 'updated_by');
+        return $query->where('status', 'active');
+    }
+
+    public function scopeOrdered($query)
+    {
+        return $query->orderBy('order');
+    }
+
+    // ── Methods ────────────────────────────────────────────────
+
+    /**
+     * Get logo URL.
+     */
+    public function getLogoUrl(): ?string
+    {
+        return $this->logo ? asset('storage/' . $this->logo) : null;
+    }
+
+    /**
+     * Check if brand has logo.
+     */
+    public function hasLogo(): bool
+    {
+        return !empty($this->logo);
+    }
+
+    /**
+     * Check if brand has website URL.
+     */
+    public function hasWebsite(): bool
+    {
+        return !empty($this->website_url);
+    }
+
+    /**
+     * Get brand link (href).
+     */
+    public function getBrandLink(): ?string
+    {
+        if ($this->hasWebsite()) {
+            return $this->website_url;
+        }
+        return null;
+    }
+
+    /**
+     * Check if URL is external.
+     */
+    public function isExternalLink(): bool
+    {
+        if (!$this->hasWebsite()) {
+            return false;
+        }
+        
+        return strpos($this->website_url, 'http') === 0;
     }
 }

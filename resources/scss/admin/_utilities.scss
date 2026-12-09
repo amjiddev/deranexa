@@ -1,0 +1,150 @@
+// ── Admin utility classes ──────────────────────────────────────
+
+// Color helpers
+.text-gold       { color: $gold !important; }
+.text-gold-light { color: $gold-light !important; }
+.text-gold-muted { color: $gold-muted !important; }
+.bg-gold         { background-color: $gold !important; }
+.bg-gold-subtle  { background-color: $gold-subtle !important; }
+
+// Border helpers
+.border-gold     { border-color: $gold !important; }
+.border-dn       { border-color: var(--dn-border) !important; }
+
+// ── Gold badge / chip ──────────────────────────────────────────
+.badge-gold {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(201, 169, 110, 0.12);
+    color: $gold;
+    border: 1px solid rgba(201, 169, 110, 0.28);
+    padding: 0.28em 0.7em;
+    border-radius: 50rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+// ── Page title typography ──────────────────────────────────────
+.admin-h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: $gold;
+    margin: 0;
+}
+
+.admin-h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: $gold;
+}
+
+.admin-section-title {
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: $gold;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid rgba(201, 169, 110, 0.1);
+    margin-bottom: 1.25rem;
+}
+
+// ── Avatar sizes ───────────────────────────────────────────────
+.avatar-xs { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
+.avatar-sm { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+.avatar-md { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+.avatar-lg { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; }
+.avatar-xl { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; }
+
+.avatar-placeholder-sm {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: linear-gradient(135deg, $gold-dark, $gold);
+    color: #1a1a1a; font-size: 0.75rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+}
+
+.avatar-placeholder-md {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, $gold-dark, $gold);
+    color: #1a1a1a; font-size: 1rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+}
+
+// ── Scrollbar (admin-wide) ────────────────────────────────────
+::-webkit-scrollbar       { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--dn-body-bg); }
+::-webkit-scrollbar-thumb { background: rgba(201,169,110,0.2); border-radius: 3px;
+                             &:hover { background: rgba(201,169,110,0.45); } }
+
+// ── Fade-in animations ─────────────────────────────────────────
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-up { animation: fadeInUp 0.45s ease both; }
+.delay-1 { animation-delay: 0.08s; }
+.delay-2 { animation-delay: 0.16s; }
+.delay-3 { animation-delay: 0.24s; }
+.delay-4 { animation-delay: 0.32s; }
+
+// ── Loading spinner ────────────────────────────────────────────
+.dn-spinner {
+    width: 20px; height: 20px;
+    border: 2px solid rgba(201,169,110,0.2);
+    border-top-color: $gold;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+// ── Empty state ────────────────────────────────────────────────
+.empty-state {
+    padding: 3.5rem 1rem;
+    text-align: center;
+    color: var(--dn-text-muted);
+
+    .empty-icon { font-size: 3rem; opacity: 0.18; margin-bottom: 1rem; color: $gold; }
+    .empty-title { font-size: 1rem; font-weight: 600; color: var(--dn-text-muted); margin-bottom: 0.4rem; }
+    .empty-text  { font-size: 0.85rem; }
+}
+
+// ── Danger zone card ───────────────────────────────────────────
+.danger-zone {
+    background: rgba(239, 68, 68, 0.05);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    border-radius: $radius-lg;
+    padding: 1.4rem 1.6rem;
+
+    .danger-zone-title {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: #fca5a5;
+        margin-bottom: 0.35rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .danger-zone-text {
+        font-size: 0.82rem;
+        color: var(--dn-text-muted);
+        margin-bottom: 1rem;
+    }
+}
+
+// ── Responsive table wrapper ───────────────────────────────────
+.table-responsive-dn {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: $radius-lg;
+
+    &::-webkit-scrollbar { height: 4px; }
+    &::-webkit-scrollbar-track { background: var(--dn-body-bg); }
+    &::-webkit-scrollbar-thumb { background: rgba(201,169,110,0.2); border-radius: 2px; }
+}

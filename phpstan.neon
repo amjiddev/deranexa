@@ -1,0 +1,9 @@
+parameters:
+    phpVersion: 83
+    paths:
+        - app
+        - resources
+    level: 0
+    ignoreErrors:
+        - identifier: class.notFound
+          message: '*Chart*'

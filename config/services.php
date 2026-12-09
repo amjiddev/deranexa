@@ -14,15 +14,12 @@ return [
     |
     */
 
-    'mailgun' => [
-        'domain' => env('MAILGUN_DOMAIN'),
-        'secret' => env('MAILGUN_SECRET'),
-        'endpoint' => env('MAILGUN_ENDPOINT', 'api.mailgun.net'),
-        'scheme' => 'https',
+    'postmark' => [
+        'key' => env('POSTMARK_API_KEY'),
     ],
 
-    'postmark' => [
-        'token' => env('POSTMARK_TOKEN'),
+    'resend' => [
+        'key' => env('RESEND_API_KEY'),
     ],
 
     'ses' => [
@@ -31,20 +28,26 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
-    'google' => [
-        'client_id' => env('GOOGLE_CLIENT_ID'),
-        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
-        'redirect' => env('GOOGLE_CALLBACK_URL'),
+    'slack' => [
+        'notifications' => [
+            'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),
+            'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
+        ],
     ],
 
-    'facebook' => [
-        'client_id'     => env('FACEBOOK_CLIENT_ID'),
-        'client_secret' => env('FACEBOOK_CLIENT_SECRET'),
-        'redirect'      => '/auth/redirect/facebook',
+    'adsense' => [
+        'client_id' => env('ADSENSE_CLIENT_ID', 'ca-pub-xxxxxxxxxxxxxxxx'),
+        'ad_slot' => env('ADSENSE_AD_SLOT', '0000000000'),
+        'slots' => [
+            'homepage' => env('ADSENSE_SLOT_HOMEPAGE', '0000000000'),
+            'sidebar' => env('ADSENSE_SLOT_SIDEBAR', '1111111111'),
+            'footer' => env('ADSENSE_SLOT_FOOTER', '2222222222'),
+        ],
+        'enabled' => env('ADSENSE_ENABLED', false),
     ],
 
-    'recaptcha' => [
-        'sitekey' => env('RECAPTCHA_SITE_KEY'),
-        'secret'  => env('RECAPTCHA_SECRET_KEY'),
+    'google_analytics' => [
+        'id' => env('GOOGLE_ANALYTICS_ID', ''),
     ],
+
 ];

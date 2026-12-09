@@ -1,0 +1,68 @@
+# Deranexaa
+
+Deranexaa is a Laravel-based corporate/agency website project focused on marketing, services, portfolio, case studies, blog content, team profiles, and contact/project inquiry flows.
+
+## Project summary
+- Framework: Laravel 13
+- PHP version: 8.3+
+- Frontend build: Vite + Bootstrap + Sass
+- UI components: Livewire + Blade templates
+- Additional packages: Intervention Image, Spatie permission, Laravel Octane, DataTables, Predis
+
+## Key entry points
+- App routes: routes/web.php
+- Frontend/home pages: app/Http/Controllers/LandingPageController.php and related Frontend controllers under app/Http/Controllers/Frontend/
+- Admin modules: app/Http/Controllers/Admin/
+- Models: app/Models/
+- Blade views: resources/views/
+- Livewire components: app/Livewire/
+- Database schema/migrations: database/migrations/
+- Seeders/factories: database/seeders/ and database/factories/
+
+## Important routes
+- / : landing page
+- /about : about page
+- /services and /service/{slug} : service listing/details
+- /portfolio and /portfolio/{slug} : portfolio pages
+- /blog and /blog/{slug} : blog listing/details
+- /team : team page
+- /case-studies and /case-study/{slug}
+- /contact : contact page and inquiry submission endpoints
+- /legal/* : privacy policy, terms, disclaimer, cookie policy
+
+## Local development
+Run the project from the repository root:
+
+1. composer install
+2. copy .env.example to .env if needed
+3. php artisan key:generate
+4. php artisan migrate
+5. npm install
+6. npm run dev
+
+For a combined local stack, the project also exposes a composer script:
+- composer run dev
+
+## Testing and quality checks
+- php artisan test
+- php artisan config:clear
+- vendor/bin/pint (if formatting is needed)
+
+## Notes for AI/code agents
+- This project is a Laravel app with a traditional MVC structure plus Blade and Livewire components.
+- Most user-facing work will be in routes/web.php, frontend controllers, and the resources/views tree.
+- Admin features are grouped under app/Http/Controllers/Admin and are usually CRUD-based.
+- Database changes should be implemented as migrations rather than ad hoc SQL changes.
+- Frontend asset updates belong in resources/css, resources/js, and Vite config; run npm run build for production assets.
+
+## Helpful files
+- composer.json
+- package.json
+- vite.config.js
+- routes/web.php
+- app/Http/Controllers/
+- resources/views/
+- database/migrations/
+- phpunit.xml
+
+This file is intended to give a quick understanding of the codebase for LLM-based tooling and contributors.

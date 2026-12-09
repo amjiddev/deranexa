@@ -1,0 +1,55 @@
+// ── Admin Design Tokens ────────────────────────────────────────
+
+// Dimensions
+$sidebar-width:         270px;
+$sidebar-width-mini:    76px;
+$header-height:         66px;
+$footer-height:         50px;
+
+// Dark mode colors (default)
+$sidebar-bg:            #0f0f0f;
+$sidebar-hover-bg:      rgba(201, 169, 110, 0.07);
+$sidebar-active-bg:     rgba(201, 169, 110, 0.13);
+$header-bg:             #141414;
+$body-bg:               #1A1A1A;
+$card-bg:               #202020;
+$input-bg:              #252525;
+$dropdown-bg:           #1c1c1c;
+$border-color:          rgba(201, 169, 110, 0.12);
+$border-color-light:    rgba(201, 169, 110, 0.20);
+
+// Brand colors
+$gold:                  #C9A96E;
+$gold-light:            #e8c98c;
+$gold-dark:             #a07840;
+$gold-muted:            rgba(201, 169, 110, 0.5);
+$gold-subtle:           rgba(201, 169, 110, 0.08);
+
+// Text
+$text-primary:          #e8dcc8;
+$text-muted:            rgba(232, 220, 200, 0.55);
+$text-sidebar:          rgba(201, 169, 110, 0.65);
+$text-group-label:      rgba(201, 169, 110, 0.32);
+
+// Semantic colors
+$color-success:         #22c55e;
+$color-danger:          #ef4444;
+$color-warning:         #f59e0b;
+$color-info:            #3b82f6;
+
+// Transitions
+$transition-base:       all 0.22s ease;
+$transition-fast:       all 0.15s ease;
+$transition-sidebar:    transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+
+// Radius
+$radius-sm:             0.375rem;
+$radius-md:             0.5rem;
+$radius-lg:             0.75rem;
+$radius-xl:             1rem;
+
+// Shadows
+$shadow-sm:             0 2px 8px rgba(0, 0, 0, 0.3);
+$shadow-md:             0 4px 20px rgba(0, 0, 0, 0.4);
+$shadow-gold:           0 4px 20px rgba(201, 169, 110, 0.15);
+$shadow-dropdown:       0 10px 40px rgba(0, 0, 0, 0.55);

@@ -2,68 +2,115 @@
 
 namespace App\Models;
 
+use App\Notifications\VerifyEmailNotification;
+use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable implements MustVerifyEmail
 {
-    use HasApiTokens, HasFactory, Notifiable;
-    use HasRoles;
+    /** @use HasFactory<UserFactory> */
+    use HasFactory, Notifiable, HasRoles, SoftDeletes;
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var array<int, string>
-     */
     protected $fillable = [
         'name',
         'email',
         'password',
-        'last_login_at',
-        'last_login_ip',
-        'profile_photo_path',
+        'avatar',
+        'status',
+        'admin_theme',
     ];
 
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var array<int, string>
-     */
     protected $hidden = [
         'password',
         'remember_token',
     ];
 
-    /**
-     * The attributes that should be cast.
-     *
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'email_verified_at' => 'datetime',
-        'last_login_at' => 'datetime',
-    ];
-
-    public function getProfilePhotoUrlAttribute()
+    protected function casts(): array
     {
-        if ($this->profile_photo_path) {
-            return asset('storage/' . $this->profile_photo_path);
-        }
-
-        return $this->profile_photo_path;
+        return [
+            'email_verified_at' => 'datetime',
+            'password'          => 'hashed',
+        ];
     }
 
-    public function addresses()
+    // ── Relationships ──────────────────────────────────────────
+
+    public function addresses(): HasMany
     {
         return $this->hasMany(Address::class);
     }
 
-    public function getDefaultAddressAttribute()
+    public function blogs(): HasMany
     {
-        return $this->addresses?->first();
+        return $this->hasMany(Blog::class, 'author_id');
+    }
+
+    public function attendances(): HasMany
+    {
+        return $this->hasMany(Attendance::class);
+    }
+
+    // ── Scopes ─────────────────────────────────────────────────
+
+    public function scopeActive($query)
+    {
+        return $query->where('status', 'active');
+    }
+
+    // ── Email verification ─────────────────────────────────────
+
+    public function sendEmailVerificationNotification(): void
+    {
+        $this->notify(new VerifyEmailNotification());
+    }
+
+    // ── Helpers ────────────────────────────────────────────────
+
+    public function isSuperAdmin(): bool
+    {
+        return $this->hasRole('super_admin');
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->hasAnyRole(['super_admin', 'admin']);
+    }
+
+    public function getPrimaryRoleAttribute(): string
+    {
+        $priority = ['super_admin', 'admin', 'manager', 'editor', 'viewer'];
+        foreach ($priority as $role) {
+            if ($this->hasRole($role)) {
+                return $role;
+            }
+        }
+        return 'viewer';
+    }
+
+    /**
+     * Get today's attendance record.
+     */
+    public function getTodayAttendanceAttribute(): ?Attendance
+    {
+        return $this->attendances()
+            ->whereDate('date', now()->toDateString())
+            ->first();
+    }
+
+    public function getRoleBadgeColorAttribute(): string
+    {
+        return match ($this->primary_role) {
+            'super_admin' => 'danger',
+            'admin'       => 'warning',
+            'manager'     => 'info',
+            'editor'      => 'primary',
+            default       => 'secondary',
+        };
     }
 }

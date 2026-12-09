@@ -2,105 +2,67 @@
 
 namespace App\DataTables;
 
-use App\Models\Services;
-use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Builder as QueryBuilder;
-use Yajra\DataTables\EloquentDataTable;
-use Yajra\DataTables\Html\Builder as HtmlBuilder;
-use Yajra\DataTables\Html\Column;
-use Yajra\DataTables\Services\DataTable;
+use App\Models\Service;
+use Illuminate\Database\Eloquent\Builder;
 
-class ServicesDataTable extends DataTable
+class ServicesDataTable extends DataTableBase
 {
-    /**
-     * Build the DataTable class.
-     *
-     * @param QueryBuilder $query Results from query() method.
-     */
-    public function dataTable(QueryBuilder $query): EloquentDataTable
+    protected function applyColumns($dataTable)
     {
-        return (new EloquentDataTable($query))
-            ->editColumn('is_active', function ($service) {
-                if ($service->is_active) {
-                    return '<span class="badge badge-success">Active</span>';
-                }
-                return '<span class="badge badge-danger">Inactive</span>';
+        return $dataTable
+            ->setRowId('id')
+            ->addColumn('checkbox', fn($row) => '<input type="checkbox" class="row-check form-check-input" value="'.$row->id.'">')
+            ->editColumn('title', fn($row) => '
+                <div class="d-flex align-items-center gap-2">
+                    <div><div class="fw-600" style="color:var(--dn-text)">'.$row->title.'</div>
+                    <div class="text-muted" style="font-size:0.75rem">'.$row->slug.'</div></div>
+                </div>')
+            ->editColumn('show_on_landing', fn($row) =>
+                $row->show_on_landing
+                    ? '<span class="status-badge status-active"><i class="fas fa-check-circle"></i> Yes</span>'
+                    : '<span class="status-badge status-inactive"><i class="fas fa-times-circle"></i> No</span>'
+            )
+            ->editColumn('status', fn($row) =>
+                '<span class="status-badge status-'.$row->status.'">'.ucfirst($row->status).'</span>'
+            )
+            ->editColumn('order', fn($row) => '<span class="badge-gold">'.$row->order.'</span>')
+            ->editColumn('created_at', fn($row) => $row->created_at->format('M d, Y'))
+            ->addColumn('sub_services', fn($row) => '<span class="badge-gold">'.$row->sub_services_count.'</span>')
+            ->addColumn('actions', function ($row) {
+                $edit   = route('admin.services.edit',   $row->id);
+                $show   = route('admin.services.show',   $row->id);
+                $delete = route('admin.services.destroy',$row->id);
+                return view('admin.partials.dt-actions', compact('edit','show','delete','row'))->render();
             })
-            ->editColumn('thumbnail', function ($service) {
-                if (!$service->thumbnail) {
-                    return '-';
-                }
-
-                $url = asset('storage/' . $service->thumbnail);
-
-                return '<img src="' . $url . '" alt="Thumbnail" width="60" height="60" style="object-fit: cover; border-radius: 5px;">';
-            })
-            ->editColumn('created_at', fn($service) => Carbon::parse($service->created_at)->format('d-M-Y'))
-            ->editColumn('updated_at', fn($service) => $service->updated_at ? Carbon::parse($service->updated_at)->format('d-M-Y') : '-')
-            ->orderColumn('created_at', 'services.created_at $1')
-            ->orderColumn('updated_at', 'services.updated_at $1')
-            ->addColumn('action', fn($service) => view('pages.services._actions', compact('service'))->render())
-            ->rawColumns(['action', 'is_active', 'thumbnail'])
-            ->setRowId('id');
+            ->filterColumn('title', fn($q, $k) => $q->where('title','like',"%$k%")->orWhere('slug','like',"%$k%"))
+            ->rawColumns(['checkbox','title','show_on_landing','status','order','sub_services','actions']);
     }
 
-    /**
-     * Get the query source of dataTable.
-     */
-    public function query(Services $model): QueryBuilder
+    protected function getColumns(): array
     {
-        return $model->newQuery();
+        return ['', 'Service', 'On Landing', 'Status', 'Order', 'Sub-Services', 'Actions'];
     }
 
-    /**
-     * Optional method if you want to use the html builder.
-     */
-    public function html(): HtmlBuilder
+    protected function getResponseColumnNames(): array
     {
-        return $this->builder()
-            ->setTableId('services-table')
-            ->columns($this->getColumns())
-            ->minifiedAjax()
-            ->processing(true)
-            ->serverSide(true)
-            ->orderBy(5, 'desc')
-            ->addTableClass('table table-striped table-row-bordered gy-5 gs-7 border rounded text-gray-700 fw-semibold')
-            ->setTableHeadClass('text-start text-muted fw-bold fs-7 text-uppercase gs-0')
-            ->drawCallback(
-                "function() {
-                    if (typeof KTMenu !== 'undefined') {
-                        KTMenu.createInstances();
-                    }
-                }"
-            );
+        return ['checkbox', 'title', 'show_on_landing', 'status', 'order', 'sub_services', 'actions'];
     }
 
-    /**
-     * Get the dataTable columns definition.
-     */
-    public function getColumns(): array
+    public function query(mixed $model): Builder
     {
-        return [
-            Column::make('thumbnail')->title('Thumbnail'),
-            Column::make('title')->title('Title'),
-            Column::make('slug')->title('Slug'),
-            Column::make('is_active')->title('Is Active'),
-            Column::make('created_at')->title('Created At'),
-            Column::make('updated_at')->title('Updated At'),
-            Column::computed('action')
-                ->title('Actions')
-                ->exportable(false)
-                ->printable(false)
-                ->width(120)
-                ->addClass('text-center'),
-        ];
+        return $model->newQuery()
+            ->withCount('subServices')
+            ->when(request('status'),       fn($q,$v) => $q->where('status',$v))
+            ->when(request('show_landing'), fn($q,$v) => $q->where('show_on_landing',$v === '1'));
     }
 
-    /**
-     * Get the filename for export.
-     */
-    protected function filename(): string
+    protected function getModel()
     {
-        return 'Services_' . date('YmdHis');
+        return new Service();
+    }
+
+    protected function getTableId(): string
+    {
+        return 'services-table';
     }
 }

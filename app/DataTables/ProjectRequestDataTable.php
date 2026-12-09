@@ -3,109 +3,91 @@
 namespace App\DataTables;
 
 use App\Models\ProjectRequest;
-use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder as QueryBuilder;
-use Yajra\DataTables\EloquentDataTable;
-use Yajra\DataTables\Html\Builder as HtmlBuilder;
-use Yajra\DataTables\Html\Column;
-use Yajra\DataTables\Services\DataTable;
 
-class ProjectRequestDataTable extends DataTable
+class ProjectRequestDataTable extends DataTableBase
 {
-    /**
-     * Build the DataTable class.
-     *
-     * @param  QueryBuilder  $query  Results from query() method.
-     */
-    public function dataTable(QueryBuilder $query): EloquentDataTable
+    protected function applyColumns($dataTable)
     {
-        return (new EloquentDataTable($query))
-
-            ->editColumn('selected_date', fn ($row) => Carbon::parse($row->selected_date)->format('d-M-Y'))
-            ->editColumn('email', fn ($row) => '<a href="mailto:'.$row->email.'">'.$row->email.'</a>')
-            ->editColumn('phone', fn ($row) => $row->phone ?: '-')
-            ->editColumn('website_url', function ($row) {
-                if (!$row->website_url) {
-                    return '-';
-                }
-                return '<a href="'.$row->website_url.'" target="_blank" class="btn btn-sm btn-outline-primary">Visit</a>';
+        return $dataTable
+            ->setRowId('id')
+            ->addColumn('checkbox', fn($r) => '<input type="checkbox" class="row-check form-check-input" value="'.$r->id.'">')
+            ->addColumn('name', function (ProjectRequest $model) {
+                $seen = $model->seen_at ? '<i class="fas fa-check-circle" style="color: #22c55e; margin-left: 0.5rem;"></i>' : '<i class="fas fa-circle" style="color: #fbbf24; margin-left: 0.5rem;"></i>';
+                return '<strong>' . ($model->name ?? 'N/A') . '</strong>' . $seen . '<br><small style="color: var(--dn-text-muted);">' . ($model->email ?? 'N/A') . '</small>';
             })
-            ->editColumn('message', fn ($row) => strlen($row->message) > 50 ? substr($row->message, 0, 50).'...' : $row->message)
-            ->editColumn('created_at', fn ($row) => Carbon::parse($row->created_at)->format('d-M-Y'))
-
-            // Tell Yajra how to sort these formatted columns
-            ->orderColumn('selected_date', 'project_requests.selected_date $1')
-            ->orderColumn('created_at', 'project_requests.created_at $1')
-
-            ->addColumn('action', fn ($row) => view('pages.project-requests._actions', compact('row'))->render())
-            ->rawColumns(['action', 'email', 'website_url'])
+            ->addColumn('project', function (ProjectRequest $model) {
+                return '<strong>' . ($model->company ?? 'N/A') . '</strong><br><small style="color: var(--dn-text-muted);">' . \Str::limit($model->project_description ?? 'N/A', 50) . '</small>';
+            })
+            ->addColumn('budget', function (ProjectRequest $model) {
+                $budgets = [
+                    'under_5k' => 'Under $5K',
+                    '5k_10k' => '$5K-$10K',
+                    '10k_25k' => '$10K-$25K',
+                    '25k_50k' => '$25K-$50K',
+                    '50k_plus' => '$50K+',
+                    'low' => '$5K-$10K',
+                    'medium' => '$10K-$50K',
+                    'high' => '$50K+',
+                ];
+                return $budgets[$model->budget_range] ?? ($model->budget_range ?? 'N/A');
+            })
+            ->addColumn('status', function (ProjectRequest $model) {
+                // Show "New" badge if unseen, otherwise show the actual status
+                // Safely check if the model has seen_at attribute (column might not exist yet if migration hasn't run)
+                try {
+                    if (method_exists($model, 'isUnseen') && $model->isUnseen()) {
+                        return '<span class="badge badge-info">New</span>';
+                    }
+                } catch (\Exception $e) {
+                    // Column might not exist yet
+                }
+                
+                $badgeClass = match($model->status) {
+                    'quoted' => 'badge-success',
+                    'in_review' => 'badge-warning',
+                    'accepted' => 'badge-success',
+                    'rejected' => 'badge-danger',
+                    'reviewing' => 'badge-warning',
+                    default => 'badge-info',
+                };
+                $label = match($model->status) {
+                    'in_review' => 'In Review',
+                    'reviewing' => 'Reviewing',
+                    default => ucfirst(str_replace('_', ' ', $model->status ?? 'new')),
+                };
+                return '<span class="badge ' . $badgeClass . '">' . $label . '</span>';
+            })
+            ->addColumn('date', function (ProjectRequest $model) {
+                return $model->created_at?->format('M d, Y H:i') ?? 'N/A';
+            })
+            ->addColumn('action', 'admin.inquiries.project.action')
+            ->rawColumns(['checkbox', 'name', 'project', 'budget', 'status', 'date', 'action'])
             ->setRowId('id');
     }
 
-    /**
-     * Get the query source of dataTable.
-     */
-    public function query(ProjectRequest $model): QueryBuilder
+    protected function getColumns(): array
+    {
+        return ['', 'Name/Email', 'Project', 'Budget', 'Status', 'Date', 'Actions'];
+    }
+
+    protected function getResponseColumnNames(): array
+    {
+        return ['checkbox', 'name', 'project', 'budget', 'status', 'date', 'action'];
+    }
+
+    public function query(mixed $model): QueryBuilder
     {
         return $model->newQuery();
     }
 
-    /**
-     * Optional method if you want to use the html builder.
-     */
-    public function html(): HtmlBuilder
+    protected function getModel()
     {
-        return $this->builder()
-            ->setTableId('projectrequest-table')
-            ->columns($this->getColumns())
-            ->minifiedAjax()
-            ->processing(true)
-            ->serverSide(true)
-            ->orderBy(9, 'desc')
-            ->addTableClass('table table-striped table-row-bordered gy-5 gs-7 border rounded text-gray-700 fw-semibold')
-            ->setTableHeadClass('text-start text-muted fw-bold fs-7 text-uppercase gs-0')
-            ->drawCallback(
-                "function() {
-                    if (typeof KTMenu !== 'undefined') {
-                        KTMenu.createInstances();
-                    }
-                }"
-            );
+        return new ProjectRequest();
     }
 
-    /**
-     * Get the dataTable columns definition.
-     */
-    public function getColumns(): array
+    protected function getTableId(): string
     {
-        return [
-            Column::make('first_name')->title('First Name'),
-            Column::make('last_name')->title('Last Name'),
-            Column::make('email')->title('Email'),
-            Column::make('phone')->title('Phone'),
-            Column::make('company_name')->title('Company'),
-            Column::make('selected_date')->title('Selected Date'),
-            Column::make('weekday')->title('Day'),
-            Column::make('website_url')->title('Website')
-                ->searchable(false)->orderable(false),
-            Column::make('message')->title('Message')
-                ->searchable(false)->orderable(false),
-            Column::make('created_at')->title('Submitted At'),
-
-            Column::computed('action')
-                ->title('Actions')
-                ->exportable(false)
-                ->printable(false)
-                ->width(100)
-                ->addClass('text-center'),
-        ];
-    }
-
-    /**
-     * Get the filename for export.
-     */
-    protected function filename(): string
-    {
-        return 'ProjectRequest_'.date('YmdHis');
+        return 'project-requests-table';
     }
 }

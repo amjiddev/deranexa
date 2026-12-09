@@ -1,0 +1,4060 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="csrf-token" content="qtHC4xJFHDGtMVZK6CVdxxEFqtgWk7gqoEXj45TT">
+    
+    
+    <title>Home - DeraNexa</title>
+    <meta name="description" content="DeraNexa — A premium IT solutions, digital marketing, and business consulting platform delivering excellence for forward-thinking enterprises.">
+    <meta name="keywords" content="IT solutions, digital marketing, business consulting, web development, cybersecurity, brand identity">
+    <meta name="robots" content="index, follow">
+        <link rel="canonical" href="http://localhost:8000">
+            <meta name="google-site-verification" content="test123abc">
+                <meta name="msvalidate.01" content="123456">
+        
+    
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="DeraNexa">
+    <meta property="og:description" content="DeraNexa — A premium IT solutions, digital marketing, and business consulting platform delivering excellence for forward-thinking enterprises.">
+    <meta property="og:image" content="http://localhost:8000/storage/settings/ZgqpUjw5CAiKMsns8fnsV304oczsH2t1uMjNkhyW.png">
+            <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="DeraNexa">
+    <meta property="og:url" content="http://localhost:8000">
+    <meta property="og:site_name" content="DeraNexa">
+    
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="DeraNexa">
+    <meta name="twitter:description" content="DeraNexa — A premium IT solutions, digital marketing, and business consulting platform delivering excellence for forward-thinking enterprises.">
+    <meta name="twitter:image" content="http://localhost:8000/storage/settings/ZgqpUjw5CAiKMsns8fnsV304oczsH2t1uMjNkhyW.png">
+    <meta name="twitter:site" content="@DeraNexa">
+    
+    
+    
+    
+        <link rel="shortcut icon" href="http://localhost:8000/storage/settings/y7Ohx5ae4WczmDfqbDnoG6SbcLTpFHccYl1NjEue.png">
+    <link rel="apple-touch-icon" href="http://localhost:8000/storage/settings/y7Ohx5ae4WczmDfqbDnoG6SbcLTpFHccYl1NjEue.png">
+    <meta name="author" content="DeraNexa">
+    <meta name="theme-color" content="#0A0A0A">
+    <meta name="apple-mobile-web-app-title" content="DeraNexa">
+
+    
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css"></noscript>
+    
+    
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" as="style">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    
+        
+    
+    
+    <style>
+        /* Dark theme (permanent) */
+        :root {
+            --dn-dark: #0A0A0A;
+            --dn-text: #e8dcc8;
+            --dn-text-muted: #b8a888;
+            --dn-gold: #C9A96E;
+            --dn-gold-dark: #9d8659;
+            --dn-gold-light: #e8dcc8;
+            --dn-card-bg: #1a1a1a;
+            --dn-border: rgba(201, 169, 110, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            max-width: 100%;
+        }
+
+        body {
+            background-color: var(--dn-dark);
+            color: var(--dn-text);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            max-width: 100%;
+            position: relative;
+            padding-top: 130px; /* 50px ad + 80px navbar */
+        }
+
+        /* CRITICAL: Responsive padding-top to match navbar + ad height on all devices */
+        /* Desktop (large screens) - navbar is tallest */
+        @media (min-width: 1025px) {
+            body {
+                padding-top: 130px !important; /* 50px ad + 80px navbar */
+            }
+        }
+
+        /* Tablet (medium screens) - navbar medium height */
+        @media (max-width: 1024px) and (min-width: 768px) {
+            body {
+                padding-top: 150px !important; /* 70px ad + 80px navbar */
+            }
+        }
+
+        /* Mobile L (426-767px) - navbar needs more space */
+        @media (max-width: 767px) and (min-width: 426px) {
+            body {
+                padding-top: 145px !important; /* 70px ad + 75px navbar */
+            }
+        }
+
+        /* Mobile M (375-425px) - navbar compact */
+        @media (max-width: 425px) and (min-width: 375px) {
+            body {
+                padding-top: 132px !important; /* 70px ad + 62px navbar */
+            }
+        }
+
+        /* Mobile S (extra small screens) - navbar minimal */
+        @media (max-width: 374px) {
+            body {
+                padding-top: 126px !important; /* 70px ad + 56px navbar */
+            }
+        }
+
+        /* Fix container overflow on small screens */
+        .container {
+            max-width: 100%;
+            padding-left: 15px;
+            padding-right: 15px;
+        }
+
+        .container-fluid {
+            max-width: 100%;
+        }
+
+        /* Restore Bootstrap container max-widths for larger screens */
+        @media (min-width: 576px) {
+            .container {
+                max-width: 540px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                max-width: 720px;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .container {
+                max-width: 960px;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .container {
+                max-width: 1140px;
+            }
+        }
+
+        @media (min-width: 1400px) {
+            .container {
+                max-width: 1320px;
+            }
+        }
+
+        /* Extra small screens (320px) - prevent all horizontal overflow */
+        @media (max-width: 360px) {
+            html, body {
+                overflow-x: hidden !important;
+                max-width: 100vw !important;
+            }
+
+            .container,
+            .container-fluid {
+                padding-left: 0.75rem !important;
+                padding-right: 0.75rem !important;
+                max-width: 100% !important;
+                width: 100% !important;
+            }
+
+            .row {
+                margin-left: 0 !important;
+                margin-right: 0 !important;
+            }
+
+            [class*="col-"] {
+                padding-left: 0.5rem !important;
+                padding-right: 0.5rem !important;
+            }
+
+            /* Prevent any element from exceeding viewport width */
+            * {
+                max-width: 100%;
+            }
+
+            img {
+                max-width: 100%;
+                height: auto;
+            }
+
+            /* Fix sections */
+            section {
+                overflow-x: hidden;
+                max-width: 100vw;
+            }
+
+            /* Fix hero section */
+            .hero-section {
+                padding-left: 0.75rem !important;
+                padding-right: 0.75rem !important;
+            }
+
+            /* Fix buttons and form elements */
+            .btn {
+                font-size: 0.85rem !important;
+                padding: 0.5rem 1rem !important;
+            }
+
+            /* Fix navbar */
+            .navbar {
+                padding-left: 0.5rem !important;
+                padding-right: 0.5rem !important;
+            }
+
+            /* Fix footer */
+            footer {
+                padding-left: 0.75rem !important;
+                padding-right: 0.75rem !important;
+            }
+
+            /* Fix titles */
+            .section-title {
+                font-size: 1.5rem !important;
+            }
+
+            .section-subtitle {
+                font-size: 0.9rem !important;
+            }
+
+            /* Fix cards */
+            .card-luxury {
+                padding: 1rem !important;
+            }
+
+            /* Floating action button positioning */
+            div[style*="position: fixed"][style*="bottom: 30px"] {
+                bottom: 20px !important;
+                right: 15px !important;
+            }
+
+            /* Modal adjustments */
+            .modal-dialog {
+                margin: 0.5rem !important;
+                max-width: calc(100% - 1rem) !important;
+            }
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        a {
+            color: var(--dn-gold);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--dn-gold-light);
+        }
+
+        .btn-gold {
+            background-color: var(--dn-gold);
+            color: var(--dn-dark);
+            border: 2px solid var(--dn-gold);
+            font-weight: 600;
+            padding: 0.75rem 2rem;
+            border-radius: 0.35rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-gold:hover {
+            background-color: transparent;
+            color: var(--dn-gold);
+            border-color: var(--dn-gold);
+        }
+
+        .btn-outline-gold {
+            color: var(--dn-gold);
+            border: 2px solid var(--dn-gold);
+            background-color: transparent;
+            font-weight: 600;
+            padding: 0.75rem 2rem;
+            border-radius: 0.35rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-gold:hover {
+            background-color: var(--dn-gold);
+            color: var(--dn-dark);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--dn-gold);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--dn-text-muted);
+            text-align: center;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .card-luxury {
+            background-color: var(--dn-card-bg);
+            border: 1px solid var(--dn-border);
+            border-radius: 0.5rem;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .card-luxury:hover {
+            border-color: var(--dn-gold);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(201, 169, 110, 0.1);
+        }
+
+        
+
+        /* Remove text shadows in light mode */
+
+        
+
+        .gold-accent {
+            color: var(--dn-gold);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--dn-gold) 0%, var(--dn-gold-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-padding {
+            padding: 4rem 0;
+        }
+
+        .section-padding-lg {
+            padding: 6rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 1.75rem;
+            }
+
+            .section-padding {
+                padding: 2.5rem 0;
+            }
+
+            .section-padding-lg {
+                padding: 3.5rem 0;
+            }
+        }
+    </style>
+
+    <style>
+    /* Testimonials Section */
+    .testimonials-section {
+        background: var(--dn-dark);
+        padding: 80px 20px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .testimonials-container {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    /* Section Header */
+    .carousel-header {
+        text-align: center;
+        margin-bottom: 4rem;
+    }
+
+    .section-title {
+        font-family: 'Playfair Display', serif;
+        color: var(--dn-gold);
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        letter-spacing: 0.5px;
+    }
+
+    .section-description {
+        color: var(--dn-text-muted);
+        font-size: 1.1rem;
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    /* Carousel Container */
+    .carousel-container {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+
+    /* Carousel Viewport (shows 4 items) */
+    .carousel-viewport {
+        flex: 1;
+        overflow: hidden;
+        border-radius: 12px;
+        min-width: 0;
+    }
+
+    /* Carousel Track (infinite) */
+    .carousel-track {
+        display: flex;
+        transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Testimonial Card */
+    .testimonial-card {
+        box-sizing: border-box;
+        flex: 0 0 calc(25% - 1.5rem);
+        min-width: 0;
+        background: rgba(201, 169, 110, 0.08);
+        border: 2px solid rgba(201, 169, 110, 0.3);
+        border-radius: 16px;
+        padding: 2rem;
+        margin-right: 2rem;
+        text-align: center;
+        transition: all 0.3s ease;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        min-height: 380px;
+    }
+
+    .testimonial-card:hover {
+        border-color: var(--dn-gold);
+        box-shadow: 0 15px 40px rgba(201, 169, 110, 0.2);
+        transform: translateY(-5px);
+        background: rgba(201, 169, 110, 0.12);
+    }
+
+    /* Quote Mark */
+    .quote-mark {
+        font-size: 2.5rem;
+        color: rgba(201, 169, 110, 0.3);
+        margin-bottom: 0.5rem;
+        height: 40px;
+    }
+
+    /* Rating Stars */
+    .rating-stars {
+        color: var(--dn-gold);
+        font-size: 0.95rem;
+        letter-spacing: 0.4rem;
+        margin-bottom: 1rem;
+        min-height: 20px;
+    }
+
+    /* Testimonial Text */
+    .testimonial-text {
+        color: var(--dn-text);
+        font-size: 0.9rem;
+        font-style: italic;
+        line-height: 1.6;
+        margin: 0 0 1.5rem;
+        flex-grow: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Profile Section */
+    .profile-section {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        border-top: 1px solid rgba(201, 169, 110, 0.2);
+        padding-top: 1rem;
+        margin-top: auto;
+    }
+
+    /* Profile Image */
+    .profile-image {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: var(--dn-gold);
+        overflow: hidden;
+        border: 2px solid rgba(201, 169, 110, 0.5);
+        flex-shrink: 0;
+        object-fit: cover;
+    }
+
+    .profile-image.placeholder {
+        background: rgba(201, 169, 110, 0.1);
+        color: var(--dn-gold);
+        font-size: 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Profile Info */
+    .profile-info {
+        flex: 1;
+        text-align: left;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    /* Profile Name */
+    .profile-name {
+        font-weight: 700;
+        color: var(--dn-gold);
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        margin-bottom: 0.2rem;
+    }
+
+    /* Profile Position */
+    .profile-position {
+        font-size: 0.7rem;
+        color: var(--dn-text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        line-height: 1.3;
+    }
+
+    /* Navigation Arrows */
+    .carousel-nav {
+        background: rgba(201, 169, 110, 0.15);
+        color: var(--dn-gold);
+        border: 2px solid rgba(201, 169, 110, 0.3);
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 1.2rem;
+        flex-shrink: 0;
+        z-index: 5;
+    }
+
+    .carousel-nav:hover {
+        background: rgba(201, 169, 110, 0.25);
+        border-color: var(--dn-gold);
+        transform: scale(1.1);
+        box-shadow: 0 8px 20px rgba(201, 169, 110, 0.2);
+    }
+
+    .carousel-nav:active {
+        transform: scale(0.95);
+    }
+
+    /* Dots Wrapper */
+    .carousel-dots-wrapper {
+        display: flex;
+        justify-content: center;
+        margin-top: 2rem;
+    }
+
+    /* Carousel Dots */
+    .carousel-dots {
+        display: flex;
+        gap: 0.75rem;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: rgba(201, 169, 110, 0.2);
+        border: 2px solid rgba(201, 169, 110, 0.3);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        padding: 0;
+    }
+
+    .dot.active {
+        background: var(--dn-gold);
+        border-color: var(--dn-gold);
+        width: 14px;
+        height: 14px;
+    }
+
+    .dot:hover {
+        background: rgba(201, 169, 110, 0.4);
+    }
+
+    /* Responsive: Tablet (2 columns) */
+    @media (max-width: 1024px) {
+        .testimonial-card {
+            flex: 0 0 calc(50% - 1rem);
+            min-width: 0;
+            margin-right: 1rem;
+            padding: 1.5rem;
+            min-height: 320px;
+        }
+
+        .carousel-container {
+            gap: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+        }
+    }
+
+    /* Responsive: Mobile (1 column) */
+    @media (max-width: 768px) {
+        .testimonials-section {
+            padding: 60px 15px;
+        }
+
+        .carousel-header {
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-description {
+            font-size: 1rem;
+        }
+
+        .carousel-container {
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .testimonial-card {
+            flex: 0 0 100%;
+            min-width: 0;
+            margin-right: 0;
+            padding: 1.5rem;
+            min-height: auto;
+        }
+
+        .carousel-nav {
+            width: 44px;
+            height: 44px;
+            font-size: 1rem;
+        }
+
+        .profile-section {
+            gap: 0.5rem;
+            padding-top: 0.75rem;
+            margin-top: auto;
+        }
+
+        .profile-image {
+            width: 45px;
+            height: 45px;
+            border-width: 1.5px;
+        }
+
+        .profile-name {
+            font-size: 0.8rem;
+        }
+
+        .profile-position {
+            font-size: 0.65rem;
+        }
+
+        .testimonial-text {
+            font-size: 0.85rem;
+        }
+
+        .rating-stars {
+            font-size: 0.9rem;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+        }
+
+        .dot.active {
+            width: 12px;
+            height: 12px;
+        }
+    }
+
+    /* Small Mobile */
+    @media (max-width: 480px) {
+        .testimonials-section {
+            padding: 40px 10px;
+        }
+
+        .carousel-header {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-description {
+            font-size: 0.9rem;
+        }
+
+        .carousel-container {
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-card {
+            padding: 1rem;
+            border-radius: 12px;
+        }
+
+        .quote-mark {
+            font-size: 2rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .testimonial-text {
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .carousel-nav {
+            width: 40px;
+            height: 40px;
+            font-size: 0.9rem;
+        }
+
+        .profile-image {
+            width: 40px;
+            height: 40px;
+        }
+
+        .profile-name {
+            font-size: 0.75rem;
+        }
+
+        .profile-position {
+            font-size: 0.6rem;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+        }
+
+        .dot.active {
+            width: 10px;
+            height: 10px;
+        }
+    }
+</style>
+    
+    
+    <!-- Livewire Styles --><style >[wire\:loading][wire\:loading], [wire\:loading\.delay][wire\:loading\.delay], [wire\:loading\.list-item][wire\:loading\.list-item], [wire\:loading\.inline-block][wire\:loading\.inline-block], [wire\:loading\.inline][wire\:loading\.inline], [wire\:loading\.block][wire\:loading\.block], [wire\:loading\.flex][wire\:loading\.flex], [wire\:loading\.table][wire\:loading\.table], [wire\:loading\.grid][wire\:loading\.grid], [wire\:loading\.inline-flex][wire\:loading\.inline-flex] {display: none;}[wire\:loading\.delay\.none][wire\:loading\.delay\.none], [wire\:loading\.delay\.shortest][wire\:loading\.delay\.shortest], [wire\:loading\.delay\.shorter][wire\:loading\.delay\.shorter], [wire\:loading\.delay\.short][wire\:loading\.delay\.short], [wire\:loading\.delay\.default][wire\:loading\.delay\.default], [wire\:loading\.delay\.long][wire\:loading\.delay\.long], [wire\:loading\.delay\.longer][wire\:loading\.delay\.longer], [wire\:loading\.delay\.longest][wire\:loading\.delay\.longest] {display: none;}[wire\:offline][wire\:offline] {display: none;}[wire\:dirty]:not(textarea):not(input):not(select) {display: none;}:root {--livewire-progress-bar-color: #2299dd;}[x-cloak] {display: none !important;}[wire\:cloak] {display: none !important;}dialog#livewire-error::backdrop {background-color: rgba(0, 0, 0, .6);}</style>
+</head>
+<body>
+    
+    <div style="width: 100%; background-color: var(--dn-card-bg); border-bottom: 1px solid var(--dn-border); padding: 0; display: flex; align-items: center; justify-content: center; min-height: 70px; position: fixed; top: 0; left: 0; right: 0; z-index: 1031;">
+    <div class="container" style="display: flex; align-items: center; justify-content: center; width: 100%;">
+        <div style="max-width: 100%; width: 100%;">
+            <style>
+    .adsense-ad-wrapper {
+        text-align: center;
+        margin: 2rem 0;
+    }
+
+</style>
+        </div>
+    </div>
+</div>
+
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top mt-3" id="mainNavbar" style="background-color: var(--dn-dark); border-bottom: 1px solid var(--dn-border); top: 70px !important;">
+    <div class="container">
+        <div style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 0;">
+            
+            <a class="navbar-brand" href="http://localhost:8000" style="display: flex; align-items: center; gap: 0.75rem; margin: 0; flex-shrink: 0;">
+                                    <img loading="eager" src="http://localhost:8000/storage/settings/ZgqpUjw5CAiKMsns8fnsV304oczsH2t1uMjNkhyW.png" alt="DeraNexa" width="55" height="55" style="object-fit: contain;">
+                                <span style="font-size: 1.3rem; font-weight: 700; font-family: 'Playfair Display'; color: var(--dn-text); letter-spacing: 0.05em; white-space: nowrap;">
+                    DeraNexa
+                </span>
+            </a>
+
+            
+            <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation" style="border-color: var(--dn-gold); margin-right: 0.5rem;">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            
+            <div class="navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav gap-4 justify-content-center mx-auto" style="background: linear-gradient(135deg, rgba(201, 169, 110, 0.15) 0%, rgba(201, 169, 110, 0.08) 100%); border: 1px solid rgba(201, 169, 110, 0.3); border-radius: 50px; padding: 0.5rem 1.5rem; backdrop-filter: blur(10px);">
+                    
+                    <li class="nav-item">
+                        <a class="nav-link nav-item-link" href="http://localhost:8000" style="padding: 0.75rem 1.25rem;">
+                            Home
+                        </a>
+                    </li>
+
+                    
+                    <li class="nav-item">
+                        <a class="nav-link nav-item-link" href="http://localhost:8000/services" style="padding: 0.75rem 1.25rem;">
+                            Service
+                        </a>
+                    </li>
+
+                    
+                    <li class="nav-item">
+                        <a class="nav-link nav-item-link" href="http://localhost:8000/portfolio" style="padding: 0.75rem 1.25rem;">
+                            Portfolio
+                        </a>
+                    </li>
+
+                    
+                    <li class="nav-item about-nav-item" style="position: relative; display: flex; align-items: center; gap: 0;">
+                        <a class="nav-link nav-item-link about-link" href="http://localhost:8000/about" style="padding: 0.75rem 1.25rem; margin: 0;">
+                            About D.N
+                        </a>
+                        <button type="button" class="about-chevron-btn" aria-label="Toggle About D.N. menu" aria-controls="aboutDropdownMenu" aria-expanded="false" style="background: none; border: none; padding: 0.5rem 0.5rem; cursor: pointer; display: flex; align-items: center; color: var(--dn-text); transition: all 0.3s ease; margin: 0;">
+                            <i class="fas fa-chevron-down about-chevron" style="font-size: 0.65rem; transition: transform 0.3s ease; color: var(--dn-text);"></i>
+                        </button>
+                        <ul id="aboutDropdownMenu" class="dropdown-menu dropdown-menu-dark about-dropdown-menu" style="background-color: #1a1a1a; border-color: rgba(201, 169, 110, 0.2); border-radius: 12px; min-width: auto; width: auto; left: 0; top: 100%; position: absolute; display: none; opacity: 0; visibility: hidden; transition: all 0.3s ease; z-index: 2000; overflow: visible;">
+                            <li><a class="dropdown-item" href="http://localhost:8000/blog">
+                                <i class="fas fa-blog me-2" style="color: var(--dn-gold);"></i>Blog
+                            </a></li>
+                            <li><a class="dropdown-item" href="http://localhost:8000/team">
+                                <i class="fas fa-user-tie me-2" style="color: var(--dn-gold);"></i>Team
+                            </a></li>
+                            <li><a class="dropdown-item" href="http://localhost:8000/contact">
+                                <i class="fas fa-envelope me-2" style="color: var(--dn-gold);"></i>Contact Us
+                            </a></li>
+                            <li><a class="dropdown-item" href="http://localhost:8000/case-studies">
+                                <i class="fas fa-folder-open me-2" style="color: var(--dn-gold);"></i>Case Studies
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+                
+                
+                <div class="navbar-menu-bottom" style="display: none; border-top: 1px solid rgba(201, 169, 110, 0.2); padding-top: 1rem; margin-top: 1rem;">
+                    
+                    <a href="http://localhost:8000/contact" class="btn btn-gold btn-sm" style="padding: 0.75rem 1.5rem; border-radius: 50px; white-space: nowrap; font-weight: 500; display: block; text-align: center; margin: 0.75rem 1rem; text-decoration: none;">
+                        <i class="fas fa-envelope me-2"></i>Contact Us
+                    </a>
+
+                    
+                                            <a href="http://localhost:8000/login" class="btn btn-outline-gold btn-sm" style="padding: 0.75rem 1.5rem; border-radius: 50px; white-space: nowrap; font-weight: 500; display: block; text-align: center; margin: 0.75rem 1rem; text-decoration: none;">
+                            <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                        </a>
+                                    </div>
+            </div>
+
+            
+            <div style="display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0;" class="navbar-buttons-container">
+            
+                
+                <a href="http://localhost:8000/contact" class="btn btn-gold btn-sm navbar-contact-btn" style="padding: 0.75rem 1.75rem; border-radius: 50px; white-space: nowrap; font-weight: 500;">
+                    <span class="contact-text">Contact</span>
+                    <i class="fas fa-envelope contact-icon-only" style="display: none;"></i>
+                </a>
+
+                
+                            </div>
+        </div>
+    </div>
+</nav>
+
+<style>
+    .navbar {
+        padding: 1.25rem 0;
+        transition: all 0.3s ease;
+    }
+
+    @media (max-width: 1024px) and (min-width: 768px) {
+        .navbar {
+            padding: 0.7rem 0 !important;
+        }
+    }
+
+    @media (max-width: 767px) {
+        .navbar-buttons-container {
+            display: none !important;
+        }
+        
+        .navbar-toggler {
+            display: block !important;
+            order: 2;
+        }
+
+        .navbar-menu-bottom {
+            display: block !important;
+        }
+    }
+
+    @media (max-width: 767px) and (min-width: 426px) {
+        .navbar-buttons-container {
+            display: none !important;
+        }
+
+        .navbar-toggler {
+            display: block !important;
+        }
+    }
+
+    @media (max-width: 425px) and (min-width: 375px) {
+        .navbar {
+            padding: 0.5rem 0 !important;
+        }
+
+        .navbar > .container {
+            padding-left: 0.3rem !important;
+            padding-right: 0.3rem !important;
+        }
+
+        .navbar-buttons-container {
+            display: none !important;
+        }
+
+        .navbar-toggler {
+            display: block !important;
+        }
+
+        .navbar-brand {
+            flex-shrink: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            gap: 0.3rem !important;
+        }
+
+        .navbar-brand img,
+        .navbar-brand > div:first-child {
+            height: 32px !important;
+            width: 32px !important;
+            flex-shrink: 0 !important;
+        }
+
+        .navbar-brand span {
+            font-size: 1rem !important;
+        }
+    }
+
+    @media (max-width: 374px) {
+        .navbar {
+            padding: 0.45rem 0 !important;
+        }
+
+        .navbar > .container {
+            padding-left: 0.25rem !important;
+            padding-right: 0.25rem !important;
+        }
+
+        .navbar-buttons-container {
+            display: none !important;
+        }
+
+        .navbar-toggler {
+            display: block !important;
+        }
+
+        .navbar-brand {
+            flex-shrink: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            gap: 0.2rem !important;
+        }
+
+        .navbar-brand img,
+        .navbar-brand > div:first-child {
+            height: 28px !important;
+            width: 28px !important;
+            flex-shrink: 0 !important;
+        }
+
+        .navbar-brand span {
+            font-size: 0.9rem !important;
+        }
+    }
+
+    .navbar.navbar-hidden {
+        transform: translateY(-100%);
+        box-shadow: none;
+    }
+
+    .navbar.navbar-visible {
+        transform: translateY(0);
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .navbar-brand {
+        display: flex !important;
+        align-items: center !important;
+        gap: 0.75rem !important;
+    }
+
+    @media (max-width: 767px) {
+        .navbar-brand img,
+        .navbar-brand > div:first-child {
+            height: 40px !important;
+            width: 40px !important;
+            font-size: 1rem !important;
+        }
+
+        .navbar-brand span {
+            font-size: 1rem !important;
+        }
+    }
+
+    @media (max-width: 425px) {
+        .navbar-brand img,
+        .navbar-brand > div:first-child {
+            height: 32px !important;
+            width: 32px !important;
+            font-size: 0.85rem !important;
+        }
+
+        .navbar-brand span {
+            font-size: 0.9rem !important;
+        }
+    }
+
+    @media (max-width: 374px) {
+        .navbar-brand img,
+        .navbar-brand > div:first-child {
+            height: 28px !important;
+            width: 28px !important;
+            font-size: 0.75rem !important;
+        }
+
+        .navbar-brand span {
+            font-size: 0.8rem !important;
+        }
+    }
+
+    .nav-item-link {
+        color: var(--dn-text) !important;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        position: relative;
+        white-space: nowrap;
+    }
+
+    .nav-item-link:hover,
+    .nav-item-link.active {
+        color: var(--dn-gold) !important;
+        background-color: rgba(201, 169, 110, 0.15);
+        border-radius: 8px;
+    }
+
+    /* Chevron button hover effect */
+    .about-chevron {
+        transition: transform 0.3s ease, color 0.3s ease;
+    }
+
+    @media (min-width: 1025px) {
+        .about-chevron-btn {
+            display: none !important;
+        }
+    }
+
+    @media (min-width: 1025px) and (hover: hover) {
+        .about-chevron-btn:hover .about-chevron {
+            transform: rotate(180deg);
+            color: var(--dn-gold) !important;
+        }
+
+        .about-nav-item:hover .about-dropdown-menu {
+            display: block !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+    }
+
+    /* Dropdown item hover effect */
+    .dropdown-menu .dropdown-item:hover {
+        background-color: rgba(201, 169, 110, 0.2);
+        color: var(--dn-gold) !important;
+    }
+
+    /* Responsive - Tablet and Mobile */
+    @media (max-width: 1024px) {
+        .navbar-toggler {
+            display: block !important;
+        }
+        
+        .navbar-collapse {
+            flex: none !important;
+            width: 100%;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            max-height: 0;
+            overflow: visible !important;
+            transition: max-height 0.3s ease;
+            background-color: var(--dn-dark);
+            border-bottom: 1px solid var(--dn-border);
+            visibility: hidden;
+            opacity: 0;
+            z-index: 1050;
+        }
+
+        .navbar-collapse.show {
+            max-height: 600px;
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        .navbar-nav {
+            flex-direction: column !important;
+            gap: 0.5rem !important;
+            border-radius: 12px !important;
+            padding: 1rem !important;
+            background: linear-gradient(135deg, rgba(201, 169, 110, 0.15) 0%, rgba(201, 169, 110, 0.08) 100%) !important;
+            border: 1px solid rgba(201, 169, 110, 0.3) !important;
+            margin: 1rem !important;
+            justify-content: flex-start !important;
+        }
+
+        .about-nav-item {
+            display: flex !important;
+            align-items: center !important;
+            width: auto !important;
+            flex-direction: row !important;
+            gap: 0 !important;
+        }
+
+        .about-nav-item .about-link {
+            padding: 0.75rem 1.25rem !important;
+            width: auto !important;
+        }
+
+        .navbar-nav .nav-item {
+            padding: 0.25rem 0;
+        }
+    }
+
+    /* User Icon Styles */
+    .nav-link[href*="dashboard"],
+    .nav-link[href*="login"] {
+        transition: all 0.3s ease !important;
+    }
+
+    .navbar-contact-btn {
+        transition: all 0.3s ease;
+    }
+
+    .navbar-contact-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(201, 169, 110, 0.3);
+    }
+
+    .theme-toggle-btn {
+        background: none;
+        border: 1.5px solid rgba(201, 169, 110, 0.3);
+        color: var(--dn-text);
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 1.1rem;
+    }
+
+    .theme-toggle-btn:hover {
+        border-color: var(--dn-gold);
+        color: var(--dn-gold);
+    }
+
+    /* Dropdown menu positioning and styling */
+    .dropdown-menu {
+        border: 1px solid rgba(201, 169, 110, 0.3) !important;
+        border-radius: 12px !important;
+    }
+
+    .dropdown-item {
+        color: var(--dn-text);
+        transition: all 0.3s ease;
+        padding: 0.75rem 1rem;
+        margin: 0.25rem;
+        white-space: nowrap;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        border-radius: 6px;
+        width: calc(100% - 0.5rem);
+    }
+
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // ─── Navbar Scroll Hide/Show Functionality ───
+        const navbar = document.querySelector('#mainNavbar');
+        let lastScrollTop = 0;
+        let isScrolling = false;
+
+        window.addEventListener('scroll', function() {
+            if (!navbar) return;
+
+            let currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+
+            // Hide navbar when scrolling down
+            if (currentScroll > lastScrollTop && currentScroll > 100) {
+                if (!isScrolling) {
+                    navbar.classList.remove('navbar-visible');
+                    navbar.classList.add('navbar-hidden');
+                    isScrolling = true;
+                }
+            }
+            // Show navbar when scrolling up
+            else {
+                if (isScrolling) {
+                    navbar.classList.remove('navbar-hidden');
+                    navbar.classList.add('navbar-visible');
+                    isScrolling = false;
+                }
+            }
+
+            lastScrollTop = currentScroll <= 0 ? 0 : currentScroll; // For Mobile or negative scrolling
+        }, false);
+
+        // ─── Dropdown Menu Management ───
+        const dropdowns = [
+            {
+                button: document.querySelector('.about-chevron-btn'),
+                item: document.querySelector('.about-nav-item'),
+                menu: document.querySelector('.about-dropdown-menu'),
+                chevron: document.querySelector('.about-chevron'),
+            },
+        ];
+
+        function setDropdownOpen(dropdown, isOpen) {
+            if (!dropdown.button || !dropdown.menu || !dropdown.chevron) return;
+
+            dropdown.menu.style.display = isOpen ? 'block' : 'none';
+            dropdown.menu.style.opacity = isOpen ? '1' : '0';
+            dropdown.menu.style.visibility = isOpen ? 'visible' : 'hidden';
+            dropdown.chevron.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+            dropdown.button.setAttribute('aria-expanded', String(isOpen));
+        }
+
+        dropdowns.forEach(function(dropdown) {
+            if (!dropdown.button || !dropdown.menu) return;
+
+            dropdown.button.addEventListener('click', function(event) {
+                event.preventDefault();
+                const shouldOpen = dropdown.menu.style.display !== 'block';
+
+                dropdowns.forEach(function(otherDropdown) {
+                    setDropdownOpen(otherDropdown, otherDropdown === dropdown && shouldOpen);
+                });
+            });
+        });
+
+        document.addEventListener('click', function(event) {
+            dropdowns.forEach(function(dropdown) {
+                if (dropdown.item && !dropdown.item.contains(event.target)) {
+                    setDropdownOpen(dropdown, false);
+                }
+            });
+        });
+
+        // ─── Mobile Menu Collapse ───
+        const navbarCollapse = document.querySelector('#navbarNav');
+        const navbarToggler = document.querySelector('.navbar-toggler');
+
+        document.addEventListener('click', function(event) {
+            if (window.innerWidth > 1024 || !navbarCollapse?.classList.contains('show')) return;
+            if (navbarCollapse.contains(event.target) || navbarToggler?.contains(event.target)) return;
+
+            navbarToggler?.click();
+        });
+    });
+</script>
+
+    
+    <main>
+        
+
+
+<section style="background-image: linear-gradient(135deg, rgba(10, 10, 10, 0.6) 0%, rgba(201, 169, 110, 0.05) 50%, rgba(10, 10, 10, 0.6) 100%), url(&#039;http://localhost:8000/storage/landing-page/BNJjtHKKvrX0ZZbgkyFuiRbLiLJdodi6wpvmpYBU.jpg&#039;); background-size: cover; background-position: center; padding: 6rem 0; position: relative; overflow: hidden; min-height: 600px; display: flex; align-items: center; justify-content: center; margin-top: 0;" data-theme-section="hero" loading="eager">
+    
+    
+    <div style="position: absolute; top: -200px; right: -200px; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(201, 169, 110, 0.15) 0%, transparent 70%); pointer-events: none; will-change: auto;"></div>
+    <div style="position: absolute; bottom: -300px; left: -300px; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(201, 169, 110, 0.1) 0%, transparent 70%); pointer-events: none; will-change: auto;"></div>
+
+    <div class="container" style="position: relative; z-index: 1; text-align: center;">
+        <div style="animation: fadeInUp 0.8s ease-out; max-width: 900px; margin: 0 auto;">
+                        <span style="display: inline-block; color: var(--dn-gold); text-transform: uppercase; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.1em; margin-bottom: 1rem;">
+                Innovation Meets Excellence</span>
+            
+            <h1 style="font-size: 3.5rem; color: var(--dn-text); font-family: 'Playfair Display'; font-weight: 800; line-height: 1.1; margin-bottom: 1.5rem; text-shadow: 0 2px 10px rgba(0,0,0,0.3);">
+                Strategic Marketing Company Formulated To Empower
+            </h1>
+
+            <p style="font-size: 1.2rem; color: var(--dn-text); line-height: 1.8; margin-bottom: 2.5rem; text-shadow: 0 1px 5px rgba(0,0,0,0.3);">
+                DeraNexa is an emerging AI service provider that uses cutting-edge technology to provide organizations with smart solutions. Our goal is to empower businesses to fully utilize AI and improve their internal processes in order to stay competitive in a market that is continually changing.
+            </p>
+
+            
+            
+                                    <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-bottom: 3rem; position: relative; z-index: 10;">
+                <a href="http://localhost:8000/contact#project-pane" class="btn btn-gold btn-lg" style="position: relative; z-index: 10; pointer-events: auto; cursor: pointer; text-decoration: none; display: inline-block; white-space: nowrap;">
+                    Start Your Projects
+                </a>
+                <a href="http://localhost:8000/services" class="btn btn-outline-gold btn-lg" style="position: relative; z-index: 10; pointer-events: auto; cursor: pointer; text-decoration: none; display: inline-block; white-space: nowrap;">
+                    <i class="fas fa-arrow-right me-2"></i>Explore Your Services
+                </a>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+<style>
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    
+
+    /* Dark mode text (white/light) */
+    [data-theme-section="hero"] h1 {
+        color: rgba(255, 255, 255, 0.98) !important;
+        text-shadow: 0 3px 12px rgba(0, 0, 0, 0.8) !important;
+    }
+
+    [data-theme-section="hero"] p,
+    [data-theme-section="hero"] div {
+        color: rgba(255, 255, 255, 0.95) !important;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6) !important;
+    }
+
+    /* Ensure hero section has correct overlay in light mode */
+    @media (max-width: 768px) {
+        h1 {
+            font-size: 2rem !important;
+        }
+
+        p {
+            font-size: 1rem !important;
+        }
+    }
+</style>
+
+
+
+<section style="padding: 4rem 2rem; background-color: transparent; text-align: center;">
+    <div class="container">
+        
+                <div style="margin-bottom: 3rem;">
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--dn-gold); margin-bottom: 1rem;">
+                KPI Section
+            </h2>
+                        <p style="color: var(--dn-text-muted); font-size: 1rem; max-width: 600px; margin: 0 auto;">
+                DeraNexa is an emerging AI service provider that uses cutting-edge technology to provide organizations with smart solutions.
+            </p>
+                    </div>
+                
+        <div class="row g-4">
+                        <div class="col-md-3 col-sm-6">
+                <div style="text-align: center;">
+                    
+                    <div style="font-size: 2.5rem; color: var(--dn-gold); font-weight: 700; font-family: 'Playfair Display'; margin-bottom: 0.5rem;">
+                        250+
+                    </div>
+                    
+                    
+                    <div style="color: var(--dn-text); font-size: 0.95rem; font-weight: 500; letter-spacing: 0.05em; margin-bottom: 0.5rem;">
+                        Projects Delivered
+                    </div>
+
+                    
+                                        <p style="color: var(--dn-text-muted); font-size: 0.85rem; line-height: 1.6; margin: 0;">
+                        Successfully completed projects across all service areas.
+                    </p>
+                                    </div>
+            </div>
+                        <div class="col-md-3 col-sm-6">
+                <div style="text-align: center;">
+                    
+                    <div style="font-size: 2.5rem; color: var(--dn-gold); font-weight: 700; font-family: 'Playfair Display'; margin-bottom: 0.5rem;">
+                        98
+                    </div>
+                    
+                    
+                    <div style="color: var(--dn-text); font-size: 0.95rem; font-weight: 500; letter-spacing: 0.05em; margin-bottom: 0.5rem;">
+                        Client Satisfaction
+                    </div>
+
+                    
+                                        <p style="color: var(--dn-text-muted); font-size: 0.85rem; line-height: 1.6; margin: 0;">
+                        Consistently rated by clients across all engagements.
+                    </p>
+                                    </div>
+            </div>
+                        <div class="col-md-3 col-sm-6">
+                <div style="text-align: center;">
+                    
+                    <div style="font-size: 2.5rem; color: var(--dn-gold); font-weight: 700; font-family: 'Playfair Display'; margin-bottom: 0.5rem;">
+                        12
+                    </div>
+                    
+                    
+                    <div style="color: var(--dn-text); font-size: 0.95rem; font-weight: 500; letter-spacing: 0.05em; margin-bottom: 0.5rem;">
+                        Years of Excellence
+                    </div>
+
+                    
+                                        <p style="color: var(--dn-text-muted); font-size: 0.85rem; line-height: 1.6; margin: 0;">
+                        Delivering premium solutions since our founding.
+                    </p>
+                                    </div>
+            </div>
+                        <div class="col-md-3 col-sm-6">
+                <div style="text-align: center;">
+                    
+                    <div style="font-size: 2.5rem; color: var(--dn-gold); font-weight: 700; font-family: 'Playfair Display'; margin-bottom: 0.5rem;">
+                        40
+                    </div>
+                    
+                    
+                    <div style="color: var(--dn-text); font-size: 0.95rem; font-weight: 500; letter-spacing: 0.05em; margin-bottom: 0.5rem;">
+                        Expert Team Members
+                    </div>
+
+                    
+                                        <p style="color: var(--dn-text-muted); font-size: 0.85rem; line-height: 1.6; margin: 0;">
+                        Specialists across technology, marketing, and consulting.
+                    </p>
+                                    </div>
+            </div>
+                    </div>
+    </div>
+</section>
+
+
+    <section class="section-padding-lg" style="background: linear-gradient(135deg, rgba(201, 169, 110, 0.05) 0%, rgba(201, 169, 110, 0.02) 100%); background-color: var(--dn-dark);">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Services Section</h2>
+            <p class="section-subtitle">Ratione totam placea</p>
+        </div>
+
+                    <a href="http://localhost:8000/service/web-development" class="landing-featured-service">
+                <div class="landing-featured-service-image">
+                                            <img loading="lazy" src="http://localhost:8000/storage/services/cards/ElwprZ1pADhp0llxYCEfM0ax9Z0eQJoVhEWgP7BW.jpg" alt="Web Development">
+                                    </div>
+                <div class="landing-featured-service-content">
+                    <div>
+                        <h3>Web Development</h3>
+                        <p>Bespoke web applications, e-commerce platforms, and APIs engineered for performance, security, and long-term scalability.</p>
+                    </div>
+                </div>
+            </a>
+            </div>
+</section>
+
+<style>
+    .landing-featured-service {
+        width: 100%;
+        max-width: 980px;
+        height: 355px;
+        min-height: 0;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr);
+        align-items: stretch;
+        background: var(--dn-card-bg);
+        border: 1px solid var(--dn-border);
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        overflow: hidden;
+        color: inherit;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .landing-featured-service:focus-visible {
+        outline: 3px solid var(--dn-gold);
+        outline-offset: 4px;
+    }
+
+    .landing-featured-service-image {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        overflow: hidden;
+        background: var(--dn-border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .landing-featured-service-image img {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        object-fit: cover;
+        transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    .landing-featured-service-placeholder {
+        font-size: 4rem;
+        color: var(--dn-gold);
+        opacity: 0.3;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .landing-featured-service-content {
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+
+    .landing-featured-service-content h3 {
+        font-family: 'Playfair Display', serif;
+        font-weight: 600;
+        color: var(--dn-gold);
+        margin: 0 0 0.75rem;
+        font-size: 1.4rem;
+        line-height: 1.3;
+    }
+
+    .landing-featured-service-content p {
+        color: var(--dn-text);
+        font-size: 0.95rem;
+        line-height: 1.7;
+        margin: 0;
+    }
+
+    @media (hover: hover) {
+        .landing-featured-service:hover {
+            border-color: var(--dn-gold);
+            box-shadow: 0 8px 24px rgba(201, 169, 110, 0.1);
+        }
+
+        .landing-featured-service:hover .landing-featured-service-image img {
+            transform: scale(1.03);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .landing-featured-service {
+            grid-template-columns: 1fr;
+            max-width: 560px;
+            height: auto;
+        }
+
+        .landing-featured-service-image,
+        .landing-featured-service-image img,
+        .landing-featured-service-placeholder {
+            height: 156px;
+            min-height: 156px;
+        }
+
+        .landing-featured-service-content {
+            padding: 1.5rem;
+        }
+    }
+</style>
+
+
+    <section class="section-padding-lg" style="background-color: var(--dn-card-bg);">
+        <section class="section-padding-lg">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Portfolio Section</h2>
+            <p class="section-subtitle">Portfolio Section A curated selection of our most impactful work</p>
+        </div>
+
+        <div class="row g-4">
+                            <div class="col-lg-4 col-md-6">
+                    <a href="https://www.almukhtarperfum.com" target="_blank" class="landing-portfolio-card">
+                        <div class="landing-portfolio-image">
+                                                            <img loading="lazy" src="http://localhost:8000/storage/case-studies/7jXGKMgivr5qO8tK87qre5ra6XKq9AQ3SHA9kCsg.jpg" alt="In sunt sint officii">
+                                                        <div class="landing-portfolio-title-overlay"><h3>In sunt sint officii</h3></div>
+                            <div class="landing-portfolio-hover-overlay">
+                                <h3 class="landing-portfolio-hover-title">In sunt sint officii</h3>
+                                <div class="landing-portfolio-category-tag">Dolor fugiat recusa</div>                                <p class="landing-portfolio-hover-description">Quis debitis sed sap</p>
+                                                                <button class="landing-portfolio-read-more-btn">Visit <i class="fas fa-arrow-right"></i></button>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                            <div class="col-lg-4 col-md-6">
+                    <a href="http://localhost:8000/case-study/proident-consequatu-ikA7S" target="_self" class="landing-portfolio-card">
+                        <div class="landing-portfolio-image">
+                                                            <img loading="lazy" src="http://localhost:8000/storage/case-studies/DFQkqk0zvSfSfMoLYD6LwUxvsCHlL37jx18arr8t.jpg" alt="In an era dominated by the endless scroll of streaming services,">
+                                                        <div class="landing-portfolio-title-overlay"><h3>In an era dominated by the endless scroll of streaming services,</h3></div>
+                            <div class="landing-portfolio-hover-overlay">
+                                <h3 class="landing-portfolio-hover-title">In an era dominated by the endless scroll of streaming services,</h3>
+                                <div class="landing-portfolio-category-tag">Proident consequatu</div>                                <p class="landing-portfolio-hover-description">In an era dominated by the endless scroll of streaming services, have you ever felt the pang of a favorite movie disappearing overnight, or noticed that the “4K” stream just doesn’t have the crispness you crave? You’re not alone. The fleeting nature...</p>
+                                                                <button class="landing-portfolio-read-more-btn">Read <i class="fas fa-arrow-right"></i></button>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                    </div>
+        <div class="text-center mt-5">
+            <a href="http://localhost:8000/portfolio" class="btn btn-gold">View All</a>
+        </div>
+    </div>
+</section>
+
+<style>
+.landing-portfolio-card{background:var(--dn-card-bg);border:1px solid var(--dn-border);border-radius:0.5rem;transition:all 0.3s ease;cursor:pointer;text-decoration:none;color:inherit;display:flex;flex-direction:column;overflow:hidden;height:100%;min-height:420px;position:relative}
+.landing-portfolio-card:hover{border-color:var(--dn-gold);box-shadow:0 8px 24px rgba(201,169,110,0.1)}
+.landing-portfolio-card:hover .landing-portfolio-image img{transform:scale(1.05);filter:blur(3px)}
+.landing-portfolio-image{width:100%;height:100%;overflow:hidden;background:var(--dn-border);display:flex;align-items:center;justify-content:center;position:relative;flex:1}
+.landing-portfolio-image img{width:100%;height:100%;object-fit:cover;transition:transform 0.3s ease,filter 0.3s ease}
+.landing-portfolio-image-placeholder{font-size:3rem;color:var(--dn-gold);opacity:0.3;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.landing-portfolio-title-overlay{position:absolute;top:1.5rem;left:1.5rem;right:1.5rem;z-index:2;opacity:1;transition:opacity 0.3s ease}
+.landing-portfolio-card:hover .landing-portfolio-title-overlay{opacity:0}
+.landing-portfolio-title-overlay h3{font-weight:600;color:white;margin:0;font-size:1.15rem;text-shadow:0 2px 8px rgba(0,0,0,0.6)}
+.landing-portfolio-hover-overlay{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.75);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:1.5rem;opacity:0;transition:opacity 0.3s ease;z-index:3}
+.landing-portfolio-card:hover .landing-portfolio-hover-overlay{opacity:1}
+.landing-portfolio-hover-title{font-family:'Playfair Display',serif;font-weight:600;color:#C9A96E;margin-bottom:0.75rem;font-size:1.15rem}
+.landing-portfolio-category-tag{display:inline-block;background-color:rgba(201,169,110,0.3);color:var(--dn-gold);padding:0.25rem 0.75rem;border-radius:0.25rem;font-size:0.85rem;margin-bottom:0.75rem}
+.landing-portfolio-hover-description{font-size:0.85rem;color:rgba(255,255,255,0.9);line-height:1.5;margin-bottom:0.5rem;flex-grow:1}
+.landing-portfolio-client-name{font-size:0.85rem;color:rgba(255,255,255,0.9);margin-bottom:0.75rem;font-weight:500}
+.landing-portfolio-read-more-btn{background:#17a2b8;color:white;border:none;padding:0.6rem 1.5rem;border-radius:0.35rem;font-weight:600;font-size:0.9rem;transition:all 0.3s ease;display:inline-flex;align-items:center;gap:0.5rem;cursor:pointer}
+.landing-portfolio-read-more-btn:hover{background:#138496;transform:translateY(-2px)}
+@media(max-width:768px){.landing-portfolio-card{min-height:360px}}
+</style>
+    </section>
+
+
+    <div wire:key="lw-281482188-0" wire:snapshot="{&quot;data&quot;:{&quot;settings&quot;:[null,{&quot;class&quot;:&quot;App\\Models\\LandingPageSettings&quot;,&quot;key&quot;:1,&quot;s&quot;:&quot;mdl&quot;}],&quot;testimonials&quot;:[null,{&quot;keys&quot;:[1,2,3,4,5,6],&quot;class&quot;:&quot;Illuminate\\Database\\Eloquent\\Collection&quot;,&quot;modelClass&quot;:&quot;App\\Models\\Testimonial&quot;,&quot;s&quot;:&quot;elcln&quot;}],&quot;totalTestimonials&quot;:6},&quot;memo&quot;:{&quot;id&quot;:&quot;erRQqHeCq3FxiJhrkHgK&quot;,&quot;name&quot;:&quot;testimonials-carousel&quot;,&quot;path&quot;:&quot;\/&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;release&quot;:&quot;a-a-a&quot;,&quot;children&quot;:[],&quot;scripts&quot;:[],&quot;assets&quot;:[],&quot;errors&quot;:[],&quot;locale&quot;:&quot;en&quot;,&quot;islands&quot;:[]},&quot;checksum&quot;:&quot;c1d629b571883c509b532a3b3b1bf4b5647092e61998a4e55e5fc1da7af5a5ff&quot;}" wire:effects="[]" wire:id="erRQqHeCq3FxiJhrkHgK" wire:name="testimonials-carousel">
+
+<!--[if BLOCK]><![endif]--><section class="testimonials-section">
+    <div class="container testimonials-container">
+        <!-- Section Header -->
+        <div class="carousel-header">
+            <h2 class="section-title">Maiores adipisicing</h2>
+            <p class="section-description">Iusto aliquip anim a</p>
+        </div>
+
+        <!-- Carousel Container -->
+        <div class="carousel-container">
+            <!-- Left Navigation Arrow -->
+            <button class="carousel-nav carousel-prev" id="carouselPrev" aria-label="Previous testimonial">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+
+            <!-- Carousel Viewport (shows 4 items) -->
+            <div class="carousel-viewport">
+                <!-- Carousel Track (infinite loop) -->
+                <div class="carousel-track" id="carouselTrack">
+                    
+                    <!--[if BLOCK]><![endif]-->                    <div class="testimonial-card" data-index="0">
+                        <!-- Quote Mark -->
+                        <div class="quote-mark">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+
+                        <!-- Rating Stars -->
+                        <!--[if BLOCK]><![endif]-->                            <div class="rating-stars">
+                                <!--[if BLOCK]><![endif]-->                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                <!--[if ENDBLOCK]><![endif]-->                                <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                            </div>
+                        <!--[if ENDBLOCK]><![endif]-->
+                        <!-- Review Text -->
+                        <p class="testimonial-text">DeraNexa transformed our entire digital infrastructure. Their team&#039;s expertise and absolute dedication is unmatched in t...</p>
+
+                        <!-- Profile Section -->
+                        <div class="profile-section">
+                            <!-- Profile Image -->
+                            <!--[if BLOCK]><![endif]-->                                <img loading="lazy" src="http://localhost:8000/storage/testimonials/42Bl9gowlyMmOnPbXpXYvxS1BsbHhkOM8BYP3WcP.jpg" alt="Alexandra Chen" class="profile-image">
+                            <!--[if ENDBLOCK]><![endif]-->
+                            <!-- Profile Info -->
+                            <div class="profile-info">
+                                <div class="profile-name">ALEXANDRA CHEN</div>
+                                <!--[if BLOCK]><![endif]-->                                    <div class="profile-position">CEO at TechVentures Ltd.</div>
+                                <!--[if ENDBLOCK]><![endif]-->                            </div>
+                        </div>
+                    </div>
+                                        <div class="testimonial-card" data-index="1">
+                        <!-- Quote Mark -->
+                        <div class="quote-mark">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+
+                        <!-- Rating Stars -->
+                        <!--[if BLOCK]><![endif]-->                            <div class="rating-stars">
+                                <!--[if BLOCK]><![endif]-->                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                <!--[if ENDBLOCK]><![endif]-->                                <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                            </div>
+                        <!--[if ENDBLOCK]><![endif]-->
+                        <!-- Review Text -->
+                        <p class="testimonial-text">The digital marketing strategy they developed was exceptional. Clear, measurable ROI from day one and a team that genuin...</p>
+
+                        <!-- Profile Section -->
+                        <div class="profile-section">
+                            <!-- Profile Image -->
+                            <!--[if BLOCK]><![endif]-->                                <img loading="lazy" src="http://localhost:8000/storage/testimonials/42Bl9gowlyMmOnPbXpXYvxS1BsbHhkOM8BYP3WcP.jpg" alt="Marcus Williams" class="profile-image">
+                            <!--[if ENDBLOCK]><![endif]-->
+                            <!-- Profile Info -->
+                            <div class="profile-info">
+                                <div class="profile-name">MARCUS WILLIAMS</div>
+                                <!--[if BLOCK]><![endif]-->                                    <div class="profile-position">CMO at Global Brands Inc.</div>
+                                <!--[if ENDBLOCK]><![endif]-->                            </div>
+                        </div>
+                    </div>
+                                        <div class="testimonial-card" data-index="2">
+                        <!-- Quote Mark -->
+                        <div class="quote-mark">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+
+                        <!-- Rating Stars -->
+                        <!--[if BLOCK]><![endif]-->                            <div class="rating-stars">
+                                <!--[if BLOCK]><![endif]-->                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                <!--[if ENDBLOCK]><![endif]-->                                <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                            </div>
+                        <!--[if ENDBLOCK]><![endif]-->
+                        <!-- Review Text -->
+                        <p class="testimonial-text">Working with DeraNexa elevated our brand to an entirely new level. Their attention to detail and unwavering commitment t...</p>
+
+                        <!-- Profile Section -->
+                        <div class="profile-section">
+                            <!-- Profile Image -->
+                            <!--[if BLOCK]><![endif]-->                                <img loading="lazy" src="http://localhost:8000/storage/testimonials/42Bl9gowlyMmOnPbXpXYvxS1BsbHhkOM8BYP3WcP.jpg" alt="Sophia Laurent" class="profile-image">
+                            <!--[if ENDBLOCK]><![endif]-->
+                            <!-- Profile Info -->
+                            <div class="profile-info">
+                                <div class="profile-name">SOPHIA LAURENT</div>
+                                <!--[if BLOCK]><![endif]-->                                    <div class="profile-position">Founder at Prestige Consulting Group</div>
+                                <!--[if ENDBLOCK]><![endif]-->                            </div>
+                        </div>
+                    </div>
+                                        <div class="testimonial-card" data-index="3">
+                        <!-- Quote Mark -->
+                        <div class="quote-mark">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+
+                        <!-- Rating Stars -->
+                        <!--[if BLOCK]><![endif]-->                            <div class="rating-stars">
+                                <!--[if BLOCK]><![endif]-->                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                <!--[if ENDBLOCK]><![endif]-->                                <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                            </div>
+                        <!--[if ENDBLOCK]><![endif]-->
+                        <!-- Review Text -->
+                        <p class="testimonial-text">The cybersecurity audit they conducted was thorough and revelatory. Their team identified critical vulnerabilities and p...</p>
+
+                        <!-- Profile Section -->
+                        <div class="profile-section">
+                            <!-- Profile Image -->
+                            <!--[if BLOCK]><![endif]-->                                <img loading="lazy" src="http://localhost:8000/storage/testimonials/42Bl9gowlyMmOnPbXpXYvxS1BsbHhkOM8BYP3WcP.jpg" alt="James Thornton" class="profile-image">
+                            <!--[if ENDBLOCK]><![endif]-->
+                            <!-- Profile Info -->
+                            <div class="profile-info">
+                                <div class="profile-name">JAMES THORNTON</div>
+                                <!--[if BLOCK]><![endif]-->                                    <div class="profile-position">CTO at Nexus Technologies</div>
+                                <!--[if ENDBLOCK]><![endif]-->                            </div>
+                        </div>
+                    </div>
+                                        <div class="testimonial-card" data-index="4">
+                        <!-- Quote Mark -->
+                        <div class="quote-mark">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+
+                        <!-- Rating Stars -->
+                        <!--[if BLOCK]><![endif]-->                            <div class="rating-stars">
+                                <!--[if BLOCK]><![endif]-->                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                <!--[if ENDBLOCK]><![endif]-->                                <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                            </div>
+                        <!--[if ENDBLOCK]><![endif]-->
+                        <!-- Review Text -->
+                        <p class="testimonial-text">Their consulting team helped us streamline operations and cut costs by 30% without compromising quality. A true strategi...</p>
+
+                        <!-- Profile Section -->
+                        <div class="profile-section">
+                            <!-- Profile Image -->
+                            <!--[if BLOCK]><![endif]-->                                <img loading="lazy" src="http://localhost:8000/storage/testimonials/42Bl9gowlyMmOnPbXpXYvxS1BsbHhkOM8BYP3WcP.jpg" alt="Priya Sharma" class="profile-image">
+                            <!--[if ENDBLOCK]><![endif]-->
+                            <!-- Profile Info -->
+                            <div class="profile-info">
+                                <div class="profile-name">PRIYA SHARMA</div>
+                                <!--[if BLOCK]><![endif]-->                                    <div class="profile-position">Director of Operations at Apex Retail Solutions</div>
+                                <!--[if ENDBLOCK]><![endif]-->                            </div>
+                        </div>
+                    </div>
+                                        <div class="testimonial-card" data-index="5">
+                        <!-- Quote Mark -->
+                        <div class="quote-mark">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+
+                        <!-- Rating Stars -->
+                        <!--[if BLOCK]><![endif]-->                            <div class="rating-stars">
+                                <!--[if BLOCK]><![endif]-->                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                <!--[if ENDBLOCK]><![endif]-->                                <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                            </div>
+                        <!--[if ENDBLOCK]><![endif]-->
+                        <!-- Review Text -->
+                        <p class="testimonial-text">DeraNexa&#039;s web development team built a platform that exceeded our expectations in every way. Performance, design, and s...</p>
+
+                        <!-- Profile Section -->
+                        <div class="profile-section">
+                            <!-- Profile Image -->
+                            <!--[if BLOCK]><![endif]-->                                <img loading="lazy" src="http://localhost:8000/storage/testimonials/42Bl9gowlyMmOnPbXpXYvxS1BsbHhkOM8BYP3WcP.jpg" alt="David Park" class="profile-image">
+                            <!--[if ENDBLOCK]><![endif]-->
+                            <!-- Profile Info -->
+                            <div class="profile-info">
+                                <div class="profile-name">DAVID PARK</div>
+                                <!--[if BLOCK]><![endif]-->                                    <div class="profile-position">VP of Marketing at Horizon Financial</div>
+                                <!--[if ENDBLOCK]><![endif]-->                            </div>
+                        </div>
+                    </div>
+                                        <div class="testimonial-card" data-index="6">
+                        <!-- Quote Mark -->
+                        <div class="quote-mark">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+
+                        <!-- Rating Stars -->
+                        <!--[if BLOCK]><![endif]-->                            <div class="rating-stars">
+                                <!--[if BLOCK]><![endif]-->                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                <!--[if ENDBLOCK]><![endif]-->                                <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                            </div>
+                        <!--[if ENDBLOCK]><![endif]-->
+                        <!-- Review Text -->
+                        <p class="testimonial-text">DeraNexa transformed our entire digital infrastructure. Their team&#039;s expertise and absolute dedication is unmatched in t...</p>
+
+                        <!-- Profile Section -->
+                        <div class="profile-section">
+                            <!-- Profile Image -->
+                            <!--[if BLOCK]><![endif]-->                                <img loading="lazy" src="http://localhost:8000/storage/testimonials/42Bl9gowlyMmOnPbXpXYvxS1BsbHhkOM8BYP3WcP.jpg" alt="Alexandra Chen" class="profile-image">
+                            <!--[if ENDBLOCK]><![endif]-->
+                            <!-- Profile Info -->
+                            <div class="profile-info">
+                                <div class="profile-name">ALEXANDRA CHEN</div>
+                                <!--[if BLOCK]><![endif]-->                                    <div class="profile-position">CEO at TechVentures Ltd.</div>
+                                <!--[if ENDBLOCK]><![endif]-->                            </div>
+                        </div>
+                    </div>
+                                        <div class="testimonial-card" data-index="7">
+                        <!-- Quote Mark -->
+                        <div class="quote-mark">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+
+                        <!-- Rating Stars -->
+                        <!--[if BLOCK]><![endif]-->                            <div class="rating-stars">
+                                <!--[if BLOCK]><![endif]-->                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                <!--[if ENDBLOCK]><![endif]-->                                <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                            </div>
+                        <!--[if ENDBLOCK]><![endif]-->
+                        <!-- Review Text -->
+                        <p class="testimonial-text">The digital marketing strategy they developed was exceptional. Clear, measurable ROI from day one and a team that genuin...</p>
+
+                        <!-- Profile Section -->
+                        <div class="profile-section">
+                            <!-- Profile Image -->
+                            <!--[if BLOCK]><![endif]-->                                <img loading="lazy" src="http://localhost:8000/storage/testimonials/42Bl9gowlyMmOnPbXpXYvxS1BsbHhkOM8BYP3WcP.jpg" alt="Marcus Williams" class="profile-image">
+                            <!--[if ENDBLOCK]><![endif]-->
+                            <!-- Profile Info -->
+                            <div class="profile-info">
+                                <div class="profile-name">MARCUS WILLIAMS</div>
+                                <!--[if BLOCK]><![endif]-->                                    <div class="profile-position">CMO at Global Brands Inc.</div>
+                                <!--[if ENDBLOCK]><![endif]-->                            </div>
+                        </div>
+                    </div>
+                                        <div class="testimonial-card" data-index="8">
+                        <!-- Quote Mark -->
+                        <div class="quote-mark">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+
+                        <!-- Rating Stars -->
+                        <!--[if BLOCK]><![endif]-->                            <div class="rating-stars">
+                                <!--[if BLOCK]><![endif]-->                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                <!--[if ENDBLOCK]><![endif]-->                                <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                            </div>
+                        <!--[if ENDBLOCK]><![endif]-->
+                        <!-- Review Text -->
+                        <p class="testimonial-text">Working with DeraNexa elevated our brand to an entirely new level. Their attention to detail and unwavering commitment t...</p>
+
+                        <!-- Profile Section -->
+                        <div class="profile-section">
+                            <!-- Profile Image -->
+                            <!--[if BLOCK]><![endif]-->                                <img loading="lazy" src="http://localhost:8000/storage/testimonials/42Bl9gowlyMmOnPbXpXYvxS1BsbHhkOM8BYP3WcP.jpg" alt="Sophia Laurent" class="profile-image">
+                            <!--[if ENDBLOCK]><![endif]-->
+                            <!-- Profile Info -->
+                            <div class="profile-info">
+                                <div class="profile-name">SOPHIA LAURENT</div>
+                                <!--[if BLOCK]><![endif]-->                                    <div class="profile-position">Founder at Prestige Consulting Group</div>
+                                <!--[if ENDBLOCK]><![endif]-->                            </div>
+                        </div>
+                    </div>
+                                        <div class="testimonial-card" data-index="9">
+                        <!-- Quote Mark -->
+                        <div class="quote-mark">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+
+                        <!-- Rating Stars -->
+                        <!--[if BLOCK]><![endif]-->                            <div class="rating-stars">
+                                <!--[if BLOCK]><![endif]-->                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                                                    <i class="fas fa-star"></i>
+                                <!--[if ENDBLOCK]><![endif]-->                                <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                            </div>
+                        <!--[if ENDBLOCK]><![endif]-->
+                        <!-- Review Text -->
+                        <p class="testimonial-text">The cybersecurity audit they conducted was thorough and revelatory. Their team identified critical vulnerabilities and p...</p>
+
+                        <!-- Profile Section -->
+                        <div class="profile-section">
+                            <!-- Profile Image -->
+                            <!--[if BLOCK]><![endif]-->                                <img loading="lazy" src="http://localhost:8000/storage/testimonials/42Bl9gowlyMmOnPbXpXYvxS1BsbHhkOM8BYP3WcP.jpg" alt="James Thornton" class="profile-image">
+                            <!--[if ENDBLOCK]><![endif]-->
+                            <!-- Profile Info -->
+                            <div class="profile-info">
+                                <div class="profile-name">JAMES THORNTON</div>
+                                <!--[if BLOCK]><![endif]-->                                    <div class="profile-position">CTO at Nexus Technologies</div>
+                                <!--[if ENDBLOCK]><![endif]-->                            </div>
+                        </div>
+                    </div>
+                    <!--[if ENDBLOCK]><![endif]-->                </div>
+            </div>
+
+            <!-- Right Navigation Arrow -->
+            <button class="carousel-nav carousel-next" id="carouselNext" aria-label="Next testimonial">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <!-- Navigation Dots -->
+        <div class="carousel-dots-wrapper">
+            <div class="carousel-dots" id="carouselDots">
+                <!--[if BLOCK]><![endif]-->                    <button class="dot  active " data-slide="0" aria-label="Go to testimonial 1"></button>
+                                    <button class="dot " data-slide="1" aria-label="Go to testimonial 2"></button>
+                                    <button class="dot " data-slide="2" aria-label="Go to testimonial 3"></button>
+                                    <button class="dot " data-slide="3" aria-label="Go to testimonial 4"></button>
+                                    <button class="dot " data-slide="4" aria-label="Go to testimonial 5"></button>
+                                    <button class="dot " data-slide="5" aria-label="Go to testimonial 6"></button>
+                <!--[if ENDBLOCK]><![endif]-->            </div>
+        </div>
+    </div>
+</section>
+<!--[if ENDBLOCK]><![endif]-->
+</div>
+
+
+
+
+    <section class="section-padding-lg brands-section" style="background-color: var(--dn-card-bg);">
+    <div class="container">
+        
+        <div class="text-center mb-5">
+            <h2 class="section-title">Ullamco at minus ea</h2>
+            <p class="section-subtitle">Possimus qui minim</p>
+        </div>
+
+        
+        <div class="brands-slider-container">
+
+                            <div class="brands-slider-wrapper">
+                    <div class="brands-slider-track">
+                        
+                                                    <div class="brand-logo-item">
+                                <a href="https://microsoft.com" target="_blank" rel="noopener noreferrer">
+                                                                            <span class="brand-logo-name">Microsoft</span>
+                                                                    </a>
+                            </div>
+                                                    <div class="brand-logo-item">
+                                <a href="https://microsoft.com" target="_blank" rel="noopener noreferrer">
+                                                                            <span class="brand-logo-name">Microsoft</span>
+                                                                    </a>
+                            </div>
+                                                    <div class="brand-logo-item">
+                                <a href="https://google.com" target="_blank" rel="noopener noreferrer">
+                                                                            <span class="brand-logo-name">Google</span>
+                                                                    </a>
+                            </div>
+                                                    <div class="brand-logo-item">
+                                <a href="https://google.com" target="_blank" rel="noopener noreferrer">
+                                                                            <span class="brand-logo-name">Google</span>
+                                                                    </a>
+                            </div>
+                                                    <div class="brand-logo-item">
+                                <a href="https://aws.amazon.com" target="_blank" rel="noopener noreferrer">
+                                                                            <span class="brand-logo-name">AWS</span>
+                                                                    </a>
+                            </div>
+                                                    <div class="brand-logo-item">
+                                <a href="https://salesforce.com" target="_blank" rel="noopener noreferrer">
+                                                                            <span class="brand-logo-name">Salesforce</span>
+                                                                    </a>
+                            </div>
+                                                    <div class="brand-logo-item">
+                                <a href="https://hubspot.com" target="_blank" rel="noopener noreferrer">
+                                                                            <span class="brand-logo-name">HubSpot</span>
+                                                                    </a>
+                            </div>
+                                                    <div class="brand-logo-item">
+                                <a href="https://cloudflare.com" target="_blank" rel="noopener noreferrer">
+                                                                            <span class="brand-logo-name">Cloudflare</span>
+                                                                    </a>
+                            </div>
+                                                    <div class="brand-logo-item">
+                                <a href="https://shopify.com" target="_blank" rel="noopener noreferrer">
+                                                                            <span class="brand-logo-name">Shopify</span>
+                                                                    </a>
+                            </div>
+                                                
+                        
+                                                    <div class="brand-logo-item">
+                                <a href="https://microsoft.com" target="_blank" rel="noopener noreferrer">
+                                                                            <span class="brand-logo-name" aria-hidden="true">Microsoft</span>
+                                                                    </a>
+                            </div>
+                                                    <div class="brand-logo-item">
+                                <a href="https://microsoft.com" target="_blank" rel="noopener noreferrer">
+                                                                            <span class="brand-logo-name" aria-hidden="true">Microsoft</span>
+                                                                    </a>
+                            </div>
+                                                    <div class="brand-logo-item">
+                                <a href="https://google.com" target="_blank" rel="noopener noreferrer">
+                                                                            <span class="brand-logo-name" aria-hidden="true">Google</span>
+                                                                    </a>
+                            </div>
+                                                    <div class="brand-logo-item">
+                                <a href="https://google.com" target="_blank" rel="noopener noreferrer">
+                                                                            <span class="brand-logo-name" aria-hidden="true">Google</span>
+                                                                    </a>
+                            </div>
+                                                    <div class="brand-logo-item">
+                                <a href="https://aws.amazon.com" target="_blank" rel="noopener noreferrer">
+                                                                            <span class="brand-logo-name" aria-hidden="true">AWS</span>
+                                                                    </a>
+                            </div>
+                                                    <div class="brand-logo-item">
+                                <a href="https://salesforce.com" target="_blank" rel="noopener noreferrer">
+                                                                            <span class="brand-logo-name" aria-hidden="true">Salesforce</span>
+                                                                    </a>
+                            </div>
+                                                    <div class="brand-logo-item">
+                                <a href="https://hubspot.com" target="_blank" rel="noopener noreferrer">
+                                                                            <span class="brand-logo-name" aria-hidden="true">HubSpot</span>
+                                                                    </a>
+                            </div>
+                                                    <div class="brand-logo-item">
+                                <a href="https://cloudflare.com" target="_blank" rel="noopener noreferrer">
+                                                                            <span class="brand-logo-name" aria-hidden="true">Cloudflare</span>
+                                                                    </a>
+                            </div>
+                                                    <div class="brand-logo-item">
+                                <a href="https://shopify.com" target="_blank" rel="noopener noreferrer">
+                                                                            <span class="brand-logo-name" aria-hidden="true">Shopify</span>
+                                                                    </a>
+                            </div>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+</section>
+
+<style>
+/* ========================
+   CSS CUSTOM PROPERTIES
+   ======================== */
+:root {
+    --brands-animation-duration: 30s;
+    --brands-gap-desktop: 5rem;
+    --brands-gap-tablet: 3.5rem;
+    --brands-gap-mobile: 2.5rem;
+    --brands-gap-small: 2rem;
+}
+
+/* ========================
+   PREMIUM CONTAINER DESIGN
+   ======================== */
+.brands-slider-container {
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(201, 169, 110, 0.15);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    padding: 3rem 0;
+    position: relative;
+}
+
+/* Animated gradient background */
+.brands-slider-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(201, 169, 110, 0.03) 25%,
+        rgba(201, 169, 110, 0.05) 50%,
+        rgba(201, 169, 110, 0.03) 75%,
+        transparent 100%
+    );
+    animation: gradient-shift 8s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes gradient-shift {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    50% {
+        transform: translateX(50%);
+    }
+}
+
+/* Dark mode specific adjustments */
+[data-bs-theme="dark"] .brands-slider-container {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(201, 169, 110, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+[data-bs-theme="dark"] .brands-slider-container::before {
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(201, 169, 110, 0.05) 25%,
+        rgba(201, 169, 110, 0.08) 50%,
+        rgba(201, 169, 110, 0.05) 75%,
+        transparent 100%
+    );
+}
+
+
+
+/* ========================
+   SLIDER WRAPPER
+   ======================== */
+.brands-slider-wrapper {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+}
+
+/* Enhanced fade masks - left and right edges */
+.brands-slider-wrapper::before,
+.brands-slider-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 150px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.brands-slider-wrapper::before {
+    left: 0;
+    background: linear-gradient(to right, var(--dn-card-bg), transparent);
+}
+
+.brands-slider-wrapper::after {
+    right: 0;
+    background: linear-gradient(to left, var(--dn-card-bg), transparent);
+}
+
+/* Dark mode fade masks */
+[data-bs-theme="dark"] .brands-slider-wrapper::before {
+    background: linear-gradient(to right, rgba(13, 17, 23, 1), rgba(13, 17, 23, 0));
+}
+
+[data-bs-theme="dark"] .brands-slider-wrapper::after {
+    background: linear-gradient(to left, rgba(13, 17, 23, 1), rgba(13, 17, 23, 0));
+}
+
+
+
+/* ========================
+   ANIMATION TRACK
+   ======================== */
+.brands-slider-track {
+    display: flex;
+    gap: var(--brands-gap-desktop);
+    animation: scroll-left var(--brands-animation-duration) linear infinite;
+    will-change: transform;
+}
+
+/* Pause animation on hover */
+.brands-slider-wrapper:hover .brands-slider-track {
+    animation-play-state: paused;
+}
+
+/* ========================
+   KEYFRAME ANIMATION
+   RIGHT TO LEFT MOVEMENT
+   ======================== */
+@keyframes scroll-left {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* ========================
+   INDIVIDUAL LOGO ITEMS
+   ======================== */
+.brand-logo-item {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 120px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+.brand-logo-item a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    position: relative;
+}
+
+.brand-logo-item img {
+    height: 60px;
+    width: auto;
+    max-width: 180px;
+    object-fit: contain;
+    opacity: 0.7;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    filter: grayscale(0%);
+    position: relative;
+    z-index: 1;
+}
+
+.brand-logo-name {
+    color: var(--dn-text);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Hover effects for logos - floating + glow */
+.brand-logo-item:hover {
+    transform: translateY(-3px);
+}
+
+.brand-logo-item:hover img {
+    opacity: 1;
+    transform: scale(1.08);
+    filter: drop-shadow(0 8px 16px rgba(201, 169, 110, 0.3));
+}
+
+/* Soft glowing shadow behind hovered logo */
+.brand-logo-item::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, rgba(201, 169, 110, 0.15), transparent 70%);
+    border-radius: 50%;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.brand-logo-item:hover::before {
+    width: 200px;
+    height: 200px;
+    opacity: 1;
+}
+
+/* Enhanced glow for dark mode */
+[data-bs-theme="dark"] .brand-logo-item:hover img {
+    filter: drop-shadow(0 8px 20px rgba(201, 169, 110, 0.4));
+}
+
+[data-bs-theme="dark"] .brand-logo-item:hover::before {
+    background: radial-gradient(circle, rgba(201, 169, 110, 0.2), transparent 70%);
+}
+
+/* ========================
+   RESPONSIVE DESIGN
+   ======================== */
+
+/* Desktop - Large spacing */
+@media (min-width: 992px) {
+    .brands-slider-track {
+        gap: var(--brands-gap-desktop);
+    }
+    .brand-logo-item img {
+        height: 70px;
+        max-width: 200px;
+    }
+    .brands-slider-wrapper::before,
+    .brands-slider-wrapper::after {
+        width: 180px;
+    }
+}
+
+/* Tablet - Medium spacing */
+@media (min-width: 768px) and (max-width: 991px) {
+    .brands-slider-track {
+        gap: var(--brands-gap-tablet);
+    }
+    .brand-logo-item img {
+        height: 55px;
+        max-width: 160px;
+    }
+    .brands-slider-container {
+        padding: 2.5rem 0;
+    }
+    .brands-slider-wrapper::before,
+    .brands-slider-wrapper::after {
+        width: 120px;
+    }
+}
+
+/* Mobile - Smaller spacing and logos */
+@media (max-width: 767px) {
+    .brands-slider-track {
+        gap: var(--brands-gap-mobile);
+    }
+    .brand-logo-item img {
+        height: 45px;
+        max-width: 130px;
+    }
+    .brands-slider-container {
+        padding: 2rem 0;
+        border-radius: 20px;
+    }
+    .brands-slider-wrapper::before,
+    .brands-slider-wrapper::after {
+        width: 80px;
+    }
+}
+
+/* Extra small mobile */
+@media (max-width: 425px) {
+    .brands-slider-track {
+        gap: var(--brands-gap-small);
+    }
+    .brand-logo-item img {
+        height: 40px;
+        max-width: 110px;
+    }
+    .brands-slider-container {
+        padding: 1.5rem 0;
+        border-radius: 15px;
+    }
+    .brands-slider-wrapper::before,
+    .brands-slider-wrapper::after {
+        width: 60px;
+    }
+}
+
+/* ========================
+   PERFORMANCE OPTIMIZATION
+   ======================== */
+
+/* GPU acceleration for smooth animation */
+.brands-slider-track {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    -webkit-perspective: 1000px;
+    perspective: 1000px;
+}
+
+/* Optimize image rendering */
+.brand-logo-item img {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+}
+
+/* Contain layout shifts for better CLS score */
+.brand-logo-item {
+    contain: layout style paint;
+}
+
+/* Reduce motion for users who prefer it (Accessibility) */
+@media (prefers-reduced-motion: reduce) {
+    .brands-slider-track {
+        animation-duration: 60s;
+    }
+    
+    .brand-logo-item,
+    .brand-logo-item img,
+    .brand-logo-item::before {
+        transition-duration: 0.01ms !important;
+    }
+    
+    .brands-slider-container::before {
+        animation: none;
+    }
+}
+
+/* ========================
+   LIGHTHOUSE OPTIMIZATIONS
+   ======================== */
+
+/* Preload hint for critical resources */
+.brands-section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 400px;
+}
+
+/* Font display optimization */
+.brands-slider-container {
+    font-display: swap;
+}
+</style>
+
+
+<section class="faq-section section-padding-lg" style="background-color: var(--dn-dark);">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="section-title">Eum omnis nihil vel</h2>
+                <p class="section-subtitle">Velit dignissimos id</p>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="accordion faq-accordion" id="faqAccordion">
+                                            <div class="accordion-item">
+                            <h3 class="accordion-header" id="faqHeading0">
+                                <button class="accordion-button " type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#faqCollapse0"
+                                        aria-expanded="true"
+                                        aria-controls="faqCollapse0">
+                                    What services do you offer?
+                                </button>
+                            </h3>
+                            <div id="faqCollapse0"
+                                 class="accordion-collapse collapse show"
+                                 aria-labelledby="faqHeading0" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">We offer a wide range of IT and digital marketing services including web development, mobile apps, cloud solutions, and digital marketing strategies.</div>
+                            </div>
+                        </div>
+                                    </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+/* FAQ Section Styling */
+.faq-section {
+    position: relative;
+}
+
+.faq-accordion {
+    background: transparent;
+}
+
+.faq-accordion .accordion-item {
+    background-color: var(--dn-card-bg);
+    border: 1px solid var(--dn-border);
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.faq-accordion .accordion-item:last-child {
+    margin-bottom: 0;
+}
+
+.faq-accordion .accordion-item:hover {
+    border-color: var(--dn-gold);
+    box-shadow: 0 4px 16px rgba(201, 169, 110, 0.1);
+}
+
+.faq-accordion .accordion-button {
+    background-color: transparent;
+    color: var(--dn-text);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 1.25rem 1.5rem;
+    border: none;
+    box-shadow: none;
+    transition: all 0.3s ease;
+}
+
+.faq-accordion .accordion-button:not(.collapsed) {
+    background-color: rgba(201, 169, 110, 0.1);
+    color: var(--dn-gold);
+    box-shadow: none;
+}
+
+.faq-accordion .accordion-button:focus {
+    box-shadow: none;
+    border-color: transparent;
+}
+
+.faq-accordion .accordion-button::after {
+    background-image: none;
+    content: '\f078';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    color: var(--dn-gold);
+    font-size: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.faq-accordion .accordion-button:not(.collapsed)::after {
+    transform: rotate(180deg);
+}
+
+.faq-accordion .accordion-body {
+    padding: 1.5rem;
+    background-color: transparent;
+    color: var(--dn-text);
+    font-size: 1rem;
+    line-height: 1.8;
+    border-top: 1px solid var(--dn-border);
+}
+
+
+
+/* Responsive */
+@media (max-width: 768px) {
+    .faq-accordion .accordion-button {
+        font-size: 1rem;
+        padding: 1rem 1.25rem;
+    }
+    
+    .faq-accordion .accordion-body {
+        padding: 1.25rem;
+        font-size: 0.95rem;
+    }
+}
+
+/* Empty state styling */
+.faq-empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+}
+
+.faq-empty-state i {
+    font-size: 3rem;
+    color: var(--dn-text-muted);
+    margin-bottom: 1rem;
+}
+
+.faq-empty-state p {
+    color: var(--dn-text-muted);
+    font-size: 1.1rem;
+}
+
+</style>
+
+
+<section class="section-padding-lg" style="background: linear-gradient(135deg, var(--dn-dark) 0%, rgba(201, 169, 110, 0.1) 50%, var(--dn-dark) 100%); position: relative; overflow: hidden;">
+    
+    <div style="position: absolute; top: -100px; right: -100px; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, rgba(201, 169, 110, 0.1) 0%, transparent 70%); pointer-events: none;"></div>
+    <div style="position: absolute; bottom: -150px; left: -150px; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(201, 169, 110, 0.08) 0%, transparent 70%); pointer-events: none;"></div>
+
+    <div class="container" style="position: relative; z-index: 1;">
+        <div class="row align-items-center">
+            <div class="col-lg-9 mx-auto mb-4 mb-lg-0">
+
+                
+                                    
+                    <div style="background-color: var(--dn-card-bg); border: 1px solid var(--dn-border); border-radius: 0.5rem; padding: 2.5rem; text-align: center;">
+                        <i class="fas fa-rocket" style="font-size: 3rem; color: var(--dn-gold); margin-bottom: 1.5rem;"></i>
+                        <h4 style="color: var(--dn-gold); font-family: 'Playfair Display'; margin-bottom: 1rem;">Have a Project in Mind?</h4>
+                        <p style="color: var(--dn-text-muted); margin-bottom: 2rem;">
+                            Let's discuss your requirements and create an action plan.
+                        </p>
+                        <a href="http://localhost:8000/contact#contact-pane" class="btn btn-gold btn-lg" style="width: 100%;">
+                            <i class="fas fa-envelope me-2"></i>Contact Us
+                        </a>
+                        <p style="color: var(--dn-text-muted); font-size: 0.9rem; margin-top: 1.5rem;">
+                            <i class="fas fa-clock me-2"></i>We typically respond within 24 hours
+                        </p>
+                    </div>
+                            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    
+    #map-container iframe {
+        width: 100% !important;
+        height: 100% !important;
+        border: none !important;
+    }
+</style>
+
+    </main>
+
+    
+            <section class="newsletter-section section-padding-lg" style="background-color: var(--dn-card-bg);">
+    <div class="container">
+        <div class="newsletter-container">
+            <div class="row align-items-center g-4">
+                
+                <div class="col-lg-6">
+                    <div class="newsletter-content">
+                        <h2 class="newsletter-title">Subscribe to our Newsletter</h2>
+                        <p class="newsletter-description">
+                            Get the latest updates, insights, blogs, offers and company news delivered directly to your inbox.
+                        </p>
+                    </div>
+                </div>
+
+                
+                <div class="col-lg-6">
+                    <form id="newsletterForm" class="newsletter-form">
+                        <input type="hidden" name="_token" value="qtHC4xJFHDGtMVZK6CVdxxEFqtgWk7gqoEXj45TT" autocomplete="off">                        <div class="newsletter-input-group">
+                            <input 
+                                type="email" 
+                                name="email" 
+                                id="newsletter-email" 
+                                class="newsletter-input" 
+                                placeholder="Enter your email address"
+                                required
+                                maxlength="255">
+                            <button type="submit" class="newsletter-button" id="newsletterSubmitBtn">
+                                <i class="fas fa-paper-plane me-2"></i>Subscribe
+                            </button>
+                        </div>
+                        <div id="newsletter-message" class="newsletter-message"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+/* ========================
+   NEWSLETTER SECTION
+   ======================== */
+.newsletter-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.newsletter-container {
+    border-radius: 30px;
+    background: linear-gradient(
+        135deg,
+        rgba(201, 169, 110, 0.05) 0%,
+        rgba(201, 169, 110, 0.02) 100%
+    );
+    border: 1px solid rgba(201, 169, 110, 0.2);
+    padding: 4rem 3rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    position: relative;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* Animated gradient background */
+.newsletter-container::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(
+        circle,
+        rgba(201, 169, 110, 0.08) 0%,
+        transparent 70%
+    );
+    animation: newsletter-pulse 8s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes newsletter-pulse {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.5;
+    }
+    50% {
+        transform: translate(10%, 10%) scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+/* Dark mode adjustments */
+[data-bs-theme="dark"] .newsletter-container,
+.newsletter-container {
+    background: linear-gradient(
+        135deg,
+        rgba(201, 169, 110, 0.08) 0%,
+        rgba(201, 169, 110, 0.03) 100%
+    );
+    border-color: rgba(201, 169, 110, 0.25);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.newsletter-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--dn-gold);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+.newsletter-description {
+    font-size: 1.1rem;
+    color: var(--dn-text-muted);
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+/* ========================
+   FORM STYLING
+   ======================== */
+.newsletter-form {
+    position: relative;
+    z-index: 1;
+}
+
+.newsletter-input-group {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.newsletter-input {
+    flex: 1;
+    min-width: 250px;
+    padding: 1rem 1.5rem;
+    font-size: 1rem;
+    color: var(--dn-text);
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(201, 169, 110, 0.3);
+    border-radius: 0.5rem;
+    transition: all 0.3s ease;
+    font-family: 'Inter', sans-serif;
+}
+
+.newsletter-input:focus {
+    outline: none;
+    border-color: var(--dn-gold);
+    background-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.1);
+}
+
+.newsletter-input::placeholder {
+    color: var(--dn-text-muted);
+}
+
+.newsletter-button:hover {
+    background-color: transparent;
+    color: var(--dn-gold);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(201, 169, 110, 0.3);
+}
+
+.newsletter-button:active {
+    transform: translateY(0);
+}
+
+.newsletter-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ========================
+   MESSAGE STYLING
+   ======================== */
+.newsletter-message {
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.35rem;
+    font-size: 0.95rem;
+    display: none;
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.newsletter-message.success {
+    background-color: rgba(40, 167, 69, 0.1);
+    border: 1px solid rgba(40, 167, 69, 0.3);
+    color: #28a745;
+    display: block;
+}
+
+.newsletter-message.error {
+    background-color: rgba(220, 53, 69, 0.1);
+    border: 1px solid rgba(220, 53, 69, 0.3);
+    color: #dc3545;
+    display: block;
+}
+
+/* ========================
+   RESPONSIVE DESIGN
+   ======================== */
+
+/* Tablet */
+@media (max-width: 991px) {
+    .newsletter-container {
+        padding: 3rem 2rem;
+        border-radius: 20px;
+    }
+
+    .newsletter-title {
+        font-size: 2rem;
+        text-align: center;
+    }
+
+    .newsletter-description {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .newsletter-input-group {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .newsletter-input,
+    .newsletter-button {
+        width: 100%;
+        min-width: auto;
+    }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    .newsletter-container {
+        padding: 2.5rem 1.5rem;
+        border-radius: 15px;
+    }
+
+    .newsletter-title {
+        font-size: 1.75rem;
+    }
+
+    .newsletter-description {
+        font-size: 1rem;
+    }
+
+    .newsletter-input,
+    .newsletter-button {
+        padding: 0.875rem 1.25rem;
+        font-size: 0.95rem;
+    }
+}
+
+/* Extra small mobile */
+@media (max-width: 425px) {
+    .newsletter-container {
+        padding: 2rem 1.25rem;
+    }
+
+    .newsletter-title {
+        font-size: 1.5rem;
+    }
+
+    .newsletter-description {
+        font-size: 0.95rem;
+    }
+
+    .newsletter-input,
+    .newsletter-button {
+        padding: 0.75rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const newsletterForm = document.getElementById('newsletterForm');
+    const newsletterEmail = document.getElementById('newsletter-email');
+    const newsletterMessage = document.getElementById('newsletter-message');
+    const newsletterSubmitBtn = document.getElementById('newsletterSubmitBtn');
+    let isSubmitting = false;
+
+    if (newsletterForm) {
+        newsletterForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            // Prevent duplicate submissions
+            if (isSubmitting) {
+                return;
+            }
+
+            // Validate email
+            if (!newsletterEmail.value || !newsletterEmail.checkValidity()) {
+                showMessage('Please enter a valid email address.', 'error');
+                return;
+            }
+
+            const originalBtnText = newsletterSubmitBtn.innerHTML;
+
+            try {
+                isSubmitting = true;
+                newsletterSubmitBtn.disabled = true;
+                newsletterSubmitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Subscribing...';
+
+                const formData = new FormData(newsletterForm);
+
+                const response = await fetch('http://localhost:8000/newsletter/subscribe', {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                        'Accept': 'application/json',
+                    },
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showMessage(data.message, 'success');
+                    newsletterForm.reset();
+                } else {
+                    showMessage(data.message || 'Subscription failed. Please try again.', 'error');
+                }
+            } catch (error) {
+                console.error('Newsletter subscription error:', error);
+                showMessage('An error occurred. Please try again later.', 'error');
+            } finally {
+                isSubmitting = false;
+                newsletterSubmitBtn.disabled = false;
+                newsletterSubmitBtn.innerHTML = originalBtnText;
+            }
+        });
+    }
+
+    function showMessage(message, type) {
+        newsletterMessage.textContent = message;
+        newsletterMessage.className = 'newsletter-message ' + type;
+        
+        // Auto-hide success messages after 5 seconds
+        if (type === 'success') {
+            setTimeout(() => {
+                newsletterMessage.style.display = 'none';
+            }, 5000);
+        }
+    }
+});
+</script>
+    
+    
+    <footer style="background-color: var(--dn-card-bg); border-top: 1px solid var(--dn-border); margin-top: 6rem; padding: 4rem 0 0;">
+    <div class="container">
+        <div class="row g-5 mb-5">
+
+            
+            <div class="col-lg-3 col-md-6">
+                <h6 class="gold-accent mb-4" style="font-family: 'Playfair Display'; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; ">
+                    <i class="fas fa-link me-2"></i>Quick Links
+                </h6>
+                <ul style="list-style: none; padding: 0; ">
+                    <li class="mb-3"><a href="http://localhost:8000" style="color: var(--dn-text); text-decoration: none; transition: all 0.3s;">Home</a></li>
+                    <li class="mb-3"><a href="http://localhost:8000/services" style="color: var(--dn-text); text-decoration: none; transition: all 0.3s;">Services</a></li>
+                    <li class="mb-3"><a href="http://localhost:8000/portfolio" style="color: var(--dn-text); text-decoration: none; transition: all 0.3s;">Portfolio</a></li>
+                    <li class="mb-3"><a href="http://localhost:8000/blog" style="color: var(--dn-text); text-decoration: none; transition: all 0.3s;">Blog</a></li>
+                    <li class="mb-3"><a href="http://localhost:8000/contact" style="color: var(--dn-text); text-decoration: none; transition: all 0.3s;">Contact</a></li>
+                </ul>
+            </div>
+
+            
+            <div class="col-lg-3 col-md-6">
+                <h6 class="gold-accent mb-4" style="font-family: 'Playfair Display'; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">
+                    <i class="fas fa-cogs me-2"></i>Services
+                </h6>
+                <ul style="list-style: none; padding: 0; ">
+                                            <li class="mb-3">
+                            <a href="http://localhost:8000/service/web-development" style="color: var(--dn-text); text-decoration: none; transition: all 0.3s;">
+                                Web Development
+                            </a>
+                        </li>
+                                    </ul>
+            </div>
+
+            
+            <div class="col-lg-3 col-md-6">
+                <h6 class="gold-accent mb-4" style="font-family: 'Playfair Display'; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">
+                    <i class="fas fa-file-contract me-2"></i>Legal
+                </h6>
+                <ul style="list-style: none; padding: 0;">
+                    <li class="mb-3">
+                        <a href="http://localhost:8000/legal/privacy-policy" style="color: var(--dn-text); text-decoration: none; transition: all 0.3s;">
+                            Privacy Policy
+                        </a>
+                    </li>
+                    <li class="mb-3">
+                        <a href="http://localhost:8000/legal/terms-and-conditions" style="color: var(--dn-text); text-decoration: none; transition: all 0.3s;">
+                            Terms & Conditions
+                        </a>
+                    </li>
+                    <li class="mb-3">
+                        <a href="http://localhost:8000/legal/disclaimer" style="color: var(--dn-text); text-decoration: none; transition: all 0.3s;">
+                            Disclaimer
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            
+            <div class="col-lg-3 col-md-6">
+                <h6 class="gold-accent mb-4" style="font-family: 'Playfair Display'; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">
+                    <i class="fas fa-share-alt me-2"></i>Social Links
+                </h6>
+                <div style="display: flex; gap: 1rem;  flex-wrap: wrap;">
+                                            <a href="https://facebook.com/deranexa" target="_blank" rel="noopener noreferrer" class="social-icon" title="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                                                                <a href="https://twitter.com/deranexa" target="_blank" rel="noopener noreferrer" class="social-icon" title="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                                                                <a href="https://linkedin.com/company/deranexa" target="_blank" rel="noopener noreferrer" class="social-icon" title="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                                                                <a href="https://instagram.com/deranexa" target="_blank" rel="noopener noreferrer" class="social-icon" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                                    </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<style>
+    .social-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 0.35rem;
+        background-color: rgba(201, 169, 110, 0.1);
+        color: var(--dn-gold);
+        transition: all 0.3s ease;
+        border: 1px solid rgba(201, 169, 110, 0.2);
+    }
+
+    .social-icon:hover {
+        background-color: var(--dn-gold);
+        color: var(--dn-dark);
+        border-color: var(--dn-gold);
+        transform: translateY(-5px);
+    }
+
+</style>
+
+
+    
+    <div 
+    x-data="{
+        show: false,
+        showSettings: false,
+        preferences: {
+            essential: true,
+            analytics: false,
+            marketing: false,
+            preference: false
+        },
+        
+        init() {
+            const consent = localStorage.getItem('cookie_consent');
+            if (!consent) {
+                setTimeout(() => { this.show = true; }, 300);
+            } else {
+                const data = JSON.parse(consent);
+                if (data.analytics || data.accepted === true) {
+                    this.loadAnalytics();
+                }
+                if (data.marketing || data.accepted === true) {
+                    this.loadMarketing();
+                }
+            }
+        },
+        
+        acceptAll() {
+            this.preferences = {
+                essential: true,
+                analytics: true,
+                marketing: true,
+                preference: true
+            };
+            this.savePreferences(true);
+            this.loadAnalytics();
+            this.loadMarketing();
+            this.close();
+        },
+        
+        rejectOptional() {
+            this.preferences = {
+                essential: true,
+                analytics: false,
+                marketing: false,
+                preference: false
+            };
+            this.savePreferences(false);
+            this.close();
+        },
+        
+        saveCustom() {
+            this.savePreferences(false);
+            if (this.preferences.analytics) {
+                this.loadAnalytics();
+            }
+            if (this.preferences.marketing) {
+                this.loadMarketing();
+            }
+            this.close();
+        },
+        
+        savePreferences(accepted) {
+            const data = {
+                ...this.preferences,
+                accepted: accepted,
+                timestamp: new Date().toISOString()
+            };
+            localStorage.setItem('cookie_consent', JSON.stringify(data));
+            
+            const maxAge = 365 * 24 * 60 * 60;
+            const status = accepted ? 'accepted' : (this.preferences.analytics || this.preferences.marketing ? 'customized' : 'rejected');
+            document.cookie = 'cookie_consent=' + status + ';path=/;max-age=' + maxAge + ';secure;samesite=Strict';
+        },
+        
+        loadAnalytics() {
+            const gaId = "G-TEST12345";
+            const clarityId = "test12345";
+            if (gaId && /^[A-Za-z0-9_-]+$/.test(gaId) && !window.__googleAnalyticsLoaded) {
+                window.__googleAnalyticsLoaded = true;
+                const script = document.createElement('script');
+                script.async = true;
+                script.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId;
+                document.head.appendChild(script);
+                
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', gaId);
+            }
+
+            if (clarityId && /^[A-Za-z0-9_-]+$/.test(clarityId) && !window.__clarityLoaded) {
+                window.__clarityLoaded = true;
+                window.clarity = window.clarity || function() {
+                    (window.clarity.q = window.clarity.q || []).push(arguments);
+                };
+                const script = document.createElement('script');
+                script.async = true;
+                script.src = 'https://www.clarity.ms/tag/' + clarityId;
+                document.head.appendChild(script);
+            }
+        },
+
+        loadMarketing() {
+            const ads = Array.from(document.querySelectorAll('[data-adsense-ad]'));
+            const validAds = ads.filter(ad =>
+                /^ca-pub-[0-9]{16}$/.test(ad.dataset.adClient || '') &&
+                /^(?!0+$)[0-9]{10,16}$/.test(ad.dataset.adSlot || '')
+            );
+            if (!validAds.length) return;
+
+            const initializeAds = () => {
+                validAds.forEach(ad => {
+                    if (ad.dataset.adLoaded) return;
+                    const ins = document.createElement('ins');
+                    ins.className = 'adsbygoogle';
+                    ins.style.cssText = 'display:inline-block; margin:0;';
+                    ins.dataset.adClient = ad.dataset.adClient;
+                    ins.dataset.adSlot = ad.dataset.adSlot;
+                    ins.dataset.adFormat = 'auto';
+                    ins.dataset.fullWidthResponsive = 'true';
+                    ad.appendChild(ins);
+                    window.adsbygoogle = window.adsbygoogle || [];
+                    window.adsbygoogle.push({});
+                    ad.dataset.adLoaded = 'true';
+                });
+            };
+
+            if (window.__adsenseLoaded) {
+                initializeAds();
+                return;
+            }
+
+            if (window.__adsenseScript) {
+                window.__adsenseScript.addEventListener('load', initializeAds, { once: true });
+                return;
+            }
+
+            const script = document.createElement('script');
+            script.async = true;
+            script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + validAds[0].dataset.adClient;
+            script.crossOrigin = 'anonymous';
+            window.__adsenseScript = script;
+            script.addEventListener('load', () => {
+                window.__adsenseLoaded = true;
+                initializeAds();
+            }, { once: true });
+            script.addEventListener('error', () => {
+                window.__adsenseScript = null;
+                console.error('Failed to load Google AdSense.');
+            }, { once: true });
+            document.head.appendChild(script);
+        },
+        
+        close() {
+            this.show = false;
+            this.showSettings = false;
+        },
+        
+        toggleSettings() {
+            this.showSettings = !this.showSettings;
+        }
+    }"
+    x-cloak
+    @keydown.escape.window="show && !showSettings ? close() : null"
+>
+    
+    <div 
+        x-show="show"
+        x-transition:enter="transition ease-out duration-300"
+        x-transition:enter-start="opacity-0"
+        x-transition:enter-end="opacity-100"
+        x-transition:leave="transition ease-in duration-200"
+        x-transition:leave-start="opacity-100"
+        x-transition:leave-end="opacity-0"
+        class="cookie-consent-backdrop"
+        @click="showSettings ? null : close()"
+    ></div>
+
+    
+    <div 
+        x-show="show"
+        x-transition:enter="transition ease-out duration-400 transform"
+        x-transition:enter-start="opacity-0 scale-95 translate-y-4"
+        x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+        x-transition:leave="transition ease-in duration-300 transform"
+        x-transition:leave-start="opacity-100 scale-100 translate-y-0"
+        x-transition:leave-end="opacity-0 scale-95 translate-y-4"
+        class="cookie-consent-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cookie-modal-title"
+    >
+        <div class="cookie-consent-container">
+            
+            <div class="cookie-consent-header">
+                <div class="cookie-consent-title-wrapper">
+                    <i class="fas fa-cookie-bite cookie-consent-icon"></i>
+                    <h2 id="cookie-modal-title" class="cookie-consent-title">Cookie Preferences</h2>
+                </div>
+                <p class="cookie-consent-description">
+                    We use cookies to enhance your browsing experience, serve personalized content, and analyze our traffic. 
+                    By clicking "Accept All", you consent to our use of cookies.
+                    <a href="http://localhost:8000/legal/privacy-policy" target="_blank" class="cookie-consent-link">
+                        Read Privacy Policy
+                    </a>
+                </p>
+            </div>
+
+            
+            <div class="cookie-categories" :class="{ 'expanded': showSettings }">
+                
+                <div class="cookie-category-card">
+                    <div class="cookie-category-header">
+                        <i class="fas fa-shield-alt cookie-category-icon"></i>
+                        <div class="cookie-category-info">
+                            <h3 class="cookie-category-title">Essential Cookies</h3>
+                            <p class="cookie-category-desc">Required for site functionality and security</p>
+                        </div>
+                        <div class="cookie-toggle disabled" aria-label="Always enabled">
+                            <span class="cookie-toggle-label">Always On</span>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="cookie-category-card" x-show="showSettings" x-collapse>
+                    <div class="cookie-category-header">
+                        <i class="fas fa-chart-line cookie-category-icon"></i>
+                        <div class="cookie-category-info">
+                            <h3 class="cookie-category-title">Analytics Cookies</h3>
+                            <p class="cookie-category-desc">Help us understand how visitors use our website</p>
+                        </div>
+                        <label class="cookie-toggle">
+                            <input 
+                                type="checkbox" 
+                                x-model="preferences.analytics"
+                                class="cookie-toggle-input"
+                            >
+                            <span class="cookie-toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                
+                <div class="cookie-category-card" x-show="showSettings" x-collapse>
+                    <div class="cookie-category-header">
+                        <i class="fas fa-bullhorn cookie-category-icon"></i>
+                        <div class="cookie-category-info">
+                            <h3 class="cookie-category-title">Marketing Cookies</h3>
+                            <p class="cookie-category-desc">Used to deliver personalized advertisements</p>
+                        </div>
+                        <label class="cookie-toggle">
+                            <input 
+                                type="checkbox" 
+                                x-model="preferences.marketing"
+                                class="cookie-toggle-input"
+                            >
+                            <span class="cookie-toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                
+                <div class="cookie-category-card" x-show="showSettings" x-collapse>
+                    <div class="cookie-category-header">
+                        <i class="fas fa-cog cookie-category-icon"></i>
+                        <div class="cookie-category-info">
+                            <h3 class="cookie-category-title">Preference Cookies</h3>
+                            <p class="cookie-category-desc">Remember your settings and preferences</p>
+                        </div>
+                        <label class="cookie-toggle">
+                            <input 
+                                type="checkbox" 
+                                x-model="preferences.preference"
+                                class="cookie-toggle-input"
+                            >
+                            <span class="cookie-toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="cookie-consent-actions">
+                <button 
+                    @click="toggleSettings()"
+                    class="cookie-btn cookie-btn-outline"
+                    x-text="showSettings ? 'Hide Settings' : 'Customize'"
+                >
+                </button>
+                
+                <div class="cookie-btn-group">
+                    <button 
+                        @click="rejectOptional()"
+                        class="cookie-btn cookie-btn-secondary"
+                        x-show="!showSettings"
+                    >
+                        Reject Optional
+                    </button>
+                    
+                    <button 
+                        @click="saveCustom()"
+                        class="cookie-btn cookie-btn-secondary"
+                        x-show="showSettings"
+                        x-cloak
+                    >
+                        Save Preferences
+                    </button>
+                    
+                    <button 
+                        @click="acceptAll()"
+                        class="cookie-btn cookie-btn-primary"
+                    >
+                        <i class="fas fa-check me-2"></i>Accept All
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+    
+    <div style="position: fixed; bottom: 30px; right: 30px; z-index: 999; display: flex; flex-direction: column; gap: 15px; align-items: center;">
+        
+        
+        <button type="button" 
+                data-bs-toggle="modal" 
+                data-bs-target="#questionModal"
+                title="Ask us a question"
+                style="display: flex; align-items: center; justify-content: center; width: 60px; height: 60px; background: rgba(20, 20, 20, 0.9); border: 1px solid rgba(201, 169, 110, 0.3); border-radius: 50%; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5); transition: all 0.3s ease; cursor: pointer; padding: 0;">
+            <svg width="45" height="45" viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg" style="transition: all 0.3s ease;">
+                <!-- Head outline (rounded rectangle) -->
+                <path d="M 25 35 L 25 80 Q 25 95 40 95 L 60 95 Q 75 95 75 80 L 75 35 Q 75 25 65 25 L 35 25 Q 25 25 25 35 Z" 
+                      stroke="#e0e0e0" stroke-width="3" fill="none" stroke-linejoin="round"/>
+                
+                <!-- Neck -->
+                <rect x="35" y="95" width="30" height="20" rx="5" fill="none" stroke="#e0e0e0" stroke-width="2.5"/>
+                
+                <!-- Shoulder/Body indication -->
+                <path d="M 30 115 Q 20 120 15 130" stroke="#e0e0e0" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <path d="M 70 115 Q 80 120 85 130" stroke="#e0e0e0" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                
+                <!-- Circle/Thought bubble with question mark -->
+                <circle cx="50" cy="25" r="22" fill="none" stroke="#e0e0e0" stroke-width="2.5"/>
+                <circle cx="50" cy="25" r="16" fill="none" stroke="#e0e0e0" stroke-width="2"/>
+                
+                <!-- Question mark inside the circle -->
+                <g>
+                    <!-- Question curve -->
+                    <path d="M 45 12 Q 42 6 50 5 Q 56 4 57 10 Q 58 16 52 18" 
+                          stroke="#DC143C" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Question dot -->
+                    <circle cx="50" cy="24" r="1.5" fill="#DC143C"/>
+                </g>
+            </svg>
+        </button>
+
+    </div>
+
+    
+    <div class="modal fade" id="questionModal" tabindex="-1" aria-labelledby="questionModalLabel" aria-hidden="true">
+        <div class="modal-dialog" style="position: fixed; bottom: 110px; right: 30px; margin: 0; width: 320px;">
+            <div class="modal-content" style="background-color: var(--dn-dark); border: 1px solid rgba(201, 169, 110, 0.2); border-radius: 0.75rem;">
+                <div class="modal-header" style="border-bottom: 1px solid rgba(201, 169, 110, 0.2); padding: 1rem;">
+                    <h5 class="modal-title" id="questionModalLabel" style="color: var(--dn-gold); font-family: 'Playfair Display'; font-size: 1.1rem;">
+                        <i class="fas fa-question-circle me-2"></i>Ask a Question
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="padding: 0; filter: invert(1) brightness(0.8);"></button>
+                </div>
+                <form id="questionForm" class="needs-validation">
+                    <div class="modal-body" style="padding: 1.25rem;">
+                        <div class="mb-2">
+                            <label for="q_name" class="form-label" style="color: var(--dn-gold); font-size: 0.9rem;">Full Name <span style="color: #dc3545;">*</span></label>
+                            <input type="text" class="form-control" id="q_name" name="name" placeholder="Your name" required style="background-color: rgba(201, 169, 110, 0.05); border-color: rgba(201, 169, 110, 0.2); color: var(--dn-text); font-size: 0.9rem; padding: 0.5rem;">
+                        </div>
+                        <div class="mb-2">
+                            <label for="q_email" class="form-label" style="color: var(--dn-gold); font-size: 0.9rem;">Email <span style="color: #dc3545;">*</span></label>
+                            <input type="email" class="form-control" id="q_email" name="email" placeholder="your@email.com" required style="background-color: rgba(201, 169, 110, 0.05); border-color: rgba(201, 169, 110, 0.2); color: var(--dn-text); font-size: 0.9rem; padding: 0.5rem;">
+                        </div>
+                        <div class="mb-2">
+                            <label for="q_message" class="form-label" style="color: var(--dn-gold); font-size: 0.9rem;">Question <span style="color: #dc3545;">*</span></label>
+                            <textarea class="form-control" id="q_message" name="question" rows="3" placeholder="What would you like to know?" required minlength="10" style="background-color: rgba(201, 169, 110, 0.05); border-color: rgba(201, 169, 110, 0.2); color: var(--dn-text); resize: none; font-size: 0.9rem; padding: 0.5rem;"></textarea>
+                            <small style="color: var(--dn-text-muted); font-size: 0.75rem;">Min 10 characters</small>
+                        </div>
+                        <input type="hidden" id="recaptcha_token" name="g-recaptcha-response">
+                    </div>
+                    <div class="modal-footer" style="border-top: 1px solid rgba(201, 169, 110, 0.2); padding: 0.75rem; gap: 0.5rem;">
+                        <button type="button" class="btn btn-outline-gold btn-sm" data-bs-dismiss="modal" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">
+                            <i class="fas fa-times me-1"></i>Cancel
+                        </button>
+                        <button type="submit" class="btn btn-gold btn-sm" id="submitQuestionBtn" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">
+                            <i class="fas fa-paper-plane me-1"></i>Send
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .modal-content {
+            color: var(--dn-text);
+        }
+
+        .form-label {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .form-control {
+            color: var(--dn-text) !important;
+        }
+
+        .form-control::placeholder {
+            color: var(--dn-text-muted) !important;
+        }
+
+        /* Compact modal positioning */
+        #questionModal .modal-dialog {
+            bottom: 110px !important;
+            right: 30px !important;
+            width: 320px !important;
+        }
+
+        /* Remove default modal backdrop and centering */
+        #questionModal .modal-dialog.modal-dialog-centered {
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-end;
+        }
+
+        @media (max-width: 768px) {
+            #questionModal .modal-dialog {
+                bottom: 100px !important;
+                right: 20px !important;
+                width: 280px !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #questionModal .modal-dialog {
+                bottom: 90px !important;
+                right: 10px !important;
+                width: 250px !important;
+            }
+        }
+
+        /* Question Button (Dark Background) Styles */
+        button[data-bs-target="#questionModal"] {
+            transition: all 0.3s ease;
+        }
+
+        button[data-bs-target="#questionModal"]:hover {
+            transform: scale(1.1);
+            background: rgba(20, 20, 20, 1) !important;
+            border-color: rgba(201, 169, 110, 0.6) !important;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.8), 0 0 15px rgba(201, 169, 110, 0.3) !important;
+        }
+
+        button[data-bs-target="#questionModal"]:hover svg {
+            filter: brightness(1.1) drop-shadow(0 2px 8px rgba(220, 20, 60, 0.3));
+        }
+
+        a[href*="wa.me"] {
+            transition: all 0.3s ease;
+        }
+
+        a[href*="wa.me"]:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6) !important;
+        }
+
+        
+    </style>
+
+    
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const questionModal = document.getElementById('questionModal');
+            const questionForm = document.getElementById('questionForm');
+            let isQuestionSubmitting = false; // Global lock
+            
+            // Prevent Bootstrap from centering the modal
+            if (questionModal) {
+                questionModal.addEventListener('show.bs.modal', function() {
+                    // Remove the modal-dialog-centered behavior
+                    const backdrop = document.querySelector('.modal-backdrop');
+                    if (backdrop) {
+                        backdrop.style.position = 'fixed';
+                    }
+                });
+            }
+            
+            if (questionForm) {
+                questionForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    // Prevent duplicate clicks while submission is already active
+                    if (isQuestionSubmitting) {
+                        console.log('Question submission already in progress, ignoring duplicate');
+                        return;
+                    }
+                    
+                    // Validate form
+                    if (!this.checkValidity()) {
+                        this.classList.add('was-validated');
+                        return;
+                    }
+                    
+                    const submitBtn = document.getElementById('submitQuestionBtn');
+                    const originalBtnText = submitBtn ? submitBtn.innerHTML : null;
+
+                    try {
+                        isQuestionSubmitting = true;
+                        if (submitBtn) {
+                            submitBtn.disabled = true;
+                            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Sending...';
+                        }
+
+                        const recaptchaToken = '';
+                        const useRecaptcha = recaptchaToken && window.grecaptcha && typeof window.grecaptcha.execute === 'function';
+
+                        if (useRecaptcha) {
+                            await new window.Promise((resolve, reject) => {
+                                grecaptcha.ready(function() {
+                                    grecaptcha.execute(recaptchaToken, { action: 'question' })
+                                        .then(function(token) {
+                                            document.getElementById('recaptcha_token').value = token;
+                                            resolve();
+                                        })
+                                        .catch(reject);
+                                });
+                            });
+                        }
+
+                        await submitQuestion();
+                    } catch (error) {
+                        showToast('Error', 'An error occurred. Please try again.', 'error', 4000);
+                    } finally {
+                        isQuestionSubmitting = false;
+                        if (submitBtn) {
+                            submitBtn.disabled = false;
+                            if (originalBtnText !== null) {
+                                submitBtn.innerHTML = originalBtnText;
+                            }
+                        }
+                    }
+                });
+            }
+
+            async function submitQuestion() {
+                const form = document.getElementById('questionForm');
+                const submitBtn = document.getElementById('submitQuestionBtn');
+                const originalBtnText = submitBtn ? submitBtn.innerHTML : null;
+
+                try {
+                    if (submitBtn) {
+                        submitBtn.disabled = true;
+                        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Sending...';
+                    }
+
+                    const formData = new window.FormData(form);
+                    
+                    if (!formData.get('g-recaptcha-response')) {
+                        formData.append('g-recaptcha-response', 'no-recaptcha');
+                    }
+
+                    const response = await fetch('http://localhost:8000/contact/submit-question', {
+                        method: 'POST',
+                        headers: {
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                            'Accept': 'application/json',
+                        },
+                        body: formData
+                    });
+
+                    const data = await response.json();
+
+                    if (data.success) {
+                        showToast('Success', data.message, 'success', 4000);
+                        form.reset();
+
+                        const modal = bootstrap.Modal.getInstance(document.getElementById('questionModal'));
+                        if (modal) {
+                            modal.hide();
+                        }
+                    } else {
+                        showToast('Error', data.message || 'Failed to submit question', 'error', 4000);
+                    }
+                } catch (error) {
+                    showToast('Error', 'An error occurred. Please try again.', 'error', 4000);
+                } finally {
+                    if (submitBtn && originalBtnText !== null) {
+                        submitBtn.innerHTML = originalBtnText;
+                        submitBtn.disabled = false;
+                    }
+                }
+            }
+        });
+    </script>
+
+    
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+    
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    
+    
+    <script defer src="http://localhost:8000/js/global-confirm-modal.js"></script>
+    
+    
+    <script defer src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    
+    <script defer src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    
+    <script>
+        // Global variables
+        const siteName = "DeraNexa";
+        const siteEmail = "hello@deranexa.com";
+        const sitePhone = "03059083069";
+        
+        // Setup CSRF token for axios
+        axios.defaults.headers.common['X-CSRF-TOKEN'] = document.querySelector('meta[name="csrf-token"]')?.content;
+        
+        // ── Toast Notification Function ────────────────────────────
+        function showToast(title, message, type = 'info', duration = 4000) {
+            // Create toast container if it doesn't exist
+            let toastContainer = document.getElementById('toast-container');
+            if (!toastContainer) {
+                toastContainer = document.createElement('div');
+                toastContainer.id = 'toast-container';
+                toastContainer.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    z-index: 10000;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 10px;
+                    pointer-events: none;
+                `;
+                document.body.appendChild(toastContainer);
+            }
+            
+            // Create toast element
+            const toast = document.createElement('div');
+            const bgColor = type === 'success' ? '#C9A96E' : 
+                           type === 'error' ? '#dc3545' : 
+                           type === 'warning' ? '#ffc107' : '#0dcaf0';
+            const textColor = type === 'warning' ? '#000' : '#fff';
+            
+            toast.style.cssText = `
+                background-color: ${bgColor};
+                color: ${textColor};
+                padding: 1rem 1.5rem;
+                border-radius: 0.375rem;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                font-family: 'Inter', sans-serif;
+                font-size: 0.95rem;
+                line-height: 1.5;
+                max-width: 400px;
+                pointer-events: auto;
+                animation: slideInRight 0.3s ease-out;
+                display: flex;
+                gap: 1rem;
+                align-items: flex-start;
+            `;
+            
+            // Get icon based on type
+            const iconClass = type === 'success' ? 'fa-check-circle' :
+                             type === 'error' ? 'fa-exclamation-circle' :
+                             type === 'warning' ? 'fa-exclamation-triangle' : 'fa-info-circle';
+            
+            toast.innerHTML = `
+                <div style="flex-shrink: 0;">
+                    <i class="fas ${iconClass}" style="margin-top: 0.125rem;"></i>
+                </div>
+                <div>
+                    <div style="font-weight: 600; margin-bottom: 0.25rem;">${title}</div>
+                    <div style="font-size: 0.85rem; opacity: 0.9;">${message}</div>
+                </div>
+                <button style="
+                    background: none;
+                    border: none;
+                    color: inherit;
+                    cursor: pointer;
+                    flex-shrink: 0;
+                    opacity: 0.7;
+                    font-size: 1.25rem;
+                    line-height: 1;
+                    padding: 0;
+                    margin-left: 0.5rem;
+                " onclick="this.closest('div').remove();">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            toastContainer.appendChild(toast);
+            
+            // Auto-remove after duration
+            if (duration > 0) {
+                setTimeout(() => {
+                    toast.style.animation = 'slideOutRight 0.3s ease-out forwards';
+                    setTimeout(() => toast.remove(), 300);
+                }, duration);
+            }
+        }
+        
+        // Add CSS animations if not already present
+        if (!document.getElementById('toast-animations')) {
+            const style = document.createElement('style');
+            style.id = 'toast-animations';
+            style.textContent = `
+                @keyframes slideInRight {
+                    from {
+                        transform: translateX(400px);
+                        opacity: 0;
+                    }
+                    to {
+                        transform: translateX(0);
+                        opacity: 1;
+                    }
+                }
+                
+                @keyframes slideOutRight {
+                    from {
+                        transform: translateX(0);
+                        opacity: 1;
+                    }
+                    to {
+                        transform: translateX(400px);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+    </script>
+    
+    
+    <script defer src="http://localhost:8000/js/app.js"></script>
+    <script defer src="http://localhost:8000/js/ajax-handlers.js"></script>
+
+    
+    <!-- Livewire Scripts -->
+<script src="http://localhost:8000/vendor/livewire/livewire.js?id=657d57c2"   data-csrf="qtHC4xJFHDGtMVZK6CVdxxEFqtgWk7gqoEXj45TT" data-module-url="http://localhost:8000/livewire-b167a2b6" data-update-uri="http://localhost:8000/livewire-b167a2b6/update" data-navigate-once="true"></script>
+
+    <script>
+    // Infinite One-by-One Testimonial Carousel
+    (function() {
+        const track = document.getElementById('carouselTrack');
+        const viewport = track?.parentElement;
+        const prevBtn = document.getElementById('carouselPrev');
+        const nextBtn = document.getElementById('carouselNext');
+        const dots = document.querySelectorAll('.carousel-dots .dot');
+        const cards = document.querySelectorAll('.testimonial-card');
+
+        if (!track || !viewport || cards.length === 0) return;
+
+        const TOTAL_ORIGINAL_ITEMS = 6;
+        let itemsVisible = 4;
+        let cardStep = 25;
+
+        let currentPosition = 0;
+        let autoPlayInterval;
+        const AUTO_PLAY_DELAY = 5000; // 5 seconds
+
+        function updateLayout() {
+            itemsVisible = window.innerWidth <= 768 ? 1 : window.innerWidth <= 1024 ? 2 : 4;
+            cardStep = 100 / itemsVisible;
+
+            cards.forEach(card => {
+                card.style.width = `calc(${cardStep}% - ${itemsVisible === 1 ? 0 : itemsVisible === 2 ? 1 : 1.5}rem)`;
+            });
+        }
+
+        // Calculate translate X position
+        function getTranslatePosition(position) {
+            return -(position * cardStep);
+        }
+
+        // Update carousel position
+        function updateCarousel() {
+            const translateValue = getTranslatePosition(currentPosition);
+            track.style.transform = `translateX(${translateValue}%)`;
+
+            // Update active dot (map to original items 1-7)
+            const dotIndex = currentPosition % TOTAL_ORIGINAL_ITEMS;
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === dotIndex);
+            });
+
+            console.log(` Position: ${currentPosition}, Showing ${itemsVisible} item(s)`);
+        }
+
+        // Next slide
+        function nextSlide() {
+            currentPosition++;
+
+            // Seamless loop: when we reach the end, jump back without animation
+            if (currentPosition >= TOTAL_ORIGINAL_ITEMS) {
+                // Show duplication without animation
+                track.style.transition = 'none';
+                currentPosition = 0;
+                track.style.transform = `translateX(0%)`;
+                
+                // Trigger reflow to reset transition
+                void track.offsetHeight;
+                track.style.transition = 'transform 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
+            }
+
+            updateCarousel();
+            resetAutoPlay();
+        }
+
+        // Previous slide
+        function prevSlide() {
+            currentPosition--;
+
+            // Handle going backwards past position 0
+            if (currentPosition < 0) {
+                track.style.transition = 'none';
+                currentPosition = TOTAL_ORIGINAL_ITEMS - 1;
+                track.style.transform = `translateX(${getTranslatePosition(currentPosition)}%)`;
+                
+                // Trigger reflow
+                void track.offsetHeight;
+                track.style.transition = 'transform 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
+            }
+
+            updateCarousel();
+            resetAutoPlay();
+        }
+
+        // Go to specific testimonial (1-7)
+        function goToSlide(slideIndex) {
+            currentPosition = slideIndex;
+            updateCarousel();
+            resetAutoPlay();
+        }
+
+        // Auto-play functionality
+        function startAutoPlay() {
+            autoPlayInterval = setInterval(nextSlide, AUTO_PLAY_DELAY);
+        }
+
+        function stopAutoPlay() {
+            clearInterval(autoPlayInterval);
+        }
+
+        function resetAutoPlay() {
+            stopAutoPlay();
+            startAutoPlay();
+        }
+
+        // Event listeners
+        prevBtn?.addEventListener('click', prevSlide);
+        nextBtn?.addEventListener('click', nextSlide);
+
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const slideIndex = parseInt(dot.getAttribute('data-slide'));
+                goToSlide(slideIndex);
+            });
+        });
+
+        window.addEventListener('resize', () => {
+            updateLayout();
+            currentPosition = Math.min(currentPosition, Math.max(TOTAL_ORIGINAL_ITEMS - 1, 0));
+            updateCarousel();
+        });
+
+        // Pause on hover
+        viewport?.addEventListener('mouseenter', stopAutoPlay);
+        viewport?.addEventListener('mouseleave', startAutoPlay);
+
+        // Initialize
+        updateLayout();
+        updateCarousel();
+        startAutoPlay();
+
+        console.log(` Infinite carousel initialized: ${TOTAL_ORIGINAL_ITEMS} items, showing ${itemsVisible} at a time`);
+    })();
+</script>
+    
+        <script type="application/ld+json">
+        {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"DeraNexa","url":"http://localhost:8000","description":"DeraNexa — A premium IT solutions, digital marketing, and business consulting platform delivering excellence for forward-thinking enterprises.","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"http://localhost:8000/blog?search={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Organization","name":"DeraNexa","url":"http://localhost:8000","description":"DeraNexa — A premium IT solutions, digital marketing, and business consulting platform delivering excellence for forward-thinking enterprises.","contactPoint":[{"@type":"ContactPoint","telephone":"03059083069","email":"hello@deranexa.com","contactType":"customer service"}],"sameAs":["https://twitter.com/deranexa","https://facebook.com/deranexa","https://linkedin.com/company/deranexa","https://instagram.com/deranexa"],"logo":"http://localhost:8000/storage/settings/ZgqpUjw5CAiKMsns8fnsV304oczsH2t1uMjNkhyW.png"}]}
+    </script>
+</body>
+</html>

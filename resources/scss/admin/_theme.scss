@@ -1,0 +1,22 @@
+// ── Theme system — dark only ────────────────────────────
+
+// Dark theme CSS vars (permanent)
+:root {
+    --dn-sidebar-bg:        #{$sidebar-bg};
+    --dn-header-bg:         #{$header-bg};
+    --dn-body-bg:           #{$body-bg};
+    --dn-card-bg:           #{$card-bg};
+    --dn-input-bg:          #{$input-bg};
+    --dn-dropdown-bg:       #{$dropdown-bg};
+    --dn-border:            #{$border-color};
+    --dn-border-light:      #{$border-color-light};
+    --dn-text:              #{$text-primary};
+    --dn-text-muted:        #{$text-muted};
+    --dn-gold:              #{$gold};
+    --dn-gold-light:        #{$gold-light};
+    --dn-gold-dark:         #{$gold-dark};
+    --dn-gold-muted:        #{$gold-muted};
+    --dn-gold-subtle:       #{$gold-subtle};
+    --dn-shadow-md:         #{$shadow-md};
+    --dn-shadow-dropdown:   #{$shadow-dropdown};
+}

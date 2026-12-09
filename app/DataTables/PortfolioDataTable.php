@@ -3,109 +3,53 @@
 namespace App\DataTables;
 
 use App\Models\Portfolio;
-use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Builder as QueryBuilder;
-use Yajra\DataTables\EloquentDataTable;
-use Yajra\DataTables\Html\Builder as HtmlBuilder;
-use Yajra\DataTables\Html\Column;
-use Yajra\DataTables\Services\DataTable;
+use Illuminate\Database\Eloquent\Builder;
 
-class PortfolioDataTable extends DataTable
+class PortfolioDataTable extends DataTableBase
 {
-    /**
-     * Build the DataTable class.
-     *
-     * @param QueryBuilder $query Results from query() method.
-     */
-    public function dataTable(QueryBuilder $query): EloquentDataTable
+    protected function applyColumns($dataTable)
     {
-        return (new EloquentDataTable($query))
-            ->addColumn('category', fn($portfolio) => $portfolio->category->name ?? '-')
-            ->editColumn('is_active', function ($portfolio) {
-                if ($portfolio->is_active) {
-                    return '<span class="badge badge-success">Active</span>';
-                }
-                return '<span class="badge badge-danger">Inactive</span>';
-            })
-            ->editColumn('thumbnail', function ($portfolio) {
-                if (!$portfolio->thumbnail) {
-                    return '-';
-                }
-
-                $url = asset('storage/portfolios/thumbnails/' . $portfolio->thumbnail);
-
-                return '<img src="' . $url . '" alt="Thumbnail" width="60" height="60" style="object-fit: cover; border-radius: 5px;">';
-            })
-            ->addColumn('gallery_count', fn($portfolio) => count($portfolio->gallery_images ?? []))
-            ->editColumn('created_at', fn($portfolio) => Carbon::parse($portfolio->created_at)->format('d-M-Y'))
-            ->editColumn('updated_at', fn($portfolio) => $portfolio->updated_at ? Carbon::parse($portfolio->updated_at)->format('d-M-Y') : '-')
-            ->orderColumn('created_at', 'portfolios.created_at $1')
-            ->orderColumn('updated_at', 'portfolios.updated_at $1')
-            ->addColumn('action', fn($portfolio) => view('pages.portfolios._actions', compact('portfolio'))->render())
-            ->rawColumns(['action', 'is_active', 'thumbnail'])
-            ->setRowId('id');
+        return $dataTable
+            ->setRowId('id')
+            ->addColumn('checkbox', fn($r) => '<input type="checkbox" class="row-check form-check-input" value="'.$r->id.'">')
+            ->editColumn('title', fn($r) => '<div class="fw-600" style="color:var(--dn-text)">'.str($r->title)->limit(55).'</div><div class="text-muted" style="font-size:0.75rem">'.$r->slug.'</div>')
+            ->addColumn('category', fn($r) => $r->category?->name ?? '—')
+            ->addColumn('gallery', fn($r) => '<span class="badge" style="background-color:rgba(201,169,110,0.2);color:var(--dn-gold)">'.count($r->getGalleryImages()).' images</span>')
+            ->editColumn('status', fn($r) => '<span class="status-badge status-'.$r->status.'">'.ucfirst($r->status).'</span>')
+            ->addColumn('actions', fn($r) => view('admin.partials.dt-actions', [
+                'row'    => $r,
+                'edit'   => route('admin.portfolio.edit',   $r->id),
+                'show'   => route('admin.portfolio.show',   $r->id),
+                'delete' => route('admin.portfolio.destroy',$r->id),
+            ])->render())
+            ->rawColumns(['checkbox','title','category','gallery','status','actions']);
     }
 
-    /**
-     * Get the query source of dataTable.
-     */
-    public function query(Portfolio $model): QueryBuilder
+    protected function getColumns(): array
     {
-        return $model->newQuery()->with('category');
+        return ['', 'Portfolio Item', 'Category', 'Gallery', 'Status', 'Actions'];
     }
 
-    /**
-     * Optional method if you want to use the html builder.
-     */
-    public function html(): HtmlBuilder
+    protected function getResponseColumnNames(): array
     {
-        return $this->builder()
-            ->setTableId('portfolio-table')
-            ->columns($this->getColumns())
-            ->minifiedAjax()
-            ->processing(true)
-            ->serverSide(true)
-            ->orderBy(7, 'desc')
-            ->addTableClass('table table-striped table-row-bordered gy-5 gs-7 border rounded text-gray-700 fw-semibold')
-            ->setTableHeadClass('text-start text-muted fw-bold fs-7 text-uppercase gs-0')
-            ->drawCallback(
-                "function() {
-                    if (typeof KTMenu !== 'undefined') {
-                        KTMenu.createInstances();
-                    }
-                }"
-            );
+        return ['checkbox', 'title', 'category', 'gallery', 'status', 'actions'];
     }
 
-    /**
-     * Get the dataTable columns definition.
-     */
-    public function getColumns(): array
+    public function query(mixed $model): Builder
     {
-        return [
-            Column::make('category')->title('Category'),
-            Column::make('title')->title('Title'),
-            Column::make('slug')->title('Slug'),
-            Column::make('sub_title')->title('Sub Title'),
-            Column::make('thumbnail')->title('Thumbnail'),
-            Column::make('gallery_count')->title('Gallery Images'),
-            Column::make('is_active')->title('Is Active'),
-            Column::make('created_at')->title('Created At'),
-            Column::make('updated_at')->title('Updated At'),
-            Column::computed('action')
-                ->title('Actions')
-                ->exportable(false)
-                ->printable(false)
-                ->width(120)
-                ->addClass('text-center'),
-        ];
+        return $model->newQuery()
+            ->with('category')
+            ->when(request('status'),   fn($q,$v) => $q->where('status',$v))
+            ->when(request('category'), fn($q,$v) => $q->where('category_id',$v));
     }
 
-    /**
-     * Get the filename for export.
-     */
-    protected function filename(): string
+    protected function getModel()
     {
-        return 'Portfolio_' . date('YmdHis');
+        return new Portfolio();
+    }
+
+    protected function getTableId(): string
+    {
+        return 'portfolio-table';
     }
 }

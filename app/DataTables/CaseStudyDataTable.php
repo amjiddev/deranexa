@@ -3,118 +3,52 @@
 namespace App\DataTables;
 
 use App\Models\CaseStudy;
-use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Builder as QueryBuilder;
-use Yajra\DataTables\EloquentDataTable;
-use Yajra\DataTables\Html\Builder as HtmlBuilder;
-use Yajra\DataTables\Html\Column;
-use Yajra\DataTables\Services\DataTable;
+use Illuminate\Database\Eloquent\Builder;
 
-class CaseStudyDataTable extends DataTable
+class CaseStudyDataTable extends DataTableBase
 {
-    /**
-     * Build the DataTable class.
-     *
-     * @param  QueryBuilder  $query  Results from query() method.
-     */
-    public function dataTable(QueryBuilder $query): EloquentDataTable
+    protected function applyColumns($dataTable)
     {
-        return (new EloquentDataTable($query))
-
-            ->editColumn('image', function ($c) {
-                if (! $c->image) {
-                    return '-';
-                }
-
-                $url = asset('storage/case_study/'.$c->image);
-
-                return '<img src="'.$url.'" alt="Image" width="60" height="60" style="object-fit: cover; border-radius: 5px;">';
-            })
-
-            ->editColumn('document', function ($c) {
-                if (! $c->document) {
-                    return '-';
-                }
-
-                $url = asset('storage/case_study/'.$c->document);
-
-                return '<a href="'.$url.'" target="_blank" class="btn btn-sm btn-outline-primary">View Document</a>';
-            })
-
-            ->editColumn('created_at', fn ($c) => Carbon::parse($c->created_at)->format('d-M-Y'))
-            ->editColumn('updated_at', fn ($c) => $c->updated_at ? Carbon::parse($c->updated_at)->format('d-M-Y') : '-')
-
-            // Tell Yajra how to sort these formatted columns
-            ->orderColumn('created_at', 'case_studies.created_at $1')
-            ->orderColumn('updated_at', 'case_studies.updated_at $1')
-
-            ->addColumn('action', fn ($c) => view('pages.case-studies._actions', compact('c'))->render())
-            ->rawColumns(['action', 'image', 'document'])
-            ->setRowId('id');
+        return $dataTable
+            ->setRowId('id')
+            ->addColumn('checkbox', fn($r) => '<input type="checkbox" class="row-check form-check-input" value="'.$r->id.'">')
+            ->editColumn('title', fn($r) => '<div class="fw-600" style="color:var(--dn-text)">'.str($r->title)->limit(60).'</div><div class="text-muted" style="font-size:0.75rem">'.$r->slug.'</div>')
+            ->editColumn('download_count', fn($r) => '<span class="badge-gold">'.$r->download_count.'</span>')
+            ->editColumn('status', fn($r) => '<span class="status-badge status-'.$r->status.'">'.ucfirst($r->status).'</span>')
+            ->addColumn('actions', fn($r) => view('admin.partials.dt-actions', [
+                'row'    => $r,
+                'edit'   => route('admin.case-studies.edit',   $r->id),
+                'show'   => route('admin.case-studies.show',   $r->id),
+                'delete' => route('admin.case-studies.destroy',$r->id),
+            ])->render())
+            ->rawColumns(['checkbox','title','download_count','status','actions']);
     }
 
-    /**
-     * Get the query source of dataTable.
-     */
-    public function query(CaseStudy $model): QueryBuilder
+    protected function getColumns(): array
     {
-        return $model->newQuery();
+        return ['', 'Case Study', 'Downloads', 'Status', 'Actions'];
     }
 
-    /**
-     * Optional method if you want to use the html builder.
-     */
-    public function html(): HtmlBuilder
+    protected function getResponseColumnNames(): array
     {
-        return $this->builder()
-            ->setTableId('casestudy-table')
-            ->columns($this->getColumns())
-            ->minifiedAjax()
-            ->processing(true)
-            ->serverSide(true)
-            ->orderBy(1, 'desc')
-            ->addTableClass('table table-striped table-row-bordered gy-5 gs-7 border rounded text-gray-700 fw-semibold')
-            ->setTableHeadClass('text-start text-muted fw-bold fs-7 text-uppercase gs-0')
-            ->drawCallback(
-                "function() {
-                    if (typeof KTMenu !== 'undefined') {
-                        KTMenu.createInstances();
-                    }
-                }"
-            );
+        return ['checkbox', 'title', 'download_count', 'status', 'actions'];
     }
 
-    /**
-     * Get the dataTable columns definition.
-     */
-    public function getColumns(): array
+    public function query(mixed $model): Builder
     {
-        return [
-            Column::make('title')->title('Title'),
-
-            Column::make('created_at')->title('Created At'),
-            Column::make('updated_at')->title('Updated At'),
-
-            Column::make('image')->title('Image')
-                ->searchable(false)->orderable(false),
-
-            Column::make('document')->title('Document')
-                ->searchable(false)->orderable(false),
-
-            Column::computed('action')
-                ->title('Actions')
-                ->exportable(false)
-                ->printable(false)
-                ->width(120)
-                ->addClass('text-center'),
-        ];
+        return $model->newQuery()
+            ->when(request('status'),   fn($q,$v) => $q->where('status',$v))
+            ->when(request('industry'), fn($q,$v) => $q->where('industry',$v))
+            ->orderByDesc('created_at');
     }
 
-    /**
-     * Get the filename for export.
-     */
-    protected function filename(): string
+    protected function getModel()
     {
-        return 'CaseStudy_'.date('YmdHis');
+        return new CaseStudy();
+    }
+
+    protected function getTableId(): string
+    {
+        return 'case-studies-table';
     }
 }

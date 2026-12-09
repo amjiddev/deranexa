@@ -1,0 +1,86 @@
+// ============================================================
+// DeraNexa — Luxury Dark Theme
+// Primary: Gold #C9A96E  |  Background: Black #1A1A1A
+// ============================================================
+
+// ── Bootstrap variable overrides (must come BEFORE import) ──
+$primary:         #C9A96E;
+$secondary:       #2c2c2c;
+$dark:            #1A1A1A;
+$light:           #f0e8d8;
+$body-bg:         #1A1A1A;
+$body-color:      #e8dcc8;
+$link-color:      #C9A96E;
+$link-hover-color:#e8c98c;
+
+$font-family-sans-serif: 'Inter', 'Segoe UI', system-ui, sans-serif;
+$headings-font-family:   'Playfair Display', Georgia, serif;
+$headings-font-weight:   700;
+$headings-color:         #C9A96E;
+
+$border-color:    rgba(201, 169, 110, 0.25);
+$border-radius:   0.375rem;
+$border-radius-lg: 0.5rem;
+
+$card-bg:              #222222;
+$card-border-color:    rgba(201, 169, 110, 0.2);
+$card-cap-bg:          #1e1e1e;
+
+$navbar-dark-color:          rgba(201, 169, 110, 0.85);
+$navbar-dark-hover-color:    #C9A96E;
+$navbar-dark-active-color:   #C9A96E;
+$navbar-dark-brand-color:    #C9A96E;
+$navbar-dark-brand-hover-color: #e8c98c;
+
+$input-bg:              #2a2a2a;
+$input-border-color:    rgba(201, 169, 110, 0.3);
+$input-color:           #e8dcc8;
+$input-placeholder-color: rgba(201, 169, 110, 0.4);
+$input-focus-border-color: #C9A96E;
+$input-focus-box-shadow: 0 0 0 0.2rem rgba(201, 169, 110, 0.2);
+
+$btn-border-radius:    0.375rem;
+$btn-padding-x:        1.5rem;
+$btn-padding-y:        0.6rem;
+$btn-font-weight:      600;
+$btn-letter-spacing:   0.05em;
+
+$dropdown-bg:               #222222;
+$dropdown-border-color:     rgba(201, 169, 110, 0.2);
+$dropdown-link-color:       #e8dcc8;
+$dropdown-link-hover-color: #C9A96E;
+$dropdown-link-hover-bg:    rgba(201, 169, 110, 0.08);
+
+$modal-content-bg:          #222222;
+$modal-content-border-color: rgba(201, 169, 110, 0.2);
+$modal-header-border-color: rgba(201, 169, 110, 0.2);
+$modal-footer-border-color: rgba(201, 169, 110, 0.2);
+
+$table-color:               #e8dcc8;
+$table-bg:                  transparent;
+$table-striped-bg:          rgba(201, 169, 110, 0.05);
+$table-hover-bg:            rgba(201, 169, 110, 0.08);
+$table-border-color:        rgba(201, 169, 110, 0.15);
+
+$pagination-bg:             #222222;
+$pagination-border-color:   rgba(201, 169, 110, 0.2);
+$pagination-color:          #C9A96E;
+$pagination-hover-bg:       rgba(201, 169, 110, 0.1);
+$pagination-hover-color:    #e8c98c;
+$pagination-active-bg:      #C9A96E;
+$pagination-active-border-color: #C9A96E;
+$pagination-active-color:   #1A1A1A;
+$pagination-disabled-color: rgba(201, 169, 110, 0.3);
+$pagination-disabled-bg:    #1e1e1e;
+
+// ── Import Bootstrap ──────────────────────────────────────────
+@import 'bootstrap/scss/bootstrap';
+
+// ── Import Font Awesome ───────────────────────────────────────
+@import '@fortawesome/fontawesome-free/scss/fontawesome';
+@import '@fortawesome/fontawesome-free/scss/solid';
+@import '@fortawesome/fontawesome-free/scss/regular';
+@import '@fortawesome/fontawesome-free/scss/brands';
+
+// ── Import DeraNexa custom theme ─────────────────────────────
+@import 'luxury-dark-theme';

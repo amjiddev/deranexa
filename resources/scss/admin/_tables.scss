@@ -1,0 +1,185 @@
+// ── Tables ─────────────────────────────────────────────────────
+
+.table-dn {
+    width: 100%;
+    color: var(--dn-text);
+    border-collapse: collapse;
+
+    thead th {
+        background: rgba(201, 169, 110, 0.05);
+        color: $gold;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        font-weight: 700;
+        border-bottom: 1px solid var(--dn-border) !important;
+        border-top: none !important;
+        padding: 0.9rem 0.85rem;
+        white-space: nowrap;
+        vertical-align: middle;
+    }
+
+    tbody td {
+        border-color: rgba(201, 169, 110, 0.06) !important;
+        padding: 0.78rem 0.85rem;
+        vertical-align: middle;
+        font-size: 0.875rem;
+    }
+
+    tbody tr {
+        transition: background 0.12s;
+        &:hover td { background: rgba(201, 169, 110, 0.04) !important; }
+    }
+
+    tfoot td {
+        border-top: 1px solid var(--dn-border) !important;
+        color: var(--dn-text-muted);
+        font-size: 0.82rem;
+        padding: 0.75rem 0.85rem;
+    }
+}
+
+// ── DataTables integration ─────────────────────────────────────
+table.dataTable {
+    width: 100% !important;
+    color: var(--dn-text);
+    border-collapse: collapse !important;
+
+    thead th {
+        background: rgba(201, 169, 110, 0.05);
+        color: $gold;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        font-weight: 700;
+        border-bottom: 1px solid var(--dn-border) !important;
+        border-top: none !important;
+        padding: 0.9rem 0.85rem;
+        white-space: nowrap;
+        vertical-align: middle;
+        cursor: pointer;
+        user-select: none;
+
+        &.sorting::after,
+        &.sorting_asc::after,
+        &.sorting_desc::after {
+            opacity: 0.35;
+            color: $gold;
+        }
+
+        &.sorting_asc::after  { color: $gold; opacity: 1; }
+        &.sorting_desc::after { color: $gold; opacity: 1; }
+    }
+
+    tbody td {
+        border-color: rgba(201, 169, 110, 0.06) !important;
+        padding: 0.78rem 0.85rem;
+        vertical-align: middle;
+        font-size: 0.875rem;
+    }
+
+    tbody tr:hover td { background: rgba(201, 169, 110, 0.04) !important; }
+}
+
+.dataTables_wrapper {
+    .dataTables_length {
+        label { color: var(--dn-text-muted); font-size: 0.82rem; display: flex; align-items: center; gap: 0.5rem; }
+        select {
+            background: var(--dn-input-bg);
+            border: 1px solid var(--dn-border);
+            color: var(--dn-text);
+            border-radius: $radius-sm;
+            padding: 0.3rem 1.75rem 0.3rem 0.6rem;
+            font-size: 0.82rem;
+            &:focus { border-color: $gold; outline: none; }
+        }
+    }
+
+    .dataTables_filter {
+        label { color: var(--dn-text-muted); font-size: 0.82rem; display: flex; align-items: center; gap: 0.5rem; }
+        input {
+            background: var(--dn-input-bg);
+            border: 1px solid var(--dn-border);
+            color: var(--dn-text);
+            border-radius: $radius-sm;
+            padding: 0.38rem 0.75rem;
+            font-size: 0.82rem;
+            &::placeholder { color: rgba(201,169,110,0.3); }
+            &:focus { border-color: $gold; outline: none; box-shadow: 0 0 0 3px rgba(201,169,110,0.1); }
+        }
+    }
+
+    .dataTables_info {
+        font-size: 0.8rem;
+        color: var(--dn-text-muted);
+        padding-top: 0.5rem;
+    }
+
+    .dataTables_paginate {
+        padding-top: 0.5rem;
+
+        .paginate_button {
+            padding: 0.3rem 0.7rem !important;
+            border-radius: $radius-sm !important;
+            font-size: 0.8rem !important;
+            color: var(--dn-text-muted) !important;
+            background: transparent !important;
+            border: 1px solid transparent !important;
+            margin: 0 1px !important;
+            transition: $transition-fast;
+
+            &:hover:not(.disabled):not(.current) {
+                background: $gold-subtle !important;
+                color: $gold !important;
+                border-color: rgba(201,169,110,0.25) !important;
+            }
+
+            &.current {
+                background: $gold !important;
+                color: #1a1a1a !important;
+                border-color: $gold !important;
+                font-weight: 700 !important;
+            }
+
+            &.disabled { opacity: 0.3 !important; cursor: not-allowed !important; }
+        }
+    }
+}
+
+// ── Table card wrapper ────────────────────────────────────────
+.table-card {
+    background: var(--dn-card-bg);
+    border: 1px solid var(--dn-border);
+    border-radius: $radius-lg;
+    overflow: hidden;
+
+    .table-card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        padding: 1.1rem 1.25rem;
+        border-bottom: 1px solid var(--dn-border);
+
+        .table-card-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: $gold;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+        }
+    }
+
+    .table-card-body { padding: 0; }
+
+    .table-card-footer {
+        padding: 0.75rem 1.25rem;
+        border-top: 1px solid var(--dn-border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+}

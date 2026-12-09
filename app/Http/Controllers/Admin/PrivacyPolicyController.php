@@ -1,0 +1,54 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\PrivacyPolicy;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+class PrivacyPolicyController extends Controller
+{
+    public function edit(): View
+    {
+        $policy = PrivacyPolicy::getInstance();
+        return view('admin.settings.legal.privacy.edit', compact('policy'));
+    }
+
+    public function update(Request $request): RedirectResponse
+    {
+        $v = $request->validate([
+            'title'       => ['required', 'string', 'max:255'],
+            'description' => ['nullable', 'string'],
+            'hero_image'  => ['nullable', 'image', 'max:5120'], // 5MB
+            'content'     => ['required', 'string'],
+            'version'     => ['nullable', 'string', 'max:50'],
+        ]);
+
+        $policy = PrivacyPolicy::getInstance();
+
+        // Handle hero image upload
+        if ($request->hasFile('hero_image')) {
+            // Delete old image if exists
+            if ($policy->hero_image) {
+                \Storage::disk('public')->delete($policy->hero_image);
+            }
+            // Store new image
+            $v['hero_image'] = $request->file('hero_image')->store('legal-pages', 'public');
+        }
+
+        if (!isset($v['version'])) {
+            // Auto-increment version
+            $currentVersion = (float) $policy->version ?? 1.0;
+            $v['version'] = (string) ($currentVersion + 0.1);
+        }
+
+        $v['published_date'] = now();
+
+        $policy->update($v);
+
+        return redirect()->route('admin.settings.legal.privacy.edit')
+            ->with('success', 'Privacy Policy updated successfully.');
+    }
+}

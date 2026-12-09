@@ -3,93 +3,51 @@
 namespace App\DataTables;
 
 use App\Models\KpiSection;
-use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Builder as QueryBuilder;
-use Yajra\DataTables\EloquentDataTable;
-use Yajra\DataTables\Html\Builder as HtmlBuilder;
-use Yajra\DataTables\Html\Column;
-use Yajra\DataTables\Services\DataTable;
+use Illuminate\Database\Eloquent\Builder;
 
-class KpiSectionDataTable extends DataTable
+class KpiSectionDataTable extends DataTableBase
 {
-    /**
-     * Build the DataTable class.
-     *
-     * @param QueryBuilder $query Results from query() method.
-     */
-    public function dataTable(QueryBuilder $query): EloquentDataTable
+    protected function applyColumns($dataTable)
     {
-        return (new EloquentDataTable($query))
-            ->addColumn('title', fn($kpi) => $kpi->content['title'] ?? '-')
-            ->addColumn('subtitle', fn($kpi) => $kpi->content['subtitle'] ?? '-')
-            ->addColumn('points_count', fn($kpi) => count($kpi->content['points'] ?? []))
-            ->editColumn('created_at', fn($kpi) => Carbon::parse($kpi->created_at)->format('d-M-Y'))
-            ->editColumn('updated_at', fn($kpi) => $kpi->updated_at ? Carbon::parse($kpi->updated_at)->format('d-M-Y') : '-')
-            ->orderColumn('created_at', 'kpi_sections.created_at $1')
-            ->orderColumn('updated_at', 'kpi_sections.updated_at $1')
-            ->addColumn('action', fn($kpi) => view('pages.kpi-sections._actions', compact('kpi'))->render())
-            ->rawColumns(['action'])
-            ->setRowId('id');
+        return $dataTable
+            ->setRowId('id')
+            ->addColumn('checkbox', fn($r) => '<input type="checkbox" class="row-check form-check-input" value="'.$r->id.'">')
+            ->editColumn('title', fn($r) => '<div class="fw-600" style="color:var(--dn-text)">'.$r->title.'</div><div class="text-muted" style="font-size:0.75rem">'.str($r->description ?? '')->limit(60).'</div>')
+            ->editColumn('count', fn($r) => '<span class="badge-gold fs-6">'.$r->count.'</span>')
+            ->editColumn('show_on_landing', fn($r) => $r->show_on_landing
+                ? '<span class="status-badge status-active"><i class="fas fa-check-circle"></i> Yes</span>'
+                : '<span class="status-badge status-inactive"><i class="fas fa-times-circle"></i> No</span>')
+            ->addColumn('actions', fn($r) => view('admin.partials.dt-actions', [
+                'row'    => $r,
+                'edit'   => route('admin.kpi.edit',   $r->id),
+                'show'   => route('admin.kpi.show',   $r->id),
+                'delete' => route('admin.kpi.destroy',$r->id),
+            ])->render())
+            ->rawColumns(['checkbox','title','count','show_on_landing','actions']);
     }
 
-    /**
-     * Get the query source of dataTable.
-     */
-    public function query(KpiSection $model): QueryBuilder
+    protected function getColumns(): array
     {
-        return $model->newQuery();
+        return ['', 'Title', 'Count', 'On Landing', 'Actions'];
     }
 
-    /**
-     * Optional method if you want to use the html builder.
-     */
-    public function html(): HtmlBuilder
+    protected function getResponseColumnNames(): array
     {
-        return $this->builder()
-            ->setTableId('kpi-section-table')
-            ->columns($this->getColumns())
-            ->minifiedAjax()
-            ->processing(true)
-            ->serverSide(true)
-            ->orderBy(5, 'desc')
-            ->addTableClass('table table-striped table-row-bordered gy-5 gs-7 border rounded text-gray-700 fw-semibold')
-            ->setTableHeadClass('text-start text-muted fw-bold fs-7 text-uppercase gs-0')
-            ->drawCallback(
-                "function() {
-                    if (typeof KTMenu !== 'undefined') {
-                        KTMenu.createInstances();
-                    }
-                }"
-            );
+        return ['checkbox', 'title', 'count', 'show_on_landing', 'actions'];
     }
 
-    /**
-     * Get the dataTable columns definition.
-     */
-    public function getColumns(): array
+    public function query(mixed $model): Builder
     {
-        return [
-            Column::make('id')->title('ID'),
-            Column::make('tag')->title('Tag'),
-            Column::make('title')->title('Title'),
-            Column::make('subtitle')->title('Subtitle'),
-            Column::make('points_count')->title('Points Count'),
-            Column::make('created_at')->title('Created At'),
-            Column::make('updated_at')->title('Updated At'),
-            Column::computed('action')
-                ->title('Actions')
-                ->exportable(false)
-                ->printable(false)
-                ->width(120)
-                ->addClass('text-center'),
-        ];
+        return $model->newQuery()->when(request('show_landing'), fn($q,$v) => $q->where('show_on_landing',$v === '1'));
     }
 
-    /**
-     * Get the filename for export.
-     */
-    protected function filename(): string
+    protected function getModel()
     {
-        return 'KpiSection_' . date('YmdHis');
+        return new KpiSection();
+    }
+
+    protected function getTableId(): string
+    {
+        return 'kpi-table';
     }
 }

@@ -2,84 +2,49 @@
 
 namespace App\DataTables;
 
-use Illuminate\Database\Eloquent\Builder as QueryBuilder;
+use Illuminate\Database\Eloquent\Builder;
 use Spatie\Permission\Models\Permission;
-use Yajra\DataTables\EloquentDataTable;
-use Yajra\DataTables\Html\Builder as HtmlBuilder;
-use Yajra\DataTables\Html\Column;
-use Yajra\DataTables\Services\DataTable;
 
-class PermissionsDataTable extends DataTable
+class PermissionsDataTable extends DataTableBase
 {
-    /**
-     * Build the DataTable class.
-     *
-     * @param QueryBuilder $query Results from query() method.
-     */
-    public function dataTable(QueryBuilder $query): EloquentDataTable
+    protected function applyColumns($dataTable)
     {
-        return (new EloquentDataTable($query))
-            ->editColumn('name', function (Permission $permission) {
-                return ucwords($permission->name);
+        return $dataTable
+            ->setRowId('id')
+            ->editColumn('name', fn($r) => '<code style="color:var(--dn-gold);background:rgba(201,169,110,0.08);padding:0.2em 0.5em;border-radius:4px">'.$r->name.'</code>')
+            ->addColumn('group', function ($r) {
+                $parts = explode('_', $r->name, 2);
+                $group = count($parts) > 1 ? ucwords(str_replace('_',' ',$parts[1])) : $r->name;
+                return '<span class="badge-gold">'.$group.'</span>';
             })
-            ->addColumn('assigned_to', function (Permission $permission) {
-                $roles = $permission->roles;
-                return view('pages/apps.user-management.permissions.columns._assign-to', compact('roles'));
-            })
-            ->editColumn('created_at', function (Permission $permission) {
-                return $permission->created_at->format('d M Y, h:i a');
-            })
-            ->addColumn('actions', function (Permission $permission) {
-                return view('pages/apps.user-management.permissions.columns._actions', compact('permission'));
-            })
-            ->setRowId('id');
+            ->addColumn('roles', fn($r) => '<span class="badge-gold">'.$r->roles_count.'</span>')
+            ->editColumn('created_at', fn($r) => $r->created_at?->format('M d, Y') ?? '—')
+            ->rawColumns(['name','group','roles']);
     }
 
-    /**
-     * Get the query source of dataTable.
-     */
-    public function query(Permission $model): QueryBuilder
+    protected function getColumns(): array
     {
-        return $model->newQuery();
+        return ['Permission', 'Group', 'Roles'];
     }
 
-    /**
-     * Optional method if you want to use the html builder.
-     */
-    public function html(): HtmlBuilder
+    protected function getResponseColumnNames(): array
     {
-        return $this->builder()
-            ->setTableId('permissions-table')
-            ->columns($this->getColumns())
-            ->minifiedAjax()
-            ->dom('rt' . "<'row'<'col-sm-12'tr>><'d-flex justify-content-between'<'col-sm-12 col-md-5'i><'d-flex justify-content-between'p>>",)
-            ->addTableClass('table align-middle table-row-dashed fs-6 gy-5 dataTable no-footer text-gray-600 fw-semibold')
-            ->setTableHeadClass('text-start text-muted fw-bold fs-7 text-uppercase gs-0')
-            ->orderBy(0)
-            ->drawCallback("function() {" . file_get_contents(resource_path('views/pages/apps/user-management/permissions/columns/_draw-scripts.js')) . "}");
+        return ['name', 'group', 'roles'];
     }
 
-    /**
-     * Get the dataTable columns definition.
-     */
-    public function getColumns(): array
+    public function query(mixed $model): Builder
     {
-        return [
-            Column::make('name'),
-            Column::make('assigned_to'),
-            Column::make('created_at')->addClass('text-nowrap'),
-            Column::computed('actions')
-                ->addClass('text-end text-nowrap')
-                ->exportable(false)
-                ->printable(false),
-        ];
+        return $model->newQuery()->withCount('roles')
+            ->when(request('group'), fn($q,$v) => $q->where('name','like','%_'.$v));
     }
 
-    /**
-     * Get the filename for export.
-     */
-    protected function filename(): string
+    protected function getModel()
     {
-        return 'Permissions_' . date('YmdHis');
+        return new Permission();
+    }
+
+    protected function getTableId(): string
+    {
+        return 'permissions-table';
     }
 }

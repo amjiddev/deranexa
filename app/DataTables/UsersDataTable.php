@@ -3,89 +3,62 @@
 namespace App\DataTables;
 
 use App\Models\User;
-use Yajra\DataTables\Html\Column;
-use Yajra\DataTables\EloquentDataTable;
-use Yajra\DataTables\Services\DataTable;
-use Yajra\DataTables\Html\Builder as HtmlBuilder;
-use Illuminate\Database\Eloquent\Builder as QueryBuilder;
+use Illuminate\Database\Eloquent\Builder;
 
-class UsersDataTable extends DataTable
+class UsersDataTable extends DataTableBase
 {
-    /**
-     * Build the DataTable class.
-     *
-     * @param QueryBuilder $query Results from query() method.
-     */
-    public function dataTable(QueryBuilder $query): EloquentDataTable
+    protected function applyColumns($dataTable)
     {
-        return (new EloquentDataTable($query))
-            ->rawColumns(['user', 'last_login_at'])
-            ->editColumn('user', function (User $user) {
-                return view('pages/apps.user-management.users.columns._user', compact('user'));
+        return $dataTable
+            ->setRowId('id')
+            ->addColumn('checkbox', fn($r) => '<input type="checkbox" class="row-check form-check-input" value="'.$r->id.'">')
+            ->editColumn('name', function ($r) {
+                $initial = strtoupper(mb_substr($r->name, 0, 1));
+                $avatar  = $r->avatar
+                    ? '<img src="'.asset('storage/'.$r->avatar).'" class="admin-avatar me-2">'
+                    : '<div class="admin-avatar-placeholder me-2" style="width:28px;height:28px;font-size:0.7rem;">'.$initial.'</div>';
+                return '<div class="d-flex align-items-center">'.$avatar.'<div><div class="fw-600" style="color:var(--dn-text)">'.$r->name.'</div><div class="text-muted" style="font-size:0.75rem">'.$r->email.'</div></div></div>';
             })
-            ->editColumn('role', function (User $user) {
-                return ucwords($user->roles->first()?->name);
+            ->addColumn('role', fn($r) => '<span class="badge bg-'.$r->role_badge_color.'">'.str_replace('_',' ',$r->primary_role).'</span>')
+            ->editColumn('status', fn($r) => '<span class="status-badge status-'.$r->status.'">'.ucfirst($r->status).'</span>')
+            ->addColumn('verified', fn($r) => $r->email_verified_at
+                ? '<i class="fas fa-check-circle text-success"></i>'
+                : '<i class="fas fa-times-circle text-danger"></i>')
+            ->editColumn('created_at', fn($r) => $r->created_at->format('M d, Y'))
+            ->addColumn('actions', function ($r) {
+                $edit   = route('admin.users.edit',   $r);
+                $show   = route('admin.users.show',   $r);
+                $delete = route('admin.users.destroy',$r);
+                return view('admin.partials.dt-actions', compact('edit','show','delete','r') + ['row' => $r])->render();
             })
-            ->editColumn('last_login_at', function (User $user) {
-                return sprintf('<div class="badge badge-light fw-bold">%s</div>', $user->last_login_at ? $user->last_login_at->diffForHumans() : $user->updated_at->diffForHumans());
-            })
-            ->editColumn('created_at', function (User $user) {
-                return $user->created_at->format('d M Y, h:i a');
-            })
-            ->addColumn('action', function (User $user) {
-                return view('pages/apps.user-management.users.columns._actions', compact('user'));
-            })
-            ->setRowId('id');
+            ->filterColumn('name', fn($q,$k) => $q->where(fn($qq) => $qq->where('name','like',"%$k%")->orWhere('email','like',"%$k%")))
+            ->rawColumns(['checkbox','name','role','status','verified','actions']);
     }
 
-
-    /**
-     * Get the query source of dataTable.
-     */
-    public function query(User $model): QueryBuilder
+    protected function getColumns(): array
     {
-        return $model->newQuery();
+        return ['', 'User', 'Role', 'Status', 'Verified', 'Actions'];
     }
 
-    /**
-     * Optional method if you want to use the html builder.
-     */
-    public function html(): HtmlBuilder
+    protected function getResponseColumnNames(): array
     {
-        return $this->builder()
-            ->setTableId('users-table')
-            ->columns($this->getColumns())
-            ->minifiedAjax()
-            ->dom('rt' . "<'row'<'col-sm-12'tr>><'d-flex justify-content-between'<'col-sm-12 col-md-5'i><'d-flex justify-content-between'p>>",)
-            ->addTableClass('table align-middle table-row-dashed fs-6 gy-5 dataTable no-footer text-gray-600 fw-semibold')
-            ->setTableHeadClass('text-start text-muted fw-bold fs-7 text-uppercase gs-0')
-            ->orderBy(2)
-            ->drawCallback("function() {" . file_get_contents(resource_path('views/pages/apps/user-management/users/columns/_draw-scripts.js')) . "}");
+        return ['checkbox', 'name', 'role', 'status', 'verified', 'actions'];
     }
 
-    /**
-     * Get the dataTable columns definition.
-     */
-    public function getColumns(): array
+    public function query(mixed $model): Builder
     {
-        return [
-            Column::make('user')->addClass('d-flex align-items-center')->name('name'),
-            Column::make('role')->searchable(false),
-            Column::make('last_login_at')->title('Last Login'),
-            Column::make('created_at')->title('Joined Date')->addClass('text-nowrap'),
-            Column::computed('action')
-                ->addClass('text-end text-nowrap')
-                ->exportable(false)
-                ->printable(false)
-                ->width(60)
-        ];
+        return $model->newQuery()->with('roles')
+            ->when(request('status'), fn($q,$v) => $q->where('status',$v))
+            ->when(request('role'),   fn($q,$v) => $q->whereHas('roles', fn($rq) => $rq->where('name',$v)));
     }
 
-    /**
-     * Get the filename for export.
-     */
-    protected function filename(): string
+    protected function getModel()
     {
-        return 'Users_' . date('YmdHis');
+        return new User();
+    }
+
+    protected function getTableId(): string
+    {
+        return 'users-table';
     }
 }

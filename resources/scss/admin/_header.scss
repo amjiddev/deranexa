@@ -1,0 +1,331 @@
+// ── Header ─────────────────────────────────────────────────────
+
+.admin-header {
+    height: $header-height;
+    background: var(--dn-header-bg);
+    border-bottom: 1px solid var(--dn-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    flex-shrink: 0;
+    box-shadow: 0 1px 0 rgba(201, 169, 110, 0.05);
+}
+
+// ── Left section ──────────────────────────────────────────────
+.header-start {
+    display: none;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
+// Show mobile toggle on mobile/tablet, hide on desktop
+@media (max-width: 991.98px) {
+    .header-start {
+        display: flex !important;
+    }
+}
+
+// ── Center: search ────────────────────────────────────────────
+.header-center { flex: 1; display: flex; align-items: center; }
+
+.admin-search-wrap {
+    position: relative;
+    max-width: 360px;
+    width: 100%;
+
+    @media (max-width: 767.98px) { display: none; }
+}
+
+.admin-search-icon {
+    position: absolute;
+    left: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: $gold-muted;
+    font-size: 0.8rem;
+    pointer-events: none;
+}
+
+.admin-search-input {
+    width: 100%;
+    background: var(--dn-body-bg);
+    border: 1px solid var(--dn-border);
+    border-radius: 0.6rem;
+    padding: 0.52rem 1rem 0.52rem 2.4rem;
+    color: var(--dn-text);
+    font-size: 0.85rem;
+    outline: none;
+    transition: $transition-fast;
+
+    &::placeholder { color: rgba(201, 169, 110, 0.3); }
+    &:focus {
+        border-color: rgba(201, 169, 110, 0.4);
+        background: var(--dn-input-bg);
+        box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.07);
+    }
+}
+
+// ── Right section ─────────────────────────────────────────────
+.header-end {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+// ── Icon button ───────────────────────────────────────────────
+.admin-icon-btn {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    border-radius: $radius-md;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--dn-border);
+    color: $gold-muted;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: $transition-fast;
+    padding: 0;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+
+    &:hover {
+        background: $gold-subtle;
+        color: $gold;
+        border-color: rgba(201, 169, 110, 0.3);
+    }
+
+    &:focus { outline: none; box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.12); }
+}
+
+.admin-icon-badge {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 0.3rem;
+    background: $color-danger;
+    color: #fff;
+    font-size: 0.6rem;
+    font-weight: 700;
+    border-radius: 50rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--dn-header-bg);
+}
+
+// ── Divider ───────────────────────────────────────────────────
+.header-divider {
+    width: 1px;
+    height: 24px;
+    background: var(--dn-border);
+    margin: 0 0.25rem;
+    flex-shrink: 0;
+}
+
+// ── Notification dropdown ─────────────────────────────────────
+.notifications-dropdown {
+    width: 340px;
+    max-height: 440px;
+    overflow-y: auto;
+
+    .notif-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem 1.2rem 0.75rem;
+        border-bottom: 1px solid var(--dn-border);
+
+        .notif-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--dn-gold);
+        }
+
+        .notif-mark-all {
+            font-size: 0.75rem;
+            color: $gold-muted;
+            cursor: pointer;
+            transition: color 0.2s;
+            &:hover { color: $gold; }
+        }
+    }
+
+    .notif-empty {
+        padding: 2rem 1rem;
+        text-align: center;
+        color: var(--dn-text-muted);
+        font-size: 0.85rem;
+
+        i { font-size: 2rem; opacity: 0.2; display: block; margin-bottom: 0.5rem; }
+    }
+
+    .notif-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.85rem;
+        padding: 0.85rem 1.2rem;
+        border-bottom: 1px solid rgba(201, 169, 110, 0.06);
+        transition: background 0.15s;
+        text-decoration: none;
+
+        &:hover { background: $gold-subtle; }
+
+        .notif-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: $radius-md;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .notif-body { flex: 1; min-width: 0; }
+        .notif-text { font-size: 0.82rem; color: var(--dn-text); line-height: 1.4; }
+        .notif-time { font-size: 0.73rem; color: var(--dn-text-muted); margin-top: 0.2rem; }
+    }
+}
+
+// ── User menu ─────────────────────────────────────────────────
+.admin-user-trigger {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.35rem 0.75rem 0.35rem 0.35rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--dn-border);
+    border-radius: 2rem;
+    cursor: pointer;
+    transition: $transition-fast;
+    color: var(--dn-text);
+    font-size: 0.85rem;
+
+    &:hover { background: $gold-subtle; border-color: rgba(201, 169, 110, 0.3); }
+    &:focus { outline: none; box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.12); }
+}
+
+.admin-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid rgba(201, 169, 110, 0.35);
+    flex-shrink: 0;
+}
+
+.admin-avatar-placeholder {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, $gold-dark, $gold);
+    color: #1a1a1a;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1.5px solid rgba(201, 169, 110, 0.35);
+}
+
+.admin-user-name {
+    font-weight: 600;
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    @media (max-width: 575.98px) { display: none; }
+}
+
+.admin-user-chevron {
+    font-size: 0.6rem;
+    opacity: 0.5;
+    transition: transform 0.2s;
+    @media (max-width: 575.98px) { display: none; }
+}
+
+.show .admin-user-chevron { transform: rotate(180deg); }
+
+// ── Admin dropdown ────────────────────────────────────────────
+.admin-dropdown {
+    background: var(--dn-dropdown-bg) !important;
+    border: 1px solid var(--dn-border) !important;
+    border-radius: $radius-lg !important;
+    box-shadow: var(--dn-shadow-dropdown) !important;
+    margin-top: 0.4rem !important;
+    padding: 0.35rem !important;
+
+    .dropdown-header {
+        padding: 0.65rem 0.9rem 0.5rem;
+        font-size: 0.78rem;
+        color: $gold-muted;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-weight: 700;
+    }
+
+    .dropdown-item {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        padding: 0.55rem 0.9rem;
+        border-radius: $radius-sm;
+        color: var(--dn-text);
+        font-size: 0.85rem;
+        transition: $transition-fast;
+
+        .di-icon {
+            width: 18px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: $gold-muted;
+            flex-shrink: 0;
+        }
+
+        &:hover {
+            background: $gold-subtle;
+            color: $gold;
+            .di-icon { color: $gold; }
+        }
+
+        &.text-danger { color: #fca5a5;
+            &:hover { background: rgba(239,68,68,0.1); color: #fca5a5; }
+        }
+    }
+
+    .dropdown-divider {
+        border-color: var(--dn-border) !important;
+        margin: 0.3rem 0.5rem !important;
+    }
+}
+
+.user-dropdown-info {
+    padding: 0.85rem 1rem 0.65rem;
+    border-bottom: 1px solid var(--dn-border);
+    margin-bottom: 0.25rem;
+
+    .user-email { font-size: 0.78rem; color: $gold-muted; margin-bottom: 0.15rem; }
+    .user-name-menu { font-size: 0.9rem; font-weight: 700; color: $gold; }
+    .user-role-badge {
+        display: inline-block;
+        margin-top: 0.3rem;
+        font-size: 0.68rem;
+        font-weight: 700;
+        padding: 0.2em 0.6em;
+        border-radius: 50rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+    }
+}

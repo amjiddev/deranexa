@@ -3,109 +3,50 @@
 namespace App\DataTables;
 
 use App\Models\Testimonial;
-use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Builder as QueryBuilder;
-use Yajra\DataTables\EloquentDataTable;
-use Yajra\DataTables\Html\Builder as HtmlBuilder;
-use Yajra\DataTables\Html\Button;
-use Yajra\DataTables\Html\Column;
-use Yajra\DataTables\Html\Editor\Editor;
-use Yajra\DataTables\Html\Editor\Fields;
-use Yajra\DataTables\Services\DataTable;
+use Illuminate\Database\Eloquent\Builder;
 
-class TestimonialDataTable extends DataTable
+class TestimonialDataTable extends DataTableBase
 {
-    /**
-     * Build the DataTable class.
-     *
-     * @param QueryBuilder $query Results from query() method.
-     */
-    public function dataTable(QueryBuilder $query): EloquentDataTable
+    protected function applyColumns($dataTable)
     {
-        return (new EloquentDataTable($query))
-            ->addColumn('created_by', fn($t) => optional($t->createdBy)->name ?? '-')
-            ->addColumn('updated_by', fn($t) => optional($t->updatedBy)->name ?? '-')
-
-            ->editColumn('created_at', fn($t) => Carbon::parse($t->created_at)->format('d-M-Y'))
-            ->editColumn('updated_at', fn($t) => $t->updated_at ? Carbon::parse($t->updated_at)->format('d-M-Y') : '-')
-
-            // Tell Yajra how to sort these formatted columns
-            ->orderColumn('created_at', 'testimonials.created_at $1')
-            ->orderColumn('updated_at', 'testimonials.updated_at $1')
-
-            ->editColumn('is_active', function ($t) {
-                if ($t->is_active == 1) {
-                    return '<span class="badge badge-success">Active</span>';
-                }
-                return '<span class="badge badge-danger">Inactive</span>';
-            })
-            
-            ->addColumn('action', fn($t) => view('pages.testimonials._actions', compact('t'))->render())
-            ->rawColumns(['action', 'is_active'])
-            ->setRowId('id');
+        return $dataTable
+            ->setRowId('id')
+            ->addColumn('checkbox', fn($r) => '<input type="checkbox" class="row-check form-check-input" value="'.$r->id.'">')
+            ->editColumn('customer_name', fn($r) => '<div class="fw-600" style="color:var(--dn-text)">'.$r->customer_name.'</div><div class="text-muted" style="font-size:0.75rem">'.$r->title.' @ '.($r->company ?? '—').'</div>')
+            ->editColumn('rating', fn($r) => str_repeat('<i class="fas fa-star text-gold" style="font-size:0.75rem"></i>',(int)$r->rating))
+            ->editColumn('review',  fn($r) => str($r->review)->limit(80))
+            ->editColumn('status', fn($r) => '<span class="status-badge status-'.$r->status.'">'.ucfirst($r->status).'</span>')
+            ->addColumn('actions', fn($r) => view('admin.partials.dt-actions', [
+                'row'    => $r,
+                'edit'   => route('admin.testimonials.edit',   $r->id),
+                'show'   => route('admin.testimonials.show',   $r->id),
+                'delete' => route('admin.testimonials.destroy',$r->id),
+            ])->render())
+            ->rawColumns(['checkbox','customer_name','rating','status','actions']);
     }
 
-    /**
-     * Get the query source of dataTable.
-     */
-    public function query(Testimonial $model): QueryBuilder
+    protected function getColumns(): array
     {
-        return $model->newQuery()->with(['createdBy', 'updatedBy']);
+        return ['', 'Customer', 'Rating', 'Status', 'Actions'];
     }
 
-    /**
-     * Optional method if you want to use the html builder.
-     */
-    public function html(): HtmlBuilder
+    protected function getResponseColumnNames(): array
     {
-        return $this->builder()
-            ->setTableId('testimonial-table')
-            ->columns($this->getColumns())
-            ->minifiedAjax()
-            ->processing(true)
-            ->serverSide(true)
-            ->orderBy(4, 'desc')
-            ->addTableClass('table table-striped table-row-bordered gy-5 gs-7 border rounded text-gray-700 fw-semibold')
-            ->setTableHeadClass('text-start text-muted fw-bold fs-7 text-uppercase gs-0')
-            ->drawCallback(
-                "function() {
-                    if (typeof KTMenu !== 'undefined') {
-                        KTMenu.createInstances();
-                    }
-                }"
-            );
+        return ['checkbox', 'customer_name', 'rating', 'status', 'actions'];
     }
 
-    /**
-     * Get the dataTable columns definition.
-     */
-    public function getColumns(): array
+    public function query(mixed $model): Builder
     {
-        return [
-            Column::make('short_description')->title('Short Description'),
-            Column::make('rating')->title('Rating'),
-
-            Column::make('is_active')->title('Is Active'),
-
-            Column::make('created_by')->title('Created By'),
-            Column::make('created_at')->title('Created At'),
-            Column::make('updated_by')->title('Updated By'),
-            Column::make('updated_at')->title('Updated At'),
-
-            Column::computed('action')
-                ->title('Actions')
-                ->exportable(false)
-                ->printable(false)
-                ->width(120)
-                ->addClass('text-center'),
-        ];
+        return $model->newQuery()->when(request('status'), fn($q,$v) => $q->where('status',$v));
     }
 
-    /**
-     * Get the filename for export.
-     */
-    protected function filename(): string
+    protected function getModel()
     {
-        return 'Testimonial_' . date('YmdHis');
+        return new Testimonial();
+    }
+
+    protected function getTableId(): string
+    {
+        return 'testimonials-table';
     }
 }

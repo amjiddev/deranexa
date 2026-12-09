@@ -2,31 +2,31 @@
 
 namespace Database\Factories;
 
+use App\Models\Category;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Str;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Portfolio>
  */
 class PortfolioFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
     public function definition(): array
     {
-        $title = $this->faker->sentence();
+        $title = fake()->unique()->words(4, true);
+
         return [
-            'category_id' => $this->faker->numberBetween(1, 5),
-            'title' => $title,
-            'slug' => \Str::slug($title),
-            'sub_title' => $this->faker->sentence(),
-            'description' => $this->faker->paragraphs(3, true),
-            'thumbnail' => null,
-            'gallery_images' => [],
-            'image_alt' => $this->faker->sentence(),
-            'is_active' => $this->faker->boolean(),
+            'title'            => ucwords($title),
+            'slug'             => Str::slug($title) . '-' . fake()->unique()->numberBetween(1, 9999),
+            'category_id'      => Category::factory()->forPortfolio(),
+            'description'      => fake()->paragraphs(2, true),
+            'thumbnail'        => null,
+            'client_name'      => fake()->company(),
+            'project_url'      => fake()->boolean(70) ? fake()->url() : null,
+            'completion_date'  => fake()->dateTimeBetween('-3 years', 'now')->format('Y-m-d'),
+            'meta_title'       => ucwords($title) . ' | DeraNexa',
+            'meta_description' => fake()->sentence(18),
+            'status'           => 'active',
         ];
     }
 }

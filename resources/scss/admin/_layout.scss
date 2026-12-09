@@ -1,0 +1,173 @@
+// ── Base layout structure ──────────────────────────────────────
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+.admin-body {
+    background: var(--dn-body-bg);
+    color: var(--dn-text);
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+// ── Wrapper (flex row: sidebar + main) ────────────────────────
+.admin-wrapper {
+    display: flex;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+}
+
+// ── Main column ───────────────────────────────────────────────
+.admin-main {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin-left: $sidebar-width;
+    transition: margin-left 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+
+    @media (max-width: 991.98px) {
+        margin-left: 0 !important;
+    }
+}
+
+// Mini sidebar mode (desktop collapse)
+.sidebar-mini .admin-main { margin-left: $sidebar-width-mini; }
+
+// ── Page content ──────────────────────────────────────────────
+.admin-content {
+    flex: 1;
+    padding: 1.75rem;
+    background: var(--dn-body-bg);
+    max-width: 100%;
+    margin: 0 auto;
+
+    @media (max-width: 575.98px) { padding: 1rem; }
+
+    // Container - FULL WIDTH FOR ALL MODULES
+    &-container {
+        max-width: 100%;
+        margin: 0;
+        width: 100%;
+    }
+
+    &-fluid {
+        max-width: 100%;
+    }
+}
+
+// ── Footer ────────────────────────────────────────────────────
+.admin-footer {
+    height: $footer-height;
+    background: var(--dn-header-bg);
+    border-top: 1px solid var(--dn-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.75rem;
+    font-size: 0.8rem;
+    color: var(--dn-gold-muted);
+    flex-shrink: 0;
+
+    a { color: var(--dn-gold-muted); text-decoration: none; transition: color 0.2s;
+        &:hover { color: var(--dn-gold); } }
+}
+
+// ── Mobile overlay ────────────────────────────────────────────
+.sidebar-overlay {
+    display: none !important;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    z-index: 1039;
+    pointer-events: none;
+
+    &.active { 
+        display: none !important;
+    }
+}
+
+// ── Page header ───────────────────────────────────────────────
+.admin-page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+
+    .page-title-group {
+        flex: 1;
+    }
+
+    .page-title {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.55rem;
+        font-weight: 700;
+        color: var(--dn-gold);
+        margin: 0 0 0.2rem;
+        line-height: 1.2;
+    }
+
+    .page-subtitle {
+        color: var(--dn-text-muted);
+        font-size: 0.85rem;
+        margin: 0;
+    }
+
+    .page-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+}
+
+// ── Breadcrumb ────────────────────────────────────────────────
+.admin-breadcrumb-bar {
+    background: var(--dn-card-bg);
+    border: 1px solid var(--dn-border);
+    border-radius: $radius-lg;
+    padding: 0.65rem 1.25rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    .breadcrumb {
+        margin: 0;
+        padding: 0;
+        background: transparent;
+        font-size: 0.82rem;
+    }
+
+    .breadcrumb-item {
+        color: var(--dn-text-muted);
+
+        &.active { color: var(--dn-gold); }
+
+        a { color: var(--dn-text-muted); text-decoration: none; transition: color 0.2s;
+            &:hover { color: var(--dn-gold); } }
+
+        + .breadcrumb-item::before {
+            color: rgba(201, 169, 110, 0.25);
+            content: '/';
+        }
+    }
+
+    .breadcrumb-icon {
+        color: var(--dn-gold-muted);
+        font-size: 0.8rem;
+    }
+}
