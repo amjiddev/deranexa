@@ -69,13 +69,16 @@ class TeamPageController extends Controller
             $validated['hero_image'] = $path;
             \Log::info('Updated validated array', ['hero_image' => $validated['hero_image']]);
         } else {
+            \Log::info('No hero image in request');
+        }
 
         // Handle mobile hero image upload (shown on screens <= 768px)
+        // Standalone check: must run whether or not a desktop hero image
+        // was uploaded in the same request.
         if ($request->hasFile('hero_mobile_image')) {
             $path = $request->file('hero_mobile_image')->store('team-page', 'public');
             $validated['hero_mobile_image'] = $path;
-        }
-            \Log::info('No hero image in request');
+            \Log::info('Mobile hero image stored at', ['path' => $path]);
         }
 
         \Log::info('Final validated before DB', $validated);
