@@ -124,14 +124,15 @@
     }
 
     /* Mobile (<= 768px): swap to the portrait mobile image when one was
-       uploaded (falls back to the desktop image otherwise). The image is
-       shown COMPLETE (contain, never cropped) on a dark background, so
-       nothing is cut off or stretched blurry on phones. The overlay is
-       strengthened so text stays readable. */
+       uploaded (falls back to the desktop image otherwise). The image
+       fills the hero edge-to-edge (cover) with no empty space on the
+       sides — the mobile images are sized to the phone hero's aspect
+       ratio, so cover crops almost nothing. The overlay is strengthened
+       so text stays readable. */
     @media (max-width: 768px) {
         [data-theme-section="hero"] {
             background-image: linear-gradient(135deg, rgba(10, 10, 10, 0.8) 0%, rgba(10, 10, 10, 0.55) 55%, rgba(10, 10, 10, 0.8) 100%), var(--dn-hero-bg-mobile, var(--dn-hero-bg, none)) !important;
-            background-size: auto, contain !important;
+            background-size: auto, cover !important;
             background-position: center, center !important;
             background-color: #0a0a0a !important;
             background-repeat: no-repeat !important;
